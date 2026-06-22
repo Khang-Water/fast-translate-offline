@@ -1,0 +1,111 @@
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+.DS_Store
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+
+# CodeGraph
+.codegraph/
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.jks
+*.keystore
+
+# Secrets
+key.hex
+*.key
+*.pem
+.env
+.env.*
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+
+# Android Profiling
+*.hprof
+
+# ML model assets (tải riêng theo docs/DEVELOPMENT.md - KHÔNG commit model lớn vào git)
+app/src/main/assets/models/*
+!app/src/main/assets/models/norm/
+!app/src/main/assets/models/norm/**
+# ...but NOT the large generated spoken-norm graphs/vocab (≈170MB).
+# Regenerate with scripts/spoken_norm_export (see its README).
+app/src/main/assets/models/norm/vi-spoken/*.onnx
+app/src/main/assets/models/norm/vi-spoken/spm_vocab.tsv
+!app/src/main/assets/models/asr/
+app/src/main/assets/models/asr/*
+!app/src/main/assets/models/asr/en/
+!app/src/main/assets/models/asr/vi/
+app/src/main/assets/models/asr/en/*
+app/src/main/assets/models/asr/vi/*
+!app/src/main/assets/models/asr/en/test_wavs/
+!app/src/main/assets/models/asr/en/test_wavs/*.wav
+!app/src/main/assets/models/asr/vi/test_wavs/
+!app/src/main/assets/models/asr/vi/test_wavs/*.wav
+!app/src/main/assets/models/asr_streaming/
+app/src/main/assets/models/asr_streaming/*
+!app/src/main/assets/models/asr_streaming/en/
+app/src/main/assets/models/asr_streaming/en/*
+!app/src/main/assets/models/asr_streaming/en/.gitkeep
+!app/src/main/assets/models/asr_streaming/en/test_wavs/
+app/src/main/assets/models/asr_streaming/en/test_wavs/*
+!app/src/main/assets/models/asr_streaming/en/test_wavs/.gitkeep
+!app/src/main/assets/models/asr_streaming/vi/
+app/src/main/assets/models/asr_streaming/vi/*
+!app/src/main/assets/models/asr_streaming/vi/.gitkeep
+!app/src/main/assets/models/asr_streaming/vi/test_wavs/
+app/src/main/assets/models/asr_streaming/vi/test_wavs/*
+!app/src/main/assets/models/asr_streaming/vi/test_wavs/.gitkeep
+!app/src/main/assets/models/turn_detector/
+app/src/main/assets/models/turn_detector/*
+!app/src/main/assets/models/turn_detector/vi/
+app/src/main/assets/models/turn_detector/vi/*
+!app/src/main/assets/models/turn_detector/vi/.gitkeep
+*.onnx
+*.onnx.data
+*.bin
+*.gguf
+
+# Native ML libraries (tải riêng bằng scripts/setup-libs.sh — quá lớn để commit)
+app/libs/*.aar
+
+# Benchmark datasets and generated local audio artifacts
+benchmark/data/
+benchmark/downloads/
+benchmark/emulator_wavs/
+benchmark/tmp/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+/sample-norm/key.hex
+/key.hex
+.claude/
+.gitnexus/
+AGENTS.md
+CLAUDE.md
+.serena/
+
+# Python virtualenv for MT export tooling (too large to commit)
+.mtvenv/

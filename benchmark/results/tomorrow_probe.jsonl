@@ -1,0 +1,8 @@
+{"input": "tomorrow", "onnx": "Ngày mai", "hf": "Ngày mai"}
+{"input": "Tomorrow", "onnx": "Ngày mai", "hf": "Ngày mai"}
+{"input": "Tomorrow.", "onnx": "Ngày mai.", "hf": "Ngày mai."}
+{"input": "tomorrow.", "onnx": "Ngày mai.", "hf": "Ngày mai."}
+{"input": "see you tomorrow", "onnx": "Mai gặp lại", "hf": "Mai gặp lại"}
+{"input": "See you tomorrow.", "onnx": "Hẹn gặp lại ngày mai.", "hf": "Hẹn gặp lại ngày mai."}
+{"input": "i will go tomorrow", "onnx": "Ngày mai tôi sẽ đi.", "hf": "Ngày mai tôi sẽ đi."}
+{"input": "I will go tomorrow.", "onnx": "Ngày mai tôi sẽ đi.", "hf": "Ngày mai tôi sẽ đi."}

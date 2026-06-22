@@ -1,0 +1,71 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="640"
+    android:viewportHeight="640">
+    <group android:translateY="80">
+        <!-- Red background -->
+        <path
+            android:fillColor="#ee1c25"
+            android:pathData="M0 0h640v480H0z" />
+
+        <!-- Large yellow star -->
+        <group
+            android:translateX="120"
+            android:translateY="120"
+            android:scaleX="72"
+            android:scaleY="72">
+            <path
+                android:fillColor="#ff0"
+                android:pathData="M-0.6,0.8 L0,-1 L0.6,0.8 L-1,-0.3 L1,-0.3 Z" />
+        </group>
+
+        <!-- Small star 1 -->
+        <group
+            android:translateX="240.3"
+            android:translateY="48"
+            android:scaleX="24"
+            android:scaleY="24"
+            android:rotation="239.04">
+            <path
+                android:fillColor="#ff0"
+                android:pathData="M-0.6,0.8 L0,-1 L0.6,0.8 L-1,-0.3 L1,-0.3 Z" />
+        </group>
+
+        <!-- Small star 2 -->
+        <group
+            android:translateX="288"
+            android:translateY="95.8"
+            android:scaleX="24"
+            android:scaleY="24"
+            android:rotation="261.89">
+            <path
+                android:fillColor="#ff0"
+                android:pathData="M-0.6,0.8 L0,-1 L0.6,0.8 L-1,-0.3 L1,-0.3 Z" />
+        </group>
+
+        <!-- Small star 3 -->
+        <group
+            android:translateX="288"
+            android:translateY="168"
+            android:scaleX="24"
+            android:scaleY="24"
+            android:rotation="285.95">
+            <path
+                android:fillColor="#ff0"
+                android:pathData="M-0.6,0.8 L0,-1 L0.6,0.8 L-1,-0.3 L1,-0.3 Z" />
+        </group>
+
+        <!-- Small star 4 -->
+        <group
+            android:translateX="240"
+            android:translateY="216"
+            android:scaleX="24"
+            android:scaleY="24"
+            android:rotation="308.66">
+            <path
+                android:fillColor="#ff0"
+                android:pathData="M-0.6,0.8 L0,-1 L0.6,0.8 L-1,-0.3 L1,-0.3 Z" />
+        </group>
+    </group>
+</vector>

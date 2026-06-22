@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">Offline Translate</string>
+    <string name="title_main">Offline Translate</string>
+    <string name="dir_en_vi">EN -> VI</string>
+    <string name="dir_vi_en">VI -> EN</string>
+    <string name="hold_to_talk">Giữ để nói</string>
+    <string name="listening">Đang nghe...</string>
+    <string name="processing">Đang xử lý...</string>
+    <string name="mic_permission_required">Cần quyền micro để dịch giọng nói.</string>
+    <string name="tab_voice">Giọng nói</string>
+    <string name="tab_text">Văn bản</string>
+
+    <string name="asr_demo_title">ASR Demo</string>
+    <string name="asr_lang_vi">Tiếng Việt</string>
+    <string name="asr_lang_en">English</string>
+    <string name="asr_lang_zh">中文</string>
+    <string name="asr_hold_to_record">Giữ để ghi âm ASR</string>
+    <string name="asr_pick_audio">Chọn WAV</string>
+    <string name="asr_pick_audio_first">Chọn file WAV trước đã.</string>
+    <string name="asr_playing_audio">Đang phát audio...</string>
+    <string name="asr_selected_audio">Audio đang chọn</string>
+    <string name="asr_run_streaming">Run</string>
+    <string name="asr_processing">ASR đang xử lý...</string>
+    <string name="asr_complete">ASR complete</string>
+    <string name="asr_transcript">Transcript</string>
+    <string name="asr_metrics">Metrics</string>
+    <string name="asr_metrics_empty">Chưa có metrics.</string>
+    <string name="asr_wav_only">Chỉ hỗ trợ WAV PCM16 mono 16kHz trong bản ASR MVP.</string>
+    <string name="asr_empty_audio">Không thu được audio.</string>
+    <string name="asr_error">Lỗi ASR.</string>
+
+    <string name="tts_demo_title">Piper TTS Demo</string>
+    <string name="tts_input_hint">Nhập văn bản để đọc...</string>
+    <string name="tts_speak">Đọc</string>
+    <string name="tts_lang_en">English</string>
+    <string name="tts_lang_vi">Tiếng Việt</string>
+    <string name="tts_lang_zh">中文</string>
+    <string name="tts_loading">Đang tải model…</string>
+    <string name="tts_empty_input">Nhập văn bản trước đã.</string>
+    <string name="tts_error">Lỗi TTS: %1$s</string>
+    <string name="tts_metrics">Synth: %1$d ms · Audio: %2$d ms · RTF: %3$.2f · %4$d Hz · %5$d ký tự</string>
+    <string name="tts_metrics_stream">TTFA: %1$d ms · Total: %2$d ms · Audio: %3$d ms · %4$d chunk · %5$d Hz</string>
+
+    <string name="asr_tts_demo_title">ASR + TTS Demo</string>
+    <string name="asr_tts_hold_to_record">Hold to record ASR + TTS</string>
+    <string name="asr_tts_pick_wav">Choose WAV + TTS</string>
+    <string name="asr_tts_tts_metrics">TTS metrics</string>
+    <string name="asr_tts_ready">Ready.</string>
+    <string name="asr_tts_speaking">TTS streaming...</string>
+    <string name="asr_tts_empty_transcript">ASR returned empty transcript. TTS skipped.</string>
+
+    <string name="mode_live_interpreter">Live Interpreter</string>
+    <string name="empty_title">Chưa có hội thoại</string>
+    <string name="empty_subtitle">Giữ nút micro để bắt đầu dịch trực tiếp.</string>
+    <string name="more">Tùy chọn</string>
+    <string name="swap_languages">Đổi chiều ngôn ngữ</string>
+    <string name="toggle_audio">Bật/tắt phát âm thanh</string>
+    <string name="pick_language">Chọn ngôn ngữ nói</string>
+    <string name="pick_target_language">Chọn ngôn ngữ đích</string>
+    <string name="placeholder_flow_notice">Flow này đang dùng phần mô phỏng cho bước chưa có model thật.</string>
+    <string name="asr_empty_transcript">ASR chưa nhận được nội dung rõ ràng. Hãy thử nói gần mic hơn hoặc đổi input mic.</string>
+    <string name="pipeline_error">Lỗi xử lý: %s</string>
+
+    <!-- Loading Screen -->
+    <string name="loading_title">Offline Translate</string>
+    <string name="loading_subtitle">Đang tải cấu hình ngôn ngữ...</string>
+    <string name="loading_asr">Speech Recognition (ASR)</string>
+    <string name="loading_mt">Translation Engine (MT)</string>
+    <string name="loading_tts">Voice Synthesis (TTS)</string>
+    <string name="loading_vad">Semantic Turn Detector (VAD)</string>
+    <string name="loading_changing_language">Đang chuyển đổi ngôn ngữ...</string>
+
+    <!-- Debug console -->
+    <string name="debug_title">Debug Console</string>
+    <string name="debug_workflow_events">Workflow timeline</string>
+    <string name="debug_raw_events">Raw ASR events</string>
+    <string name="debug_no_turns">No turns yet. Speak to populate.</string>
+    <string name="debug_clear">Clear</string>
+    <string name="debug_share">Share</string>
+</resources>

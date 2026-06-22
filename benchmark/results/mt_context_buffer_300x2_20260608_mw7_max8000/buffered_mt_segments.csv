@@ -1,0 +1,1026 @@
+mode,sample_id,language,text,start_ms,end_ms,duration_ms,source_segment_indexes,source_segment_count,reason,word_count,weak_ending,short_segment
+buffered,stream_0_EN_en_000_MLCommons__peoples_speech__clean__test__0,EN,WE HAVE A LOT O WINDOWS IN THE SOUTH NO ACTION THAT'S PASSIVE SOLAR,0,5400,5400,0,1,ReadyContext,14,False,False
+buffered,stream_0_EN_en_000_MLCommons__peoples_speech__clean__test__0,EN,PASSIVE SOLAR IS SOMETHING THAT WAS DEVELOPED AND DESIGNED IN THE NINETEEN SIXTY SEVENTIES AND IT WAS A AT THE TIME BUT IT'S NOT A PASSIVE HOUSE,5400,15083,9683,1 2,2,MaxDuration,27,False,False
+buffered,stream_100_EN_en_100_MLCommons__peoples_speech__dirty__validation__0,EN,SELF DE,0,5407,5407,0,1,UserStop,2,False,True
+buffered,stream_101_EN_en_101_MLCommons__peoples_speech__dirty__validation__1,EN,MOMENTARILY I WOULD LIKE TO GO TO A ROUND OF INTRODUCTIONS AND HEAR,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_101_EN_en_101_MLCommons__peoples_speech__dirty__validation__1,EN,COMING FROM WHAT BROUGHT YOU HERE I'M TO,6000,8480,2480,1,1,UserStop,8,True,False
+buffered,stream_102_EN_en_102_MLCommons__peoples_speech__dirty__validation__10,EN,I HAVE BEEN TALKING FOR A WHILE AM BUT YA WHAT,0,3660,3660,0,1,ReadyContext,11,False,False
+buffered,stream_103_EN_en_103_MLCommons__peoples_speech__dirty__validation__11,EN,VOYAGES LOTS OF DIFFERENT ABILITIES LOTS OF DIFFERENTIALS ON WHOSE,0,5910,5910,0,1,ReadyContext,10,False,False
+buffered,stream_104_EN_en_104_MLCommons__peoples_speech__dirty__validation__12,EN,UNIQUE COMMUNITY BUT RIGHT THERE IN THAT GROUP WE'VE GOT FOLKS WHO WERE BEING LEFT OUT AND LEFT,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_105_EN_en_105_MLCommons__peoples_speech__dirty__validation__13,EN,OUR MISSION IS TO POSITION BURLINGTON RIDICTABLE ECONOMY,0,7900,7900,0 1,2,ReadyContext,8,False,False
+buffered,stream_105_EN_en_105_MLCommons__peoples_speech__dirty__validation__13,EN,WERE INCLUSIVE,7900,9700,1800,2,1,UserStop,2,False,True
+buffered,stream_106_EN_en_106_MLCommons__peoples_speech__dirty__validation__14,EN,ANYHOW,0,7470,7470,0,1,UserStop,1,False,True
+buffered,stream_107_EN_en_107_MLCommons__peoples_speech__dirty__validation__15,EN,HE'S MANAGING A RESEARCH PROJECT OUT OF A AM I T IN CAMBRIDGE MASSACHETS THE THREE,0,5750,5750,0,1,ReadyContext,16,False,False
+buffered,stream_108_EN_en_108_MLCommons__peoples_speech__dirty__validation__16,EN,YES,0,1063,1063,0,1,UserStop,1,False,True
+buffered,stream_109_EN_en_109_MLCommons__peoples_speech__dirty__validation__17,EN,I,0,2200,2200,0,1,UserStop,1,False,True
+buffered,stream_10_EN_en_010_MLCommons__peoples_speech__clean__test__18,EN,THE SOUL HOT WATER TANK THIS IS THE BACK UP BECAUSE RIMONT DOES NOT HAVE ENOUGH SUN IN THE WINTER WE ARE VERY COLD WINTERS TO GIVE,0,6000,6000,0,1,ReadyContext,27,False,False
+buffered,stream_10_EN_en_010_MLCommons__peoples_speech__clean__test__18,EN,NOT WATER THROUGH THAT SYSTEM PEOPLE WILL WORK WERE WORRIED,6000,12800,6800,1 2,2,ReadyContext,10,False,False
+buffered,stream_10_EN_en_010_MLCommons__peoples_speech__clean__test__18,EN,WERE ONLY PUTTING HEAT INTO THIS ROOM,12800,15900,3100,3,1,ReadyContext,7,False,False
+buffered,stream_10_EN_en_010_MLCommons__peoples_speech__clean__test__18,EN,WITHOUT ANY DISTRIBUTION SYSTEM OR DOCT WORKS THAT THIS ROOM APPEARED WOULD BE COLD BUT,15900,21390,5490,4,1,UserStop,15,True,False
+buffered,stream_110_EN_en_110_MLCommons__peoples_speech__dirty__validation__18,EN,THE WHICH IS INCLINT AND HIS KIND OF STEP TOWARDS THAT BUT,0,4080,4080,0,1,UserStop,12,True,False
+buffered,stream_112_EN_en_112_MLCommons__peoples_speech__dirty__validation__2,EN,COMPUTER AS I CONSIDERED MARGARET,0,9700,9700,0 1,2,MaxDuration,5,False,False
+buffered,stream_112_EN_en_112_MLCommons__peoples_speech__dirty__validation__2,EN,NO,9700,10713,1013,2,1,UserStop,1,False,True
+buffered,stream_113_EN_en_113_MLCommons__peoples_speech__dirty__validation__20,EN,DISTRACTS PEOPLE,0,2400,2400,0,1,UserStop,2,False,True
+buffered,stream_115_EN_en_115_MLCommons__peoples_speech__dirty__validation__22,EN,STILL,0,1150,1150,0,1,UserStop,1,False,True
+buffered,stream_117_EN_en_117_MLCommons__peoples_speech__dirty__validation__24,EN,MEANTIME I'M SURE,0,4311,4311,0 1,2,UserStop,3,False,True
+buffered,stream_118_EN_en_118_MLCommons__peoples_speech__dirty__validation__25,EN,YOU THINK BUT THERE IS,0,5200,5200,0 1,2,UserStop,5,False,False
+buffered,stream_119_EN_en_119_MLCommons__peoples_speech__dirty__validation__26,EN,SAID HE LISTENED A LOT OF DIFFERENT IDEAS THAT,0,2566,2566,0,1,ReadyContext,9,False,False
+buffered,stream_11_EN_en_011_MLCommons__peoples_speech__clean__test__19,EN,NO HEEDING SYSTEM ON THIS HOUSE THE,0,2170,2170,0,1,UserStop,7,True,False
+buffered,stream_120_EN_en_120_MLCommons__peoples_speech__dirty__validation__27,EN,SO THERE'S LOTS OF HAPPENING LOCALLY HERE THAT WE CAN USE AS AN EXAMPLE IN LEVERAGE,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_120_EN_en_120_MLCommons__peoples_speech__dirty__validation__27,EN,I'M BUT YES JUST KIND OF A SNAP SHOT,6000,9703,3703,1,1,ReadyContext,9,False,False
+buffered,stream_121_EN_en_121_MLCommons__peoples_speech__dirty__validation__28,EN,ARE WE NOT REC,0,2688,2688,0,1,UserStop,4,False,True
+buffered,stream_123_EN_en_123_MLCommons__peoples_speech__dirty__validation__3,EN,MAIN WEB SIGHT PAGE THERE IS A MAP,0,4400,4400,0,1,ReadyContext,8,False,False
+buffered,stream_123_EN_en_123_MLCommons__peoples_speech__dirty__validation__3,EN,SEE ANY UPCOMING EVENT RELATED TO DIGIL INCLUSION AND INTERN IT RELATED AND DIGITAL,4400,10400,6000,1,1,ReadyContext,14,False,False
+buffered,stream_123_EN_en_123_MLCommons__peoples_speech__dirty__validation__3,EN,TOPICS,10400,12420,2020,2,1,UserStop,1,False,True
+buffered,stream_124_EN_en_124_MLCommons__peoples_speech__dirty__validation__30,EN,THERE'S THERE'S A LOT OF WAYS THAT I'M THEIR MAKING,0,6000,6000,0,1,ReadyContext,10,False,False
+buffered,stream_124_EN_en_124_MLCommons__peoples_speech__dirty__validation__30,EN,MAKING IT'S POSSIBLE FOR AND RESIDENCE IN THESE DIFFERENT AREAS TO PARTICIPATE IN THE DIGITAL INCLUSION PRO,6000,16100,10100,1 2,2,MaxDuration,17,False,False
+buffered,stream_124_EN_en_124_MLCommons__peoples_speech__dirty__validation__30,EN,SO,16100,16900,800,3,1,UserStop,1,False,True
+buffered,stream_125_EN_en_125_MLCommons__peoples_speech__dirty__validation__31,EN,THE APPLICATION OF ITS,0,1780,1780,0,1,UserStop,4,False,True
+buffered,stream_127_EN_en_127_MLCommons__peoples_speech__dirty__validation__33,EN,I THINK THIS IS GREAT IF WE COULD DO THIS AGAIN ER,0,4140,4140,0,1,ReadyContext,12,False,False
+buffered,stream_12_EN_en_012_MLCommons__peoples_speech__clean__test__2,EN,COMPLEX REALLY HARD TO GET THROUGH POWER,0,2640,2640,0,1,ReadyContext,7,False,False
+buffered,stream_130_EN_en_130_MLCommons__peoples_speech__dirty__validation__36,EN,IF YOU WANT HER A QUESTION YOUR DATA YOU CAN,0,3500,3500,0,1,ReadyContext,10,False,False
+buffered,stream_130_EN_en_130_MLCommons__peoples_speech__dirty__validation__36,EN,THAT OPEN SOURCE AND GET OUT THAT,3500,6034,2534,1,1,ReadyContext,7,False,False
+buffered,stream_132_EN_en_132_MLCommons__peoples_speech__dirty__validation__38,EN,BEING A COHAUSING COMMUNITY COLLABORATION IS A RULING KEY,0,6000,6000,0,1,ReadyContext,9,False,False
+buffered,stream_132_EN_en_132_MLCommons__peoples_speech__dirty__validation__38,EN,ONLY HOW TO DO THAT AND,6000,7390,1390,1,1,UserStop,6,True,False
+buffered,stream_133_EN_en_133_MLCommons__peoples_speech__dirty__validation__39,EN,IT'S GOING TO TAKE US AND FIGURE OUT WITH THAT BIG HARRY AUDACIOUS GOAL COULD,0,9400,9400,0 1,2,MaxDuration,15,False,False
+buffered,stream_134_EN_en_134_MLCommons__peoples_speech__dirty__validation__4,EN,THAT KIND OF A LANDSCAPE OF ALL THE THINGS THAT I COULD FIND AND I'M VERY EAGE,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_134_EN_en_134_MLCommons__peoples_speech__dirty__validation__4,EN,TALK ABOUT MORE THAN OUR WORK THEY ARE COULD,6000,8610,2610,1,1,ReadyContext,9,False,False
+buffered,stream_135_EN_en_135_MLCommons__peoples_speech__dirty__validation__40,EN,A LITTLE PROGRAMME WE CAN LEARN FROM YET TO BUILD ON,0,7537,7537,0 1,2,UserStop,11,True,False
+buffered,stream_136_EN_en_136_MLCommons__peoples_speech__dirty__validation__41,EN,THEIR DOING REPORT WERE CURRENT REPORTS IN THIS TYPE OF WEAR,0,4333,4333,0,1,ReadyContext,11,False,False
+buffered,stream_138_EN_en_138_MLCommons__peoples_speech__dirty__validation__43,EN,THAT EXACT LIKE THING THAT'S GOING TO MAKE EVERYTHING BETTER RIGHT BUT WE HAVE EACH,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_138_EN_en_138_MLCommons__peoples_speech__dirty__validation__43,EN,THIS EXPERIENCE SO THAT,6000,7190,1190,1,1,UserStop,4,False,True
+buffered,stream_13_EN_en_013_MLCommons__peoples_speech__clean__test__20,EN,SEEING HERE IS THE NICE WARM INSIDE THE,0,2760,2760,0,1,UserStop,8,True,False
+buffered,stream_140_EN_en_140_MLCommons__peoples_speech__dirty__validation__45,EN,I THINK IT'S INCREDIBLE I,0,1862,1862,0,1,UserStop,5,False,False
+buffered,stream_141_EN_en_141_MLCommons__peoples_speech__dirty__validation__46,EN,IN,0,900,900,0,1,UserStop,1,True,True
+buffered,stream_143_EN_en_143_MLCommons__peoples_speech__dirty__validation__48,EN,EVERYTHING WERE IN ESCAPE,0,8220,8220,0 1,2,MaxDuration,4,False,True
+buffered,stream_144_EN_en_144_MLCommons__peoples_speech__dirty__validation__49,EN,GREAT PERFECT,0,1960,1960,0,1,UserStop,2,False,True
+buffered,stream_145_EN_en_145_MLCommons__peoples_speech__dirty__validation__5,EN,YES,0,833,833,0,1,UserStop,1,False,True
+buffered,stream_146_EN_en_146_MLCommons__peoples_speech__dirty__validation__6,EN,IN OTHER WORDS WHAT IS THAT BIG CRAZY GOAL THAT WE AM THAT,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_146_EN_en_146_MLCommons__peoples_speech__dirty__validation__6,EN,THIS MOVEMENT THE STICKLE INCLUSION MOVEMENT I'M SO,6000,10100,4100,1,1,ReadyContext,8,False,False
+buffered,stream_147_EN_en_147_MLCommons__peoples_speech__dirty__validation__7,EN,WHAT IS THIS,0,3100,3100,0,1,UserStop,3,False,True
+buffered,stream_148_EN_en_148_MLCommons__peoples_speech__dirty__validation__8,EN,I HAVE CANADAYS,0,2500,2500,0,1,UserStop,3,False,True
+buffered,stream_149_EN_en_149_MLCommons__peoples_speech__dirty__validation__9,EN,I STILL FEEL THE DEVICE IS IT,0,6600,6600,0 1,2,ReadyContext,7,False,False
+buffered,stream_14_EN_en_014_MLCommons__peoples_speech__clean__test__21,EN,SAY TO YOU THESE WALLS AND YOU HAVE A PASSIVE HOUSE BECAUSE THERE ARE TOO MANY FACTORS INVOLVED WHEN,0,6850,6850,0 1,2,ReadyContext,19,False,False
+buffered,stream_150_EN_en_150_google__fleurs__en_us__validation__0,EN,WHEN YOU CALL SOME ONE WHO IS THOUSANDS OF MILES AWAY YOU ARE USING A SATELLIT,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_155_EN_en_155_google__fleurs__en_us__validation__13,EN,ALTHOUGH FREE PEOPLE WERE INSIDE THE HOUSE WHEN THE CAR IMPACTED IT,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_155_EN_en_155_google__fleurs__en_us__validation__13,EN,HURT,6000,7540,1540,1,1,UserStop,1,False,True
+buffered,stream_156_EN_en_156_google__fleurs__en_us__validation__14,EN,THESE THEORIES SUGGEST THAT PEOPLE HUSSARY KNEES AND OR DESIRES WHICH HAVE,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_156_EN_en_156_google__fleurs__en_us__validation__14,EN,NO EYES AS A MATURE TO ADULT HOOD,6000,10060,4060,1,1,ReadyContext,8,False,False
+buffered,stream_157_EN_en_157_google__fleurs__en_us__validation__15,EN,SHE CAME TO THIS CONCLUSION DUE TO THE MULTITUDE OF POSIT,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_157_EN_en_157_google__fleurs__en_us__validation__15,EN,ENCOURAGEMENT SENT TO HER BY BOTH FEMALE AND MALE INDIVIDUALS URGING THAT CONTRACE,6000,12000,6000,1,1,ReadyContext,13,False,False
+buffered,stream_157_EN_en_157_google__fleurs__en_us__validation__15,EN,HE CONSIDERED MEDICAL NECESSITY,12000,16400,4400,2,1,UserStop,4,False,True
+buffered,stream_158_EN_en_158_google__fleurs__en_us__validation__16,EN,DUE TO THE LONG DISEAU IN THE CONTINENT NOW ALMOST WERE UNABLE TO MAKE THE JOURNEY MAK,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_158_EN_en_158_google__fleurs__en_us__validation__16,EN,IS THE PRIMARY BRAZING ANIMAL IN THE GOBALUS,6000,11400,5400,1,1,ReadyContext,8,False,False
+buffered,stream_15_EN_en_015_MLCommons__peoples_speech__clean__test__22,EN,IN ONE OF THE,0,1166,1166,0,1,UserStop,4,True,True
+buffered,stream_162_EN_en_162_google__fleurs__en_us__validation__2,EN,THE YOUNG ALSO HOPES TO FINALIZE A FUND TO HELP COUNTRIES AFFECTED BY GLO,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_162_EN_en_162_google__fleurs__en_us__validation__2,EN,WITH THE IMPACTS,6000,7920,1920,1,1,UserStop,3,False,True
+buffered,stream_167_EN_en_167_google__fleurs__en_us__validation__24,EN,IF YOU VISIT THE ARCTIC OR AN ARCTIC AREAS,0,6000,6000,0,1,ReadyContext,9,False,False
+buffered,stream_167_EN_en_167_google__fleurs__en_us__validation__24,EN,YOU WILL EXPERIENCE THE POLAR NIGHT WHICH MEANS THAT THE SUN DOESN'T RISE AB,6000,12000,6000,1,1,ReadyContext,14,False,False
+buffered,stream_168_EN_en_168_google__fleurs__en_us__validation__25,EN,SCHEME,0,10680,10680,0,1,MaxDuration,1,False,True
+buffered,stream_169_EN_en_169_google__fleurs__en_us__validation__26,EN,A FORMER PHILIPINAL POLICEMAN HAS KEPT HONG KONTOUR'S,0,6000,6000,0,1,ReadyContext,8,False,False
+buffered,stream_169_EN_en_169_google__fleurs__en_us__validation__26,EN,A HIGH TRACK IN THEIR BUS IN MANILA THE CAPITAL OF THE PHILIPPINES,6000,11700,5700,1,1,ReadyContext,13,False,False
+buffered,stream_16_EN_en_016_MLCommons__peoples_speech__clean__test__23,EN,THIS IS THE PATH THAT WE'RE WORKING ON P HS JUST MY ABBREVIATION FOR PASSIVE HOUSE,0,5263,5263,0,1,ReadyContext,16,False,False
+buffered,stream_17_EN_en_017_MLCommons__peoples_speech__clean__test__24,EN,NOBODY KNEW THEN THAT THEY WERE CREATING A CONVICTIVE PATHWAY BUT DOES NOT MORE,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_17_EN_en_017_MLCommons__peoples_speech__clean__test__24,EN,TAKE MORE TIME FOR THE SHE ROCK OF FIRST,6000,9500,3500,1,1,ReadyContext,9,False,False
+buffered,stream_17_EN_en_017_MLCommons__peoples_speech__clean__test__24,EN,BECAUSE SHE ROCKE CAME NEXT WEEK AND THAT WAS EASIER SO,9500,14300,4800,2,1,ReadyContext,11,False,False
+buffered,stream_183_EN_en_183_google__fleurs__en_us__validation__39,EN,HER FIRST WAS CALHOUN WHERE SHE EARNED I DID NOT FINISH IN HER FIRST RU,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_183_EN_en_183_google__fleurs__en_us__validation__39,EN,SIX OF THE ONE HUNDRED SIXTEEN COMPETITORS HAD THE SAME RESULT IN THAT RACE,6000,12000,6000,1,1,ReadyContext,14,False,False
+buffered,stream_186_EN_en_186_google__fleurs__en_us__validation__41,EN,HOWEVER MOST SCIENCE ARE INDICATED ONLY IN CATALAN BECAUSE IT IS,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_186_EN_en_186_google__fleurs__en_us__validation__41,EN,BY LAW AS THE FIRST OFFICIAL LANGUAGE,6000,9840,3840,1,1,ReadyContext,7,False,False
+buffered,stream_188_EN_en_188_google__fleurs__en_us__validation__43,EN,SOME ANIMALS SUCH AS ELEPHANTS WOULD INJURAFTS TEND TO APPROACH CLO,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_188_EN_en_188_google__fleurs__en_us__validation__43,EN,STANDARD WILL ALLOW A GOOD VIEW,6000,10980,4980,1 2,2,UserStop,6,False,False
+buffered,stream_18_EN_en_018_MLCommons__peoples_speech__clean__test__25,EN,THE REMOVING IS INSIGNIFICANT,0,3083,3083,0,1,UserStop,4,False,True
+buffered,stream_193_EN_en_193_google__fleurs__en_us__validation__48,EN,HOLN'S MEN'S VISUALLY IMPAIRED SKEAR JEFF CHRIS GAL AND GUIDE ANNA O'GAR SIN,0,10400,10400,0 1,2,MaxDuration,13,False,False
+buffered,stream_193_EN_en_193_google__fleurs__en_us__validation__48,EN,PHINEAS FOURTEENTH IN THE SUPER G SOUTH CAREER'S JO,10400,16400,6000,2,1,ReadyContext,9,False,False
+buffered,stream_193_EN_en_193_google__fleurs__en_us__validation__48,EN,NEW YORK PARK FOR IF IN THE MEN'S SITTING SUPER G,16400,23440,7040,3 4,2,ReadyContext,11,False,False
+buffered,stream_194_EN_en_194_google__fleurs__en_us__validation__49,EN,ARGENTINA IS WELL KNOWN FOR HAVING ONE OF THE BEST POL TEENS AND PLA,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_196_EN_en_196_google__fleurs__en_us__validation__6,EN,SOME FESTIVALS HAVE SPECIAL CAMPING AREAS FOR FAMILIES WITH YOUNG CHILDREN,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_198_EN_en_198_google__fleurs__en_us__validation__8,EN,I PRONOUNCE SHE IS RELATIVELY EASY IN ITALIAN SINCE MOST WARS ARE PRONOUNCED,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_198_EN_en_198_google__fleurs__en_us__validation__8,EN,HOW THEY ARE WRITTEN,6000,8800,2800,1,1,UserStop,4,False,True
+buffered,stream_19_EN_en_019_MLCommons__peoples_speech__clean__test__26,EN,SOMETHING AROUND SO I SAID WELL YOU'RE THE EXPERT I,0,3620,3620,0,1,ReadyContext,10,False,False
+buffered,stream_1_EN_en_001_MLCommons__peoples_speech__clean__test__1,EN,PASSING THE LAST LEGISLATIVE SESSION THE T,0,3050,3050,0,1,ReadyContext,7,False,False
+buffered,stream_200_EN_en_200_openslr__librispeech_asr__clean__test__0,EN,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS,0,3505,3505,0,1,ReadyContext,8,False,False
+buffered,stream_201_EN_en_201_openslr__librispeech_asr__clean__test__1,EN,THE ENGLISH FODED TO THE FRENCH BASKETS OF FLOWERS OF WHICH THEY HAD MADE A PLENTIFUL PROVISION,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_201_EN_en_201_openslr__librispeech_asr__clean__test__1,EN,ARRIVAL OF THE YOUNG PRINCESS THE FRENCH IN RETURN INVITED THE ENGLISH TO A SUPP,6000,12000,6000,1,1,ReadyContext,15,False,False
+buffered,stream_201_EN_en_201_openslr__librispeech_asr__clean__test__1,EN,WAS TO BE GIVEN THE NEXT DAY,12000,14225,2225,2,1,ReadyContext,7,False,False
+buffered,stream_202_EN_en_202_openslr__librispeech_asr__clean__test__10,EN,I CAN PERCEIVE LOVE CLEARLY ENOUGH,0,3035,3035,0,1,UserStop,6,False,False
+buffered,stream_203_EN_en_203_openslr__librispeech_asr__clean__test__11,EN,I AM CONVINCED OF WHAT I SAY SAID THE COUNT,0,3195,3195,0,1,ReadyContext,10,False,False
+buffered,stream_204_EN_en_204_openslr__librispeech_asr__clean__test__12,EN,IT IS ANNOYANCE THEN,0,1940,1940,0,1,UserStop,4,False,True
+buffered,stream_205_EN_en_205_openslr__librispeech_asr__clean__test__13,EN,IN THOSE VERY TERMS I EVEN ADDED MORE,0,2940,2940,0,1,ReadyContext,8,False,False
+buffered,stream_206_EN_en_206_openslr__librispeech_asr__clean__test__14,EN,BUT CONTINUED RAOUL NOT INTERRUPTED BY THIS MOVEMENT OF HIS FRIEND HEAVEN,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_206_EN_en_206_openslr__librispeech_asr__clean__test__14,EN,THE FRENCH WHO ARE PRONOUNCED TO BE THOUGHTLESS AND INDISCREET RECKLESS EVEN ARE CAP,6000,12000,6000,1,1,ReadyContext,14,False,False
+buffered,stream_206_EN_en_206_openslr__librispeech_asr__clean__test__14,EN,A CALM AND SOUND JUDGMENT TO BEAR ON MATTERS OF SUCH HIGH IMPORTANCE,12000,16840,4840,2,1,ReadyContext,13,False,False
+buffered,stream_207_EN_en_207_openslr__librispeech_asr__clean__test__15,EN,THUS IT IS THAT THE HONOR OF THREE IS SAVED OUR COUNTRY OUR MASTERS,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_208_EN_en_208_openslr__librispeech_asr__clean__test__16,EN,YES I NEED REPOSE MANY THINGS HAVE AGITATED ME TO DAY BOTH IN MIND AND BO,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_208_EN_en_208_openslr__librispeech_asr__clean__test__16,EN,WHEN YOU RETURN TO MORROW I SHALL NO LONGER BE THE SAME MAN,6000,10015,4015,1,1,ReadyContext,13,False,False
+buffered,stream_209_EN_en_209_openslr__librispeech_asr__clean__test__17,EN,BUT IN THIS FRIENDLY PRESSURE RAOUL COULD DETECT THE NERVOUS AGITATION OF A GREAT INTERNAL,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_20_EN_en_020_MLCommons__peoples_speech__clean__test__27,EN,I WORK AM,0,970,970,0,1,UserStop,3,False,True
+buffered,stream_210_EN_en_210_openslr__librispeech_asr__clean__test__18,EN,THE NIGHT WAS CLEAR STARLIT AND SPLENDID THE TEMPEST HAD PASSED AWAY AND THE SWE,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_210_EN_en_210_openslr__librispeech_asr__clean__test__18,EN,OF THE EVENING HAD RESTORED LIFE PEACE AND SECURITY EVERYWHERE,6000,10810,4810,1,1,ReadyContext,10,False,False
+buffered,stream_211_EN_en_211_openslr__librispeech_asr__clean__test__19,EN,UPON THE LARGE SQUARE IN FRONT OF THE HOTEL THE SHADOWS OF THE TENTS INTERSECTED BY,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_211_EN_en_211_openslr__librispeech_asr__clean__test__19,EN,MOONBEAMS FORMED AS IT WERE A HUGE MOSAIC OF JET AND YELLOW FLAGSTONES,6000,11645,5645,1,1,ReadyContext,13,False,False
+buffered,stream_212_EN_en_212_openslr__librispeech_asr__clean__test__2,EN,CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY,0,5025,5025,0,1,ReadyContext,11,False,False
+buffered,stream_213_EN_en_213_openslr__librispeech_asr__clean__test__20,EN,BRAGGLOWN WATCHED FOR SOME TIME THE CONDUCT OF THE TWO LOVERS LISTENED TO THE LO,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_213_EN_en_213_openslr__librispeech_asr__clean__test__20,EN,SILVER SLUMBERS OF MANICAMP WHO SNORED AS IMPERIOUSLY AS THOUGH HE WAS WEARING HIS,6000,12000,6000,1,1,ReadyContext,14,False,False
+buffered,stream_213_EN_en_213_openslr__librispeech_asr__clean__test__20,EN,INSTEAD OF HIS VIOLET SUIT,12000,14400,2400,2,1,UserStop,5,False,False
+buffered,stream_214_EN_en_214_openslr__librispeech_asr__clean__test__21,EN,GOLIATH MAKES ANOTHER DISCOVERY,0,3025,3025,0,1,UserStop,4,False,True
+buffered,stream_215_EN_en_215_openslr__librispeech_asr__clean__test__22,EN,THERE WERE CERTAINLY NO NEAR THE SOLUTION OF THEIR PROBLEM,0,3200,3200,0,1,ReadyContext,10,False,False
+buffered,stream_216_EN_en_216_openslr__librispeech_asr__clean__test__23,EN,THE POOR LITTLE THINGS CRIED CYNTHIA THINK OF THEM HAVING BEEN TURNED TO THE WALL ALL THESE YEARS,0,5560,5560,0,1,ReadyContext,18,False,False
+buffered,stream_217_EN_en_217_openslr__librispeech_asr__clean__test__24,EN,NOW WHAT IS THE SENSE OF IT TWO INNOCENT BABIES LIKE THAT,0,3385,3385,0,1,ReadyContext,12,False,False
+buffered,stream_218_EN_en_218_openslr__librispeech_asr__clean__test__25,EN,BUT JOYCE HAD NOT BEEN LISTENING ALL AT ONCE SHE PUT DOWN HER CANDLE ON THE TABLE AND FACED HER,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_219_EN_en_219_openslr__librispeech_asr__clean__test__26,EN,THE TWIN BROTHER DID SOMETHING SHE DIDN'T LIKE AND SHE TURNED HIS PICTURE TO THE WALL,0,5035,5035,0,1,ReadyContext,16,False,False
+buffered,stream_21_EN_en_021_MLCommons__peoples_speech__clean__test__28,EN,HOUSES THAT I'VE HELPED DESIGN THAT IF YOU INVITE FIFTEEN FRIENDS OVER YOUR HEATING YOUR HOUSE,0,5450,5450,0,1,ReadyContext,16,False,False
+buffered,stream_220_EN_en_220_openslr__librispeech_asr__clean__test__27,EN,HERS HAPPENED TO BE ON THE SAME FRAME TOO BUT SHE EVIDENTLY DIDN'T CARE ABOUT IT,0,4455,4455,0,1,ReadyContext,16,False,False
+buffered,stream_221_EN_en_221_openslr__librispeech_asr__clean__test__28,EN,NOW WHAT HAVE YOU TO SAY CYNTHIA SPRAGG,0,2820,2820,0,1,ReadyContext,8,False,False
+buffered,stream_222_EN_en_222_openslr__librispeech_asr__clean__test__29,EN,I THOUGHT WE WERE STUMPED AGAIN WHEN I FIRST SAW THAT PICTURE BUT IT'S BEEN OF SOME USE AFTER ALL,0,5185,5185,0,1,ReadyContext,20,False,False
+buffered,stream_223_EN_en_223_openslr__librispeech_asr__clean__test__3,EN,FROM THE RESPECT PAID HER ON ALL SIDES SHE SEEMED LIKE A QUEEN AND FROM THE AND WITH WHICH SHE WAS TREATED BY TWO OR THREE,0,9800,9800,0 1,2,MaxDuration,26,False,False
+buffered,stream_223_EN_en_223_openslr__librispeech_asr__clean__test__3,EN,AN OBJECT OF WORSHIP THE QUEEN MOTHER GAVE THE FRENCH THE MOST AFFECTIONATE RECEPTION,9800,15800,6000,2,1,ReadyContext,14,False,False
+buffered,stream_223_EN_en_223_openslr__librispeech_asr__clean__test__3,EN,WAS HER NATIVE COUNTRY AND SHE HAD SUFFERED TOO MUCH UNHAPPINESS IN ENGLAND FOR ENGLAND TO FORGET FRIENDS,15800,23315,7515,3 4,2,ReadyContext,18,False,False
+buffered,stream_224_EN_en_224_openslr__librispeech_asr__clean__test__30,EN,DO YOU SUPPOSE THE MINIATURE WAS A COPY OF THE SAME THING,0,3405,3405,0,1,ReadyContext,12,False,False
+buffered,stream_225_EN_en_225_openslr__librispeech_asr__clean__test__31,EN,ONE IN THE WORLD IS IT QUERIED JOYCE,0,2690,2690,0,1,ReadyContext,8,False,False
+buffered,stream_226_EN_en_226_openslr__librispeech_asr__clean__test__32,EN,MAY WORRY ME TERRIBLY AND BESIDES I'D LIKE TO SEE WHAT THIS LOVELY FURNITURE LOOKS LIKE WITHOUT SUCH,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_226_EN_en_226_openslr__librispeech_asr__clean__test__32,EN,PIECE OF DUST ALL OVER IT GOOD SCHEME SIN,6000,9240,3240,1,1,ReadyContext,9,False,False
+buffered,stream_227_EN_en_227_openslr__librispeech_asr__clean__test__33,EN,WILL COME IN HERE THIS AFTERNOON WITH OLD CLOTHES ON AND HALF A REGULAR HOUSE CLEANING,0,4655,4655,0,1,ReadyContext,16,False,False
+buffered,stream_228_EN_en_228_openslr__librispeech_asr__clean__test__34,EN,IT CAN'T HURT ANYTHING I'M SURE FOR WE WON'T DISTURB THINGS AT ALL,0,4305,4305,0,1,ReadyContext,13,False,False
+buffered,stream_229_EN_en_229_openslr__librispeech_asr__clean__test__35,EN,THIS THOUGHT HOWEVER DID NOT ENTER THE HEADS OF THE ENTHUSIASTIC PAIR,0,4720,4720,0,1,ReadyContext,12,False,False
+buffered,stream_22_EN_en_022_MLCommons__peoples_speech__clean__test__29,EN,TO OUR PASSIVE HOUSES,0,2140,2140,0,1,UserStop,4,False,True
+buffered,stream_230_EN_en_230_openslr__librispeech_asr__clean__test__36,EN,SMUGGLING THE HOUSE CLEANING PARAPHERNALIA INTO THE CELLAR WINDOW UNOBSERVED THAT AFTER,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_230_EN_en_230_openslr__librispeech_asr__clean__test__36,EN,PROVED NO EASY TASK FOR CYNTHIA HAD ADDED A WHISKED BROOM AND DUST PAN TO,6000,12000,6000,1,1,UserStop,15,True,False
+buffered,stream_231_EN_en_231_openslr__librispeech_asr__clean__test__37,EN,THE LURE PROVED TOO MUCH FOR HIM AND HE CAME SPORTING AFTER IT AS FRISKLY AS A YOUNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_231_EN_en_231_openslr__librispeech_asr__clean__test__37,EN,MUCH TO CYNTHIA'S DELIGHT WHEN SHE CAUGHT SIGHT OF HIM,6000,9205,3205,1,1,ReadyContext,10,False,False
+buffered,stream_232_EN_en_232_openslr__librispeech_asr__clean__test__38,EN,OH LET HIM COME ALONG SHE URGED I DO LOVE TO SEE HIM ABOUT THAT OLD HOUSE,0,5410,5410,0,1,ReadyContext,17,False,False
+buffered,stream_233_EN_en_233_openslr__librispeech_asr__clean__test__39,EN,HE MAKES IT SORT OF COSIER,0,2140,2140,0,1,UserStop,6,False,False
+buffered,stream_234_EN_en_234_openslr__librispeech_asr__clean__test__4,EN,SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_234_EN_en_234_openslr__librispeech_asr__clean__test__4,EN,BOTH BEEN HOSPITABLY RECEIVED AND WERE A BRILLIANT FUTURE OPENED FOR THEM,6000,11065,5065,1,1,ReadyContext,12,False,False
+buffered,stream_235_EN_en_235_openslr__librispeech_asr__clean__test__40,EN,NOW LET'S DUST THE FURNITURE AND PICTURES,0,2575,2575,0,1,ReadyContext,7,False,False
+buffered,stream_236_EN_en_236_openslr__librispeech_asr__clean__test__41,EN,YET LITTLE AS IT WAS IT HAD ALREADY MADE A VAST DIFFERENCE IN THE ASPECT,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_237_EN_en_237_openslr__librispeech_asr__clean__test__42,EN,SURFACE DUST AT LEAST HAD BEEN REMOVED AND THE FINE OLD FURNITURE GAVE A HINT OF ITS,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_237_EN_en_237_openslr__librispeech_asr__clean__test__42,EN,AND POLISH,6000,7355,1355,1,1,UserStop,2,False,True
+buffered,stream_238_EN_en_238_openslr__librispeech_asr__clean__test__43,EN,THEN SHE SUDDENLY REMARKED,0,1895,1895,0,1,UserStop,4,False,True
+buffered,stream_239_EN_en_239_openslr__librispeech_asr__clean__test__44,EN,AND MY POCKET MONEY IS GETTING LOW AGAIN AND YOU HAVEN'T ANY LEFT AS USUAL,0,4850,4850,0,1,ReadyContext,15,False,False
+buffered,stream_23_EN_en_023_MLCommons__peoples_speech__clean__test__3,EN,PAST HOUSE THE,0,1130,1130,0,1,UserStop,3,True,True
+buffered,stream_240_EN_en_240_openslr__librispeech_asr__clean__test__45,EN,THEY SAY ILLUMINATION BY CANDLE LIGHT IS THE PRETTIEST IN THE WORLD,0,4050,4050,0,1,ReadyContext,12,False,False
+buffered,stream_241_EN_en_241_openslr__librispeech_asr__clean__test__46,EN,WHY IT'S GOLIATH AS USUAL THEY BOTH CRIED PEERING IN,0,4120,4120,0,1,UserStop,10,True,False
+buffered,stream_242_EN_en_242_openslr__librispeech_asr__clean__test__47,EN,ISN'T HE THE GREATEST FOR GETTING INTO ODD CORNERS,0,3085,3085,0,1,ReadyContext,9,False,False
+buffered,stream_243_EN_en_243_openslr__librispeech_asr__clean__test__48,EN,FORGETTING ALL THEIR WEARINESS THEY SEIZED THEIR CANDLES AND SCURRIED THROUGH THE HOUSE FINDING ON OCCASION,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_243_EN_en_243_openslr__librispeech_asr__clean__test__48,EN,TUCKED AWAY IN SOME ODD CORNER,6000,8270,2270,1,1,UserStop,6,False,False
+buffered,stream_244_EN_en_244_openslr__librispeech_asr__clean__test__49,EN,WELL I'M CONVINCED THAT THE BOARDED UP HOUSE MYSTERY HAPPENED NOT EARLIER THAN APRIL SIX,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_244_EN_en_244_openslr__librispeech_asr__clean__test__49,EN,EIGHTEEN SIXTY ONE AND PROBABLY NOT MUCH LATER,6000,9875,3875,1,1,ReadyContext,8,False,False
+buffered,stream_245_EN_en_245_openslr__librispeech_asr__clean__test__5,EN,THE COUNT HAD THROWN HIMSELF BACK ON HIS SEAT LEANING HIS SHOULDERS AGAINST A PARTITION,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_245_EN_en_245_openslr__librispeech_asr__clean__test__5,EN,AND REMAIN THUS HIS FACE BURIED IN HIS HANDS WITH HEAVING CHEST,6000,12000,6000,1,1,ReadyContext,12,False,False
+buffered,stream_245_EN_en_245_openslr__librispeech_asr__clean__test__5,EN,LIMBS,12000,13160,1160,2,1,UserStop,1,False,True
+buffered,stream_246_EN_en_246_openslr__librispeech_asr__clean__test__6,EN,THIS HAS INDEED BEEN AN HARASSING DAY CONTINUED THE YOUNG MAN HIS EYES FIXED UPON HIS FRIEND,0,5850,5850,0,1,ReadyContext,17,False,False
+buffered,stream_247_EN_en_247_openslr__librispeech_asr__clean__test__7,EN,YOU WILL BE FRANK WITH ME I ALWAYS AM,0,3315,3315,0,1,ReadyContext,9,False,False
+buffered,stream_248_EN_en_248_openslr__librispeech_asr__clean__test__8,EN,CAN YOU IMAGINE WHY BUCKINGHAM HAS BEEN SO VIOLENT I SUSPECT,0,4785,4785,0,1,ReadyContext,11,False,False
+buffered,stream_249_EN_en_249_openslr__librispeech_asr__clean__test__9,EN,IT IS YOU WHO ARE MISTAKEN RAOUL I HAVE READ HIS DISTRESS IN HIS EYES IN HIS EVERY GESTURE,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_249_EN_en_249_openslr__librispeech_asr__clean__test__9,EN,THE WHOLE DAY,6000,7280,1280,1,1,UserStop,3,False,True
+buffered,stream_24_EN_en_024_MLCommons__peoples_speech__clean__test__30,EN,THAT'S THE STANDARD MOST,0,1290,1290,0,1,UserStop,4,False,True
+buffered,stream_250_EN_en_250_openslr__librispeech_asr__other__test__0,EN,I'M FROM THE CUTTER LYING OFF THE COAST,0,2095,2095,0,1,ReadyContext,8,False,False
+buffered,stream_251_EN_en_251_openslr__librispeech_asr__other__test__1,EN,DON'T CRY HE SAID I WAS OBLIGED TO COME,0,2510,2510,0,1,ReadyContext,9,False,False
+buffered,stream_252_EN_en_252_openslr__librispeech_asr__other__test__10,EN,COLD WATER CAME ON THIS IDEA DIRECTLY AS HE RECALLED THE FACT THAT THE DARKNESS WAS INTENSE AND CELIA,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_253_EN_en_253_openslr__librispeech_asr__other__test__11,EN,I'LL SOON SHOW THEM THAT I AM NOT GOING TO BE PLAYED WITH,0,2930,2930,0,1,UserStop,13,True,False
+buffered,stream_254_EN_en_254_openslr__librispeech_asr__other__test__12,EN,FOR IT SUDDENLY OCCURRED TO HIM THAT HE WAS NOT ONLY A PRISONER BUT A PRISONER IN THE POWER OF A VERY RECKLESS SET OF PEOPLE,0,6000,6000,0,1,ReadyContext,26,False,False
+buffered,stream_254_EN_en_254_openslr__librispeech_asr__other__test__12,EN,NOTHING,6000,7145,1145,1,1,UserStop,1,False,True
+buffered,stream_255_EN_en_255_openslr__librispeech_asr__other__test__13,EN,NO HE THOUGHT TO HIMSELF I DON'T BELIEVE THEY WOULD KILL ME BUT THEY WOULD KNOCK ME ABOUT,0,5380,5380,0,1,ReadyContext,18,False,False
+buffered,stream_256_EN_en_256_openslr__librispeech_asr__other__test__14,EN,THE KICKIE HAD RECEIVED WAS A FORETASTE OF WHAT HE MIGHT EXPECT AND AFTER A LITTLE CONSIDERATION HE CAME TO THE CONC,0,6000,6000,0,1,ReadyContext,22,False,False
+buffered,stream_256_EN_en_256_openslr__librispeech_asr__other__test__14,EN,DUTY WAS TO ESCAPE AND GET BACK TO THE CUTTER AS QUICKLY AS HE COULD,6000,9710,3710,1,1,ReadyContext,15,False,False
+buffered,stream_257_EN_en_257_openslr__librispeech_asr__other__test__15,EN,TO DO THIS HE MUST SCHEME LIE HID TILL MORNING THAN MAKE FOR THE NEAREST POINT SIGNAL FOR HELP,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_257_EN_en_257_openslr__librispeech_asr__other__test__15,EN,CREW WERE ALREADY SEARCHING FOR HIM ESCAPE,6000,9610,3610,1 2,2,ReadyContext,7,False,False
+buffered,stream_258_EN_en_258_openslr__librispeech_asr__other__test__16,EN,THE WINDOW WAS BARRED BUT HE WENT TO IT AND TRIED THE BARS ONE BY ONE TO FIND THEM ALL SOLIDLY FITTED INTO THE STONE SI,0,6000,6000,0,1,ReadyContext,26,False,False
+buffered,stream_259_EN_en_259_openslr__librispeech_asr__other__test__17,EN,NEXT MOMENT AS HE FELT HIS WAY ABOUT HIS HAND TOUCHED AN OLD FASHIONED MARBLE MANTELPIECE FIRE,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_259_EN_en_259_openslr__librispeech_asr__other__test__17,EN,ME,6000,6675,675,1,1,UserStop,1,False,True
+buffered,stream_25_EN_en_025_MLCommons__peoples_speech__clean__test__31,EN,THE BASEMENT WAS NOT ALL THAT I'M FINISHED SO I HAVE AN OPPORTUNITY,0,5740,5740,0,1,ReadyContext,13,False,False
+buffered,stream_260_EN_en_260_openslr__librispeech_asr__other__test__18,EN,YES IF OTHER WAYS FAILED HE COULD ESCAPE UP THE CHIMNEY,0,3110,3110,0,1,ReadyContext,11,False,False
+buffered,stream_261_EN_en_261_openslr__librispeech_asr__other__test__19,EN,NO THAT WAS TOO BAD HE COULD NOT DO THAT,0,2365,2365,0,1,ReadyContext,10,False,False
+buffered,stream_262_EN_en_262_openslr__librispeech_asr__other__test__2,EN,AND AND YOU HAVE NOT FOUND OUT ANYTHING CAME IN QUICK FRIGHTENED TONES,0,5020,5020,0,1,ReadyContext,13,False,False
+buffered,stream_263_EN_en_263_openslr__librispeech_asr__other__test__20,EN,SYMPATHY AND PITY FOR THE DWELLERS IN THE HOES WERE COMPLETELY GONE NOW AND HE SET HIS TEETH FAST AND MENTALLY,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_263_EN_en_263_openslr__librispeech_asr__other__test__20,EN,WEAK IDIOT FOR EVER THINKING ABOUT SUCH PEOPLE,6000,8780,2780,1,1,ReadyContext,8,False,False
+buffered,stream_264_EN_en_264_openslr__librispeech_asr__other__test__21,EN,A NARROW TABLE AGAINST THE WALL IN TWO PLACES,0,2960,2960,0,1,ReadyContext,9,False,False
+buffered,stream_265_EN_en_265_openslr__librispeech_asr__other__test__22,EN,HE WENT AND TRIED TO FORCE HIS HEAD THROUGH RECALLING AS HE DID THAT WHERE A PERSON'S HEAD WOULD GO THE REST OF THE BODY WOULD PASS,0,5870,5870,0,1,ReadyContext,27,False,False
+buffered,stream_266_EN_en_266_openslr__librispeech_asr__other__test__23,EN,BUT THERE WAS NO CHANCE FOR HIS BODY THERE THAT WOULD NOT GO FIRST,0,3365,3365,0,1,ReadyContext,14,False,False
+buffered,stream_267_EN_en_267_openslr__librispeech_asr__other__test__24,EN,A FELLOW WHO WAS SHUT UP IN PRISON FOR LIFE MIGHT DO IT HE SAID BUT NOT IN A CASE LIKE THIS,0,5145,5145,0,1,ReadyContext,22,False,False
+buffered,stream_268_EN_en_268_openslr__librispeech_asr__other__test__25,EN,SURE YOU LOOK ROUND EVERYWHERE BOY YES FATHER QUITE,0,4210,4210,0,1,ReadyContext,9,False,False
+buffered,stream_269_EN_en_269_openslr__librispeech_asr__other__test__26,EN,I'M GOING HOME TO BREAKFAST,0,1830,1830,0,1,UserStop,5,False,False
+buffered,stream_26_EN_en_026_MLCommons__peoples_speech__clean__test__32,EN,THAT IS COST THEM THIRTY FIVE HUNDRED DOLLARS YEAR,0,6000,6000,0,1,ReadyContext,9,False,False
+buffered,stream_26_EN_en_026_MLCommons__peoples_speech__clean__test__32,EN,WHEN WE CAN BUILD THEM A HOUSE FOR ALMOST NO MORE MONEY FOR FIFTY PER CENT MORE DOWN BUT NO MORE,6000,12000,6000,1,1,ReadyContext,21,False,False
+buffered,stream_26_EN_en_026_MLCommons__peoples_speech__clean__test__32,EN,MONEY FOR FOUR HUNDRED DOLLARS A MONTH,12000,17400,5400,2,1,ReadyContext,7,False,False
+buffered,stream_270_EN_en_270_openslr__librispeech_asr__other__test__27,EN,SHALL I COME TO FATHER,0,2500,2500,0,1,UserStop,5,False,False
+buffered,stream_271_EN_en_271_openslr__librispeech_asr__other__test__28,EN,STOP HERE TILL SIR RISDON COMES DOWN AND TELL HIM I'M VERY SORRY THAT WE SHOULD HAVE CLEARED OUT LAST NIGHT ONLY,0,6000,6000,0,1,ReadyContext,22,False,False
+buffered,stream_271_EN_en_271_openslr__librispeech_asr__other__test__28,EN,JURY ANDY'S LOBSTER BOAT COMING INTO THE COVE AND CAME RUNNING TO SAY IT WAS A PARTY FROM THE CUTTER,6000,11400,5400,1,1,ReadyContext,20,False,False
+buffered,stream_271_EN_en_271_openslr__librispeech_asr__other__test__28,EN,OTHER,11400,12170,770,2,1,UserStop,1,False,True
+buffered,stream_272_EN_en_272_openslr__librispeech_asr__other__test__29,EN,TELL HIM NOT TO BE UNEASY TIS ALL RIGHT AND I'LL HAVE EVERYTHING CLEAR AWAY TO NIGHT,0,4325,4325,0,1,ReadyContext,17,False,False
+buffered,stream_273_EN_en_273_openslr__librispeech_asr__other__test__3,EN,I WISH YOU WOULD BELIEVE ME THAT I AM IN AS GREAT TROUBLE ABOUT IT AS YOU ARE,0,3830,3830,0,1,ReadyContext,18,False,False
+buffered,stream_274_EN_en_274_openslr__librispeech_asr__other__test__30,EN,THE DULL SOUND OF DEPARTING STEPS AND A LOW WHISTLING SOUND COMING DOWN THROUGH THE SKYLIGHT WINDOW INTO THE CABIN WHERE,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_274_EN_en_274_openslr__librispeech_asr__other__test__30,EN,WITH HIS HEAVY EYELIDS PRESSED DOWN MY SLEEP,6000,8605,2605,1,1,ReadyContext,8,False,False
+buffered,stream_275_EN_en_275_openslr__librispeech_asr__other__test__31,EN,WHAT A QUEER DREAM HE THOUGHT TO HIMSELF,0,2415,2415,0,1,ReadyContext,8,False,False
+buffered,stream_276_EN_en_276_openslr__librispeech_asr__other__test__32,EN,BUT HOW QUEER FOR MISTER GERT TO BE TALKING LIKE THAT TO ANDREW TALE THE BOY WHO HELPS THE COOK,0,5140,5140,0,1,ReadyContext,20,False,False
+buffered,stream_277_EN_en_277_openslr__librispeech_asr__other__test__33,EN,AND WHY DID ANDY CALL MISTER GOREFATHER,0,2700,2700,0,1,ReadyContext,7,False,False
+buffered,stream_278_EN_en_278_openslr__librispeech_asr__other__test__34,EN,THERE WAS AN INTERVAL OF THINKING OVER THIS NAUGHTY QUESTION DURING WHICH THE LOW WHISTLING WENT ON,0,4910,4910,0,1,UserStop,17,True,False
+buffered,stream_279_EN_en_279_openslr__librispeech_asr__other__test__35,EN,AND I'M HUNGRY TOO TELL I WAS UP I SUPPOSE,0,3165,3165,0,1,ReadyContext,10,False,False
+buffered,stream_27_EN_en_027_MLCommons__peoples_speech__clean__test__33,EN,IS CONDUCTIVE STRI,0,1590,1590,0,1,UserStop,3,False,True
+buffered,stream_280_EN_en_280_openslr__librispeech_asr__other__test__36,EN,NO HE WAS NOT DREAMING FOR HE WAS LOOKING OUT ON THE SEA OVER WHICH A FAINT MIST HU,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_280_EN_en_280_openslr__librispeech_asr__other__test__36,EN,SMOKE,6000,6795,795,1,1,UserStop,1,False,True
+buffered,stream_281_EN_en_281_openslr__librispeech_asr__other__test__37,EN,WHAT DID THEY SAY TILL SERVICE THEN THEY WOULD CLEAR ALL AWAY TO NIGHT SEE IF ANYTHING HAD BEEN LEFT ABOUT,0,8500,8500,0 1,2,MaxDuration,21,False,False
+buffered,stream_281_EN_en_281_openslr__librispeech_asr__other__test__37,EN,LOBSTER BOAT,8500,9975,1475,2,1,UserStop,2,False,True
+buffered,stream_282_EN_en_282_openslr__librispeech_asr__other__test__38,EN,ONCE OUT OF THAT ROOM HE COULD RUN AND BY DAYLIGHT THE SMUGGLERS DARE NOT HUNT HIM DOWN,0,4850,4850,0,1,ReadyContext,18,False,False
+buffered,stream_283_EN_en_283_openslr__librispeech_asr__other__test__39,EN,OH THOSE BARS HE MENTALLY EXCLAIMED AND HE WAS ADVANCING TOWARDS THEM JUST AS HE DREW NE,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_283_EN_en_283_openslr__librispeech_asr__other__test__39,EN,NOISE UNDER THE WINDOW A COUPLE OF HANDS SEIZED THE BARS THERE WAS A SCRATCHING OF BOOT TOES,6000,12000,6000,1,1,ReadyContext,18,False,False
+buffered,stream_283_EN_en_283_openslr__librispeech_asr__other__test__39,EN,AND RAM'S FACE APPEARED TO GAZE INTO THE ROOM MY INTENTION BUT INTO THE ASTONISHED COUNTENANCE OF THE,12000,18000,6000,2,1,UserStop,18,True,False
+buffered,stream_284_EN_en_284_openslr__librispeech_asr__other__test__4,EN,THAT MY FATHER SIR RISDON GRAHAM SMUGGLED GOODS HERE,0,3605,3605,0,1,ReadyContext,9,False,False
+buffered,stream_285_EN_en_285_openslr__librispeech_asr__other__test__40,EN,ROOM WAS THE FIRST TO RECOVER FROM HIS SURPRISE,0,2660,2660,0,1,ReadyContext,9,False,False
+buffered,stream_286_EN_en_286_openslr__librispeech_asr__other__test__41,EN,HULLO HE SAID WHO ARE YOU,0,2075,2075,0,1,UserStop,6,False,False
+buffered,stream_287_EN_en_287_openslr__librispeech_asr__other__test__42,EN,GO ROUND AND OPEN THE DOOR I WILL SHUT IN LAST NIGHT BY MISTAKE,0,3245,3245,0,1,ReadyContext,14,False,False
+buffered,stream_288_EN_en_288_openslr__librispeech_asr__other__test__43,EN,I SAW YOU LAST NIGHT AND WONDERED WHOSE BOY YOU WAS,0,2780,2780,0,1,ReadyContext,11,False,False
+buffered,stream_289_EN_en_289_openslr__librispeech_asr__other__test__44,EN,IT WAS YOUR FATHER KICKED FOR SHIRKING AND MY WELL I HARDLY KNOWED YOU,0,5035,5035,0,1,ReadyContext,14,False,False
+buffered,stream_28_EN_en_028_MLCommons__peoples_speech__clean__test__34,EN,ONE OF THESE HUNGRY COLD MINES,0,3100,3100,0,1,UserStop,6,False,False
+buffered,stream_290_EN_en_290_openslr__librispeech_asr__other__test__45,EN,NONSENSE,0,1315,1315,0,1,UserStop,1,False,True
+buffered,stream_291_EN_en_291_openslr__librispeech_asr__other__test__46,EN,WON'T DO SAID RAM GRIMLY,0,2005,2005,0,1,UserStop,5,False,False
+buffered,stream_292_EN_en_292_openslr__librispeech_asr__other__test__47,EN,THINK I DON'T KNOW YOU MISTER ORCHARD,0,2215,2215,0,1,ReadyContext,7,False,False
+buffered,stream_293_EN_en_293_openslr__librispeech_asr__other__test__48,EN,WON'T DO SAID RAOUL QUICKLY I KNOW YOU,0,2700,2700,0,1,ReadyContext,8,False,False
+buffered,stream_294_EN_en_294_openslr__librispeech_asr__other__test__49,EN,BEEN PLAYING THE SPINE THAT'S WHAT YOU'VE BEEN DOING WHO LOCKED YOU IN,0,3800,3800,0,1,UserStop,13,True,False
+buffered,stream_295_EN_en_295_openslr__librispeech_asr__other__test__5,EN,HE COULD NOT HELP IT HE HATE THE SMUGGLERS YOU SHALL NOT TELL,0,3425,3425,0,1,ReadyContext,13,False,False
+buffered,stream_296_EN_en_296_openslr__librispeech_asr__other__test__6,EN,PRAY PRAY SAY YOU WILL NOT,0,3100,3100,0,1,UserStop,6,False,False
+buffered,stream_297_EN_en_297_openslr__librispeech_asr__other__test__7,EN,THEN AS ARCHIE STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_297_EN_en_297_openslr__librispeech_asr__other__test__7,EN,AND AGAIN ALL WAS SILENT,6000,7690,1690,1,1,UserStop,5,False,False
+buffered,stream_298_EN_en_298_openslr__librispeech_asr__other__test__8,EN,HE LAUGHED BUT IT WAS A CURIOUS KIND OF LAUGH FULL OF VEXATION INJURED AMOUR PROPRI,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_298_EN_en_298_openslr__librispeech_asr__other__test__8,EN,THE LOVE OF OUR OWN DIGNITY OF WHICH ARQUEBAULD RAY STROKE IN THE FULL FLUSH OF HIS YOUNG BELIEF IN HIS IMP,6000,12000,6000,1,1,ReadyContext,22,False,False
+buffered,stream_298_EN_en_298_openslr__librispeech_asr__other__test__8,EN,THE BRITISH OFFICER HAD A PRETTY GOOD STOCK,12000,14730,2730,2,1,ReadyContext,8,False,False
+buffered,stream_299_EN_en_299_openslr__librispeech_asr__other__test__9,EN,AND ALL COMES OF DRESSING UP IN THIS STUPID WAY LIKE A ROUGH FISHER LAD,0,3990,3990,0,1,ReadyContext,15,False,False
+buffered,stream_29_EN_en_029_MLCommons__peoples_speech__clean__test__35,EN,MY HOUSE HERE'S MY DECK,0,2750,2750,0,1,UserStop,5,False,False
+buffered,stream_2_EN_en_002_MLCommons__peoples_speech__clean__test__10,EN,HERE'S A THE WINDOW BOX THAT WE PUT IN USING THIS NICE JIG THAT,0,4500,4500,0,1,ReadyContext,14,False,False
+buffered,stream_300_VI_vi_300_google__fleurs__vi_vn__validation__0,VI,MỘT SỐ LOÀI ĐỘNG VẬT NHƯ VOI VÀ HƯ CÂU CỔ,0,5600,5600,0,1,ReadyContext,11,False,False
+buffered,stream_300_VI_vi_300_google__fleurs__vi_vn__validation__0,VI,XE VÀ CHỈ VỚI CÁC DỤNG CỤ BÌNH THƯỜNG,5600,10000,4400,1,1,ReadyContext,9,False,False
+buffered,stream_300_VI_vi_300_google__fleurs__vi_vn__validation__0,VI,TA CŨNG SẼ MỘT CÁCH DỄ DÀNG,10000,14940,4940,2 3,2,ReadyContext,7,False,False
+buffered,stream_301_VI_vi_301_google__fleurs__vi_vn__validation__1,VI,ĐIỆN THOẠI VỀ TIN NÓI CHUNG KHÔNG PHẢI LÀ SỰ THAY THẾ CHO ĐIỆN THOẠI DI ĐỘNG,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_301_VI_vi_301_google__fleurs__vi_vn__validation__1,VI,Ở NGOÀI TRỜI VÀ CÓ TẦM NHÌN THÔNG THOÁNG THẲNG ĐẾN VỆ TINH THÌ MỚI SỬ DỤNG ĐƯỢC,6000,10200,4200,1,1,ReadyContext,18,False,False
+buffered,stream_302_VI_vi_302_google__fleurs__vi_vn__validation__10,VI,LÚC ĐẦU TRANG PHỤC CHỊU ẢNH HƯỞNG NẶNG NỀ CỦA NỀN VĂN HÓA BISENTINE Ở,0,6000,6000,0,1,UserStop,15,True,False
+buffered,stream_303_VI_vi_303_google__fleurs__vi_vn__validation__100,VI,TÁM MƯƠI PHẦN TRĂM HÀNG HÓA CỦA CHÚNG TA BỊ ĐÁNH THUẾ THÔNG QUA THUẾ XUẤT NHẬP KHẨU,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_303_VI_vi_303_google__fleurs__vi_vn__validation__100,VI,NƯỚC TRUNG MỸ CHÚNG TÔI ĐỐI XỬ VỚI BẠN,6000,10700,4700,1 2,2,ReadyContext,9,False,False
+buffered,stream_304_VI_vi_304_google__fleurs__vi_vn__validation__101,VI,ĐIỀU NÀY ĐÃ TRỞ THÀNH THÔNG LỆ TUY NHIÊN,0,5100,5100,0,1,ReadyContext,9,False,False
+buffered,stream_304_VI_vi_304_google__fleurs__vi_vn__validation__101,VI,ĐÃ KHIẾN CHO BÁNH XE NGỰA NHANH BỊ HỎNG HƠN,5100,9500,4400,1,1,ReadyContext,10,False,False
+buffered,stream_305_VI_vi_305_google__fleurs__vi_vn__validation__102,VI,PARIS CÓ THỂ KHÔ HOẶC ƯỚT TRONG ĐÓ,0,7600,7600,0 1,2,ReadyContext,8,False,False
+buffered,stream_306_VI_vi_306_google__fleurs__vi_vn__validation__103,VI,VỚI GẦN BẢY NGÀN ĐẢO LỚN NHẤT LÀ ĐẢO HNCU NHẬT,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_306_VI_vi_306_google__fleurs__vi_vn__validation__103,VI,THÀNH HÒN ĐẢO LỚN THỨ BẢY TRÊN THẾ GIỚI,6000,10380,4380,1 2,2,ReadyContext,9,False,False
+buffered,stream_307_VI_vi_307_google__fleurs__vi_vn__validation__104,VI,TRÀN QUA ĐÂY KÉO RỘNG ĐẾN MỘT TRĂM F,0,4500,4500,0,1,ReadyContext,9,False,False
+buffered,stream_308_VI_vi_308_google__fleurs__vi_vn__validation__105,VI,LÀ MỘT TRONG NHỮNG NGÀY LỄ QUAN TRỌNG NHẤT CỦA THIÊN CHÚA GIÁO NHẰM,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_309_VI_vi_309_google__fleurs__vi_vn__validation__106,VI,TÔI KHÔNG BIẾT BẠN CÓ NHẬN RA HAY KHÔNG NHƯNG HẦU HẾT HÀNG HÓA TỪ TRUNG MỸ NHẬP,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_309_VI_vi_309_google__fleurs__vi_vn__validation__106,VI,ĐỀU ĐƯỢC MIỄN THUẾ,6000,9500,3500,1,1,UserStop,4,False,True
+buffered,stream_30_EN_en_030_MLCommons__peoples_speech__clean__test__36,EN,WATER CANNOT MOVE INTO THE WALL,0,3500,3500,0,1,UserStop,6,False,False
+buffered,stream_310_VI_vi_310_google__fleurs__vi_vn__validation__107,VI,Ở NHẬT NHỮNG BỮA TIỆC NHẮM HOA ANH ĐÀO ĐẦU TIÊN ĐƯỢC HOÀNG ĐẾ TỔ CHỨC RIÊNG CHO MÌNH,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_310_VI_vi_310_google__fleurs__vi_vn__validation__107,VI,VÀ NHỚ THÀNH VIÊN QUÝ TỘC QUÂN KHU DỰ ĐỊNH,6000,9780,3780,1,1,ReadyContext,10,False,False
+buffered,stream_311_VI_vi_311_google__fleurs__vi_vn__validation__108,VI,TRONG HỆ THỐNG CHUYÊN CHỞ CON THÔI ĐỘNG LỰC TẤT CẢ MỌI NGƯỜI ĐỀU KẾT NỐI VỚI HỖ TRỢ MỘT HỆ THỐNG CHUYÊN CHỞ BẰNG XE HƠI RIÊNG,0,10620,10620,0 1,2,MaxDuration,28,False,False
+buffered,stream_312_VI_vi_312_google__fleurs__vi_vn__validation__109,VI,MẶC DÙ CÓ BA NGƯỜI Ở TRONG NHÀ KHI CHIẾC XE ĐÂM VÀO NHƯNG KHÔNG AI BỊ THƯƠNG,0,5940,5940,0,1,ReadyContext,18,False,False
+buffered,stream_313_VI_vi_313_google__fleurs__vi_vn__validation__11,VI,ĐIỀU LỆ CẦN CÓ SỰ NHẤT TRÍ TỪ TẤT CẢ CÁC BAN TRƯỚC KHI SỬA ĐỔI VÀ CÁC BAN XEM,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_313_VI_vi_313_google__fleurs__vi_vn__validation__11,VI,TRUNG ƯƠNG ĐẾN MỨC ĐẠI DIỆN BAN THƯỜNG XUYÊN VẮNG MẶT,6000,9420,3420,1,1,ReadyContext,11,False,False
+buffered,stream_314_VI_vi_314_google__fleurs__vi_vn__validation__110,VI,SAU KHI CHỨNG KIẾN SỰ TAN THƯƠNG VÀ TÀN BẠO CỦA CHIẾN TRANH,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_314_VI_vi_314_google__fleurs__vi_vn__validation__110,VI,THẾ CHIẾN ĐỀU MONG MUỐN TRÁNH TÁI DIỄN TÌNH TRẠNG ĐÓ TRONG TƯƠNG LAI,6000,11900,5900,1 2,2,ReadyContext,14,False,False
+buffered,stream_315_VI_vi_315_google__fleurs__vi_vn__validation__111,VI,THEO BÁO CÁO THÔI CỦA TRÊN DIỆN RỘNG TIẾP DIỄN SUỐT ĐÊM,0,8500,8500,0 1,2,MaxDuration,12,False,False
+buffered,stream_315_VI_vi_315_google__fleurs__vi_vn__validation__111,VI,KHÔNG CÓ MẶT TRÊN ĐƯỜNG PHỐ BI KẾT,8500,14820,6320,2 3,2,ReadyContext,8,False,False
+buffered,stream_316_VI_vi_316_google__fleurs__vi_vn__validation__112,VI,MỘT SỐ LOÀI ĐỘNG VẬT NHƯ VÔI VÀ HÔ KEO CỔ,0,4700,4700,0,1,ReadyContext,11,False,False
+buffered,stream_316_VI_vi_316_google__fleurs__vi_vn__validation__112,VI,VÀ CHỈ VỚI CÁC DỤNG CỤ BÌNH THƯỜNG,4700,9400,4700,1,1,ReadyContext,8,False,False
+buffered,stream_316_VI_vi_316_google__fleurs__vi_vn__validation__112,VI,CŨNG SẼ QUAN SÁT MỘT CÁCH DỄ DÀNG,9400,12500,3100,2,1,ReadyContext,8,False,False
+buffered,stream_317_VI_vi_317_google__fleurs__vi_vn__validation__113,VI,CÁC CƠ QUAN TẠI ĐỊA PHƯƠNG ĐANG CẢNH BÁO,0,5100,5100,0,1,ReadyContext,9,False,False
+buffered,stream_317_VI_vi_317_google__fleurs__vi_vn__validation__113,VI,Ở VÙNG PHỤ CẬN CỦA NHÀ MÁY,5100,9200,4100,1,1,ReadyContext,7,False,False
+buffered,stream_317_VI_vi_317_google__fleurs__vi_vn__validation__113,VI,TRONG NHÀ TẤT CẢ THIẾT BỊ ĐIỀU HÒA KHÔNG KHÍ,9200,13900,4700,2,1,ReadyContext,10,False,False
+buffered,stream_317_VI_vi_317_google__fleurs__vi_vn__validation__113,VI,KHÔNG UỐNG NƯỚC MÁY,13900,16400,2500,3,1,UserStop,4,False,True
+buffered,stream_318_VI_vi_318_google__fleurs__vi_vn__validation__114,VI,MỘT TRĂM LINH TÁM ĐĨA CHAMPAN BÚT CHO MÓN ĐỔ DÁO,0,9100,9100,0 1,2,MaxDuration,11,False,False
+buffered,stream_318_VI_vi_318_google__fleurs__vi_vn__validation__114,VI,SÁU MÓN ĂN NHƯ ĐỒ NGỌT TRÁI CÂY CÁC LOẠI HẠT CÁC MÓN ĂN,9100,14200,5100,2,1,ReadyContext,14,False,False
+buffered,stream_318_VI_vi_318_google__fleurs__vi_vn__validation__114,VI,THẰNG LÂN PHỤC VỤ CHO BA BA SHEM,14200,19680,5480,3 4,2,ReadyContext,8,False,False
+buffered,stream_319_VI_vi_319_google__fleurs__vi_vn__validation__115,VI,SAU KHI CUỘC ẨU ĐÃ CHẤM DỨT VÀ NGƯỜI BỊ THƯƠNG ĐƯỢC ĐƯA ĐẾN BỆNH VIỆN KHOẢNG BỐN,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_319_VI_vi_319_google__fleurs__vi_vn__validation__115,VI,NHÂN KHÁT VỌNG Ở LẠI SÂN VÀ KHÔNG CHỊU QUAY VỀ PHÒNG GIAM,6000,11100,5100,1,1,ReadyContext,13,False,False
+buffered,stream_31_EN_en_031_MLCommons__peoples_speech__clean__test__37,EN,GRADES OF INSULATION INSTALLATION ONE TWO AND THREE,0,5100,5100,0,1,ReadyContext,8,False,False
+buffered,stream_31_EN_en_031_MLCommons__peoples_speech__clean__test__37,EN,ONE IS THE BEST AND THREE IS THE WORST AND,5100,7630,2530,1,1,UserStop,10,True,False
+buffered,stream_320_VI_vi_320_google__fleurs__vi_vn__validation__116,VI,NGÀY SÁU THÁNG MƯỜI NĂM MỘT NGÀN BẢY TRĂM TÁM MƯƠI CHÍN KHI ĐANG Ở CUNG ĐIỆN,0,5700,5700,0,1,ReadyContext,17,False,False
+buffered,stream_320_VI_vi_320_google__fleurs__vi_vn__validation__116,VI,VUA LOUIS MƯỜI SÁU NỮ HOÀNG CÙNG HAI CON NHỎ MARIA,5700,15200,9500,1 2,2,MaxDuration,11,False,False
+buffered,stream_320_VI_vi_320_google__fleurs__vi_vn__validation__116,VI,MƯỜI MỘT TUỔI VÀ LOUIS CHARLES BỐN TUỔI VÀ EM GÁI CỦA MÌNH,15200,20900,5700,3,1,ReadyContext,13,False,False
+buffered,stream_320_VI_vi_320_google__fleurs__vi_vn__validation__116,VI,ALLIZABETH MỘT ĐÁM ĐÔNG PHỤ NỮ BUÔN BÁN Ở CHỢ BUỘC PHẢI QUAY LẠI PARIS TRONG HOẢNG SỢ,20900,28400,7500,4 5,2,ReadyContext,18,False,False
+buffered,stream_321_VI_vi_321_google__fleurs__vi_vn__validation__117,VI,CÓ THỂ ĐỔI TIỀN Ở NGÂN HÀNG DUY NHẤT TRÊN ĐẢO,0,4100,4100,0,1,ReadyContext,11,False,False
+buffered,stream_321_VI_vi_321_google__fleurs__vi_vn__validation__117,VI,HỌ LẠC TRÊN PHỐ TENLEY ĐỐI DIỆN,4100,7600,3500,1,1,ReadyContext,7,False,False
+buffered,stream_321_VI_vi_321_google__fleurs__vi_vn__validation__117,VI,TIỆM FIC WEIK,7600,10700,3100,2,1,UserStop,3,False,True
+buffered,stream_322_VI_vi_322_google__fleurs__vi_vn__validation__118,VI,CÁC BỮA ĂN THỜI LA MÃ CỔ ĐẠI,0,4400,4400,0,1,ReadyContext,8,False,False
+buffered,stream_322_VI_vi_322_google__fleurs__vi_vn__validation__118,VI,KHÔNG XUẤT HIỆN CÁC LOẠI THỰC PHẨM,4400,7900,3500,1,1,ReadyContext,7,False,False
+buffered,stream_322_VI_vi_322_google__fleurs__vi_vn__validation__118,VI,THEO TỪ MỸ TỪ CHÂU Á CHUNG CÁC THẾ KỶ SAU,7900,13800,5900,2 3,2,ReadyContext,11,False,False
+buffered,stream_323_VI_vi_323_google__fleurs__vi_vn__validation__119,VI,TRƯỢT TUYẾT LÀ HOẠT ĐỘNG DU LỊCH LỚN VỚI NHIỀU NGƯỜI ĐAM MÊ ĐÔI,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_323_VI_vi_323_google__fleurs__vi_vn__validation__119,VI,GỌI LÀ SKIN BUM LÊN KẾ HOẠCH CHO TOÀN BỘ KỲ NGHỈ CHỈ XOAY QUANH VIỆC TRỰC TIẾP TẠI MỘT ĐỊA ĐIỂM CỤ,6000,14800,8800,1 2,2,MaxDuration,23,False,False
+buffered,stream_323_VI_vi_323_google__fleurs__vi_vn__validation__119,VI,ĐÓ,14800,16140,1340,3,1,UserStop,1,False,True
+buffered,stream_324_VI_vi_324_google__fleurs__vi_vn__validation__12,VI,BẢN BÁO CÁO BẰNG LỜI BIỆN HỘ CHO CUỘC,0,5900,5900,0 1,2,ReadyContext,9,False,False
+buffered,stream_324_VI_vi_324_google__fleurs__vi_vn__validation__12,VI,TRÊN LƯỢNG MỠ TẠO LẬP SỰ ĐỒNG THUẬN CỦA HOA KỲ VỀ CHÍNH SÁCH ĐỐI VỚI TRUNG ĐÔNG,5900,13260,7360,2 3,2,ReadyContext,18,False,False
+buffered,stream_325_VI_vi_325_google__fleurs__vi_vn__validation__120,VI,PHỤ NỮ NÊN HIỂU RẰNG VỀ VĂN HÓA CÓ THỜI GIAN ĐẾN MỘT TÌNH HUỐNG MÀ HỌ COI LÀ QUẤY GÓI,0,8600,8600,0 1,2,MaxDuration,21,False,False
+buffered,stream_325_VI_vi_325_google__fleurs__vi_vn__validation__120,VI,VIỆC ĐI THEO NẮM CÁNH TAY VÂN VÂN LỜI CHUYỂN RẤT BÌNH THƯỜNG,8600,13200,4600,2,1,ReadyContext,13,False,False
+buffered,stream_326_VI_vi_326_google__fleurs__vi_vn__validation__121,VI,VỀ NGUYÊN TẮC PHẬT GIÁO TÂY TẠNG RẤT ĐƠN GIẢN,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_326_VI_vi_326_google__fleurs__vi_vn__validation__121,VI,BAO GỒM YOGA VÀ CON ĐƯỜNG BAO TRÙM TÌNH YÊU,4700,12200,7500,1 2,2,ReadyContext,10,False,False
+buffered,stream_327_VI_vi_327_google__fleurs__vi_vn__validation__122,VI,NHIỀU ĐỊNH DẠNG PHỔ BIẾN VÍ DỤ TẬP ĐỊNH VỀ ABS,0,6800,6800,0 1,2,ReadyContext,11,False,False
+buffered,stream_327_VI_vi_327_google__fleurs__vi_vn__validation__122,VI,TƯƠNG ĐƯƠNG HOẶC GẦN XẤP XỈ TỶ LỆ KHUNG HÌNH NÀY,6800,11640,4840,2,1,UserStop,11,True,False
+buffered,stream_328_VI_vi_328_google__fleurs__vi_vn__validation__123,VI,THEO BÁO CÁO TÌNH TRẠNG HOI CỦA TRÊN DIỆN RỘNG,0,7800,7800,0 1 2,3,ReadyContext,10,False,False
+buffered,stream_328_VI_vi_328_google__fleurs__vi_vn__validation__123,VI,DIỄN SUỐT ĐÊM KHI CẢNH SÁT KHÔNG CÓ MẶT TRÊN ĐƯỜNG,7800,11900,4100,3,1,ReadyContext,11,False,False
+buffered,stream_328_VI_vi_328_google__fleurs__vi_vn__validation__123,VI,BI KẾT,11900,16320,4420,4,1,UserStop,2,False,True
+buffered,stream_329_VI_vi_329_google__fleurs__vi_vn__validation__124,VI,THEO THỜI GIAN CƯ DÂN MỚI BẮT ĐẦU THÍCH LÊN VỚI MÔI TRƯỜNG MỚI HỌ BẮT ĐẦU TRONG NGÀY,0,7600,7600,0 1,2,ReadyContext,19,False,False
+buffered,stream_329_VI_vi_329_google__fleurs__vi_vn__validation__124,VI,GIỐNG NHỮNG NHÓM DÂN CƯ KHÁC,7600,12180,4580,2,1,UserStop,6,False,False
+buffered,stream_32_EN_en_032_MLCommons__peoples_speech__clean__test__38,EN,THE FIRST PRESENTATION AND I,0,2120,2120,0,1,UserStop,5,False,False
+buffered,stream_330_VI_vi_330_google__fleurs__vi_vn__validation__125,VI,ÔNG ĐÃ LẮP MỘT CHUÔNG CỬA WIFI,0,5100,5100,0,1,ReadyContext,7,False,False
+buffered,stream_331_VI_vi_331_google__fleurs__vi_vn__validation__126,VI,TRÊN KHẮP NƯỚC MỸ HIỆN CÓ KHOẢNG BỐN TRĂM NGÀN TRƯỜNG HỢP MẮC,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_331_VI_vi_331_google__fleurs__vi_vn__validation__126,VI,ĐA XƠ CỨNG CON SỐ NÀY ĐÃ KHIẾN DA XƠ CỨNG TRỞ THÀNH,6000,14800,8800,1 2,2,MaxDuration,13,False,False
+buffered,stream_331_VI_vi_331_google__fleurs__vi_vn__validation__126,VI,LIÊN QUAN ĐẾN CÁC TẾ BÀO THẦN KINH PHỔ BIẾN HÀNG ĐẦU Ở NHỮNG NGƯỜI TRẺ TUỔI VÀ TRUNG NIÊN,14800,20800,6000,3,1,ReadyContext,20,False,False
+buffered,stream_332_VI_vi_332_google__fleurs__vi_vn__validation__127,VI,CÁC NHÀ KHOA HỌC NGHĨ RẰNG THEO DẤU VÀ TÌM CÁC LOÀI ĐỘNG VẬT ĐỂ ĂN THỊT CON MỒI BÀN MÙI,0,9800,9800,0 1,2,MaxDuration,21,False,False
+buffered,stream_332_VI_vi_332_google__fleurs__vi_vn__validation__127,VI,CON MỒI ĐÃ ĐỨNG,9800,12600,2800,2,1,UserStop,4,False,True
+buffered,stream_333_VI_vi_333_google__fleurs__vi_vn__validation__128,VI,CÁ SẤU NƯỚC MẶN KHÔNG HAY SỐNG Ở BIỂN,0,6000,6000,0 1,2,ReadyContext,9,False,False
+buffered,stream_333_VI_vi_333_google__fleurs__vi_vn__validation__128,VI,CHÍNH CỦA CHÚNG LÀ NHỮNG CỬA SÔNG Ở PHÍA BẮC RẤT THƠM,6000,10440,4440,2,1,ReadyContext,12,False,False
+buffered,stream_334_VI_vi_334_google__fleurs__vi_vn__validation__129,VI,NỔI TIẾNG CÓ MỘT TRONG NHỮNG ĐỘI BÓNG POLO VÀ CẦU THỦ GIỎI NHẤT THẾ GIỚI,0,10620,10620,0 1,2,MaxDuration,16,False,False
+buffered,stream_335_VI_vi_335_google__fleurs__vi_vn__validation__13,VI,NÓ SỬ DỤNG CÔNG NGHỆ VỆ TINH CƠ SỞ TRÁI NGƯỢC VỚI CÔNG NGHỆ RADAR,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_335_VI_vi_335_google__fleurs__vi_vn__validation__13,VI,CHO PHÉP KIỂM SÁT VIÊN KHÔNG LƯU ĐỊNH BỊ MÁY BAY VỚI ĐỘ CHÍNH XÁC CAO HƠN VÀ CHO PHÉP,6000,12000,6000,1,1,ReadyContext,20,False,False
+buffered,stream_335_VI_vi_335_google__fleurs__vi_vn__validation__13,VI,NHỮNG THÔNG TIN CHÍNH XÁC HƠN,12000,15800,3800,2,1,UserStop,6,False,False
+buffered,stream_336_VI_vi_336_google__fleurs__vi_vn__validation__130,VI,LÀ CHIẾN THẮNG VỚI CÁCH BIỆT CHỈ MỘT ĐIỂM HAI MƯƠI MỐT,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_336_VI_vi_336_google__fleurs__vi_vn__validation__130,VI,HAI MƯƠI TOÀN THẮNG CỦA ONE BLOG,6000,11460,5460,1 2,2,ReadyContext,7,False,False
+buffered,stream_337_VI_vi_337_google__fleurs__vi_vn__validation__131,VI,CÁC CÔNG TY CHUYỂN PHÁT ĐƯỢC TRẢ TIỀN ĐỂ VẬN CHUYỂN CÁC VẬT PHẨM MỘT CÁCH NHANH CHÓNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_337_VI_vi_337_google__fleurs__vi_vn__validation__131,VI,THỜI GIAN RẤT QUAN TRỌNG ĐỐI VỚI CÁC TÀI LIỆU KINH DOANH HÀNG HÓA HOẶC CÁC PHỤ TÙNG PHỤC VỤ,6000,12000,6000,1,1,ReadyContext,20,False,False
+buffered,stream_337_VI_vi_337_google__fleurs__vi_vn__validation__131,VI,SỬA CHỮA KHẨN CẤP,12000,13620,1620,2,1,UserStop,4,False,True
+buffered,stream_338_VI_vi_338_google__fleurs__vi_vn__validation__132,VI,CHI PHÍ CHIẾN TRANH CỦA CHỦ NGHĨA,0,4400,4400,0,1,ReadyContext,7,False,False
+buffered,stream_338_VI_vi_338_google__fleurs__vi_vn__validation__132,VI,HOA KỲ TRONG CUỘC CHINH PHỤC PHILIPPINES ĐƯỢC CHÍNH NHỮNG NGƯỜI DÂN PHILIPPINES CHI TRẢ,4400,10100,5700,1,1,ReadyContext,15,False,False
+buffered,stream_339_VI_vi_339_google__fleurs__vi_vn__validation__133,VI,THEO LỊCH CÂY NÀY SẼ BỊ CHẶT VÀO THỨ BA NHƯNG RỒI ĐƯỢC GIỮ LẠI SAU PHÁN QUYẾT,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_339_VI_vi_339_google__fleurs__vi_vn__validation__133,VI,KHẨN CẤP CỦA TA,6000,8280,2280,1,1,UserStop,4,False,True
+buffered,stream_33_EN_en_033_MLCommons__peoples_speech__clean__test__39,EN,FOUR THINGS YOU HAVE TO HIT ON PASSIVE HOUSE YOU THINK,0,3210,3210,0,1,ReadyContext,11,False,False
+buffered,stream_340_VI_vi_340_google__fleurs__vi_vn__validation__134,VI,NGÀY SÁU THÁNG MƯỜI NĂM MỘT NGÀN BẢY TRĂM TÁM MƯƠI CHÍN,0,5100,5100,0,1,ReadyContext,12,False,False
+buffered,stream_340_VI_vi_340_google__fleurs__vi_vn__validation__134,VI,ĐANG Ở CUNG ĐIỆN ROSALI VUA LOUIS,5100,9800,4700,1 2,2,ReadyContext,7,False,False
+buffered,stream_340_VI_vi_340_google__fleurs__vi_vn__validation__134,VI,NỮ HOÀNG MARI ANTHONY HAI CON NHỎ,9800,15500,5700,3 4,2,ReadyContext,7,False,False
+buffered,stream_340_VI_vi_340_google__fleurs__vi_vn__validation__134,VI,MƯỜI MỘT TUỔI BỐN TUỔI VÀ EM GÁI CỦA MÌNH,15500,23300,7800,5 6 7,3,ReadyContext,10,False,False
+buffered,stream_340_VI_vi_340_google__fleurs__vi_vn__validation__134,VI,ALLIANZABETH ĐÃ BỊ MỘT ĐÁM ĐÔNG PHỤ NỮ BUÔN BÁN Ở CHỢ BUỘC PHẢI QUAY LẠI MARIE TRONG HOẢNG SỢ,23300,31100,7800,8 9,2,ReadyContext,20,False,False
+buffered,stream_341_VI_vi_341_google__fleurs__vi_vn__validation__135,VI,MỘT SỐ LỄ HỘI CÓ CÁC KHU VỰC CẮM TRẠI ĐẶC BIỆT DÀNH CHO CÁC GIA ĐÌNH CÓ CON NHỎ,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_342_VI_vi_342_google__fleurs__vi_vn__validation__136,VI,NGÀY NAY KHOA HỌC CHO RẰNG NỀN KINH TẾ CARBON KHỔNG LỒ NÀY CẢ ĐẨY XIN NGUYỄN KHỎI TRẠNG THÁI ỔN ĐỊNH,0,9500,9500,0 1,2,MaxDuration,22,False,False
+buffered,stream_342_VI_vi_342_google__fleurs__vi_vn__validation__136,VI,LOÀI NGƯỜI TIẾN HÓA TRONG HAI TRIỆU NĂM QUA,9500,12840,3340,2,1,ReadyContext,9,False,False
+buffered,stream_343_VI_vi_343_google__fleurs__vi_vn__validation__137,VI,VÌ NHẬN ĐƯỢC RẤT NHIỀU NHẬN XÉT TÍCH CỰC VÀ LỜI ĐỘNG VIÊN,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_343_VI_vi_343_google__fleurs__vi_vn__validation__137,VI,HỌ KÊU GỌI RẰNG THUỐC TRÁNH THAI NÊN ĐƯỢC COI LÀ MỘT NHU CẦU Y TẾ THIẾT YẾU,6000,12000,6000,1,1,ReadyContext,18,False,False
+buffered,stream_344_VI_vi_344_google__fleurs__vi_vn__validation__138,VI,CÀ RI CÓ THỂ KHÔ HOẶC ƯỚT TÙY VÀO LƯỢNG NƯỚC SỐT TRONG ĐÓ,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_345_VI_vi_345_google__fleurs__vi_vn__validation__139,VI,AMAZON CŨNG LÀ CON SÔNG RỘNG NHẤT TRÊN TRÁI ĐẤT,0,5100,5100,0,1,ReadyContext,10,False,False
+buffered,stream_345_VI_vi_345_google__fleurs__vi_vn__validation__139,VI,CÓ NHỮNG THỜI ĐIỂM NÓ RỘNG NHỮNG SÁU DẶM,5100,8900,3800,1,1,ReadyContext,9,False,False
+buffered,stream_346_VI_vi_346_google__fleurs__vi_vn__validation__14,VI,NỀN ẨM THỰC CỦA MAYA CA CŨNG GIỐNG NHƯ NHỮNG KHU VỰC TƯƠNG TỰ TRONG CHỦ YẾU BAO GỒM BÁNH MÌ RAU CỦ VÀ THỊT NHẤT LÀ THỊT HEO VÀ DẦU Ô LIU ĐƯỢC,0,12000,12000,0 1,2,MaxDuration,34,False,False
+buffered,stream_347_VI_vi_347_google__fleurs__vi_vn__validation__140,VI,KHI ĐƯỢC YÊU CẦU BÌNH LUẬN CHO BIẾT,0,5300,5300,0 1,2,ReadyContext,8,False,False
+buffered,stream_347_VI_vi_347_google__fleurs__vi_vn__validation__140,VI,NÓI RẤT NHIỀU TRONG BUỔI ĐIỀU TRẦN,5300,8100,2800,2,1,ReadyContext,7,False,False
+buffered,stream_347_VI_vi_347_google__fleurs__vi_vn__validation__140,VI,CHUẨN BỊ,8100,10000,1900,3,1,UserStop,2,False,True
+buffered,stream_348_VI_vi_348_google__fleurs__vi_vn__validation__141,VI,CÁI VÍ DỤ VỀ HOẠT ĐỘNG TẠI CHỖ BAO GỒM SÂN BẮN CÂU CÁ CHỤP ẢNH NGẮM CHIM,0,9200,9200,0 1,2,MaxDuration,18,False,False
+buffered,stream_348_VI_vi_348_google__fleurs__vi_vn__validation__141,VI,THAM QUAN CÔNG VIÊN THÔNG TIN VỀ HỆ SINH THÁI,9200,13380,4180,2 3,2,ReadyContext,10,False,False
+buffered,stream_349_VI_vi_349_google__fleurs__vi_vn__validation__142,VI,DỄ ĐAU LỚN NHẤT TRONG NĂM DIỄN RA VÀO THÁNG MƯỜI HAI TRÊN SÂN MÃ CẦU,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_34_EN_en_034_MLCommons__peoples_speech__clean__test__4,EN,KEEPING A BASEBOARD HEATING IT,0,2190,2190,0,1,UserStop,5,False,False
+buffered,stream_350_VI_vi_350_google__fleurs__vi_vn__validation__143,VI,VẬY ĐÂU LỚN NHẤT TRONG NĂM DIỄN RA VÀO THÁNG MƯỜI HAI,0,4400,4400,0,1,ReadyContext,12,False,False
+buffered,stream_350_VI_vi_350_google__fleurs__vi_vn__validation__143,VI,CẦU Ở LÁT CALITA,4400,7440,3040,1,1,UserStop,4,False,True
+buffered,stream_351_VI_vi_351_google__fleurs__vi_vn__validation__144,VI,HỌC SINH THƯỜNG LÀ NHỮNG NHÀ PHÊ BÌNH KHÓ TÍNH NHẤT,0,4700,4700,0,1,ReadyContext,11,False,False
+buffered,stream_351_VI_vi_351_google__fleurs__vi_vn__validation__144,VI,BẮT ĐẦU CỐ GẮNG CẢI THIỆN CHẤT LƯỢNG BÀI VIẾT ĐỂ TRÁNH BỊ PHÊ BÌNH,4700,9400,4700,1,1,ReadyContext,15,False,False
+buffered,stream_352_VI_vi_352_google__fleurs__vi_vn__validation__145,VI,TRONG NHIỀU TRƯỜNG HỢP THAM GIA VÀ KHÓA HỌC TRONG THỜI GIAN MỘT NĂM NGHỈ PHÉP Ở NƯỚC NGOÀI THỰC SỰ,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_352_VI_vi_352_google__fleurs__vi_vn__validation__145,VI,NÂNG CAO GIÁO DỤC CẤP CAO HƠN Ở ĐẤT NƯỚC,6000,11000,5000,1 2,2,ReadyContext,10,False,False
+buffered,stream_353_VI_vi_353_google__fleurs__vi_vn__validation__146,VI,TÔN GIÁO CHÍNH Ở MONOVA LÀ,0,6000,6000,0,1,UserStop,6,True,False
+buffered,stream_354_VI_vi_354_google__fleurs__vi_vn__validation__147,VI,MỘT LỰA CHỌN NGÀY CÀNG PHỔ BIẾN CHO NHỮNG NGƯỜI CÓ KẾ HOẠCH NGHỈ PHÉP MỘT NĂM LÀ ĐI DU LỊCH VÀ HỌC,0,9100,9100,0 1,2,MaxDuration,23,False,False
+buffered,stream_355_VI_vi_355_google__fleurs__vi_vn__validation__148,VI,NHÓM NÀY CẢNH BÁO KHÔNG AI CÓ THỂ ĐẢM BẢO RẰNG BẤT CỨ MỘT HÀNH ĐỘNG NÀO Ở VÀO THỜI ĐIỂM NÀY SẼ GIÚP CHẤM DỨT CHIẾN TRANH PHE PHÁI SỰ GIA TĂNG BẠO LỰC HAY SỰ LÚN SÂU VÀO TÌNH THẾ,0,12000,12000,0 1,2,MaxDuration,42,False,False
+buffered,stream_356_VI_vi_356_google__fleurs__vi_vn__validation__149,VI,CÁC CƠ QUAN TẠI ĐỊA PHƯƠNG ĐANG CẢNH BÁO CƯ DÂN Ở VÙNG PHỤ CẬN CỦA NHÀ MÁY NÊN,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_356_VI_vi_356_google__fleurs__vi_vn__validation__149,VI,CÁC THIẾT BỊ ĐIỀU HÒA KHÔNG KHÍ VÀ KHÔNG UỐNG NƯỚC MÁY TỪ VÒI NƯỚC,6000,10920,4920,1,1,ReadyContext,15,False,False
+buffered,stream_357_VI_vi_357_google__fleurs__vi_vn__validation__15,VI,ĐỀU LÀ CẦN CÓ SỰ NHẤT TRÍ TỪ TẤT CẢ CÁC BAN TRƯỚC KHI SỬA,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_357_VI_vi_357_google__fleurs__vi_vn__validation__15,VI,VÀ CÁC BAN XEM NHẸ CHÍNH QUYỀN TRUNG ƯƠNG ĐẾN MỨC ĐẠI DIỆN BAN THƯỜNG XUYÊN,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_358_VI_vi_358_google__fleurs__vi_vn__validation__150,VI,LIÊN HIỆP QUỐC CŨNG HAY HY VỌNG THÔNG QUA MỘT KHOẢN NGÂN SÁCH ĐỂ CHỊU ẢNH HƯỞNG CỦA SỰ NÓNG LÊN TOÀN CẦU VÀ CHỐNG CHỌI VỚI TÁC ĐỘNG,0,11160,11160,0 1,2,MaxDuration,29,False,False
+buffered,stream_359_VI_vi_359_google__fleurs__vi_vn__validation__151,VI,NGƯỜI GIÀNH HUY CHƯƠNG VÀNG OLYMPIC ĐƯỢC TRÔNG ĐỢI SẼ THAM DỰ CÁC NỘI DUNG HƠN MỘT TRĂM,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_359_VI_vi_359_google__fleurs__vi_vn__validation__151,VI,VÀ HAI TRĂM MÉT TỰ DO VÀ BA LẦN THI TIẾP SỨC TẠI ĐẠI HỘI,6000,13800,7800,1 2,2,ReadyContext,15,False,False
+buffered,stream_359_VI_vi_359_google__fleurs__vi_vn__validation__151,VI,KHÓI THỊNH VƯỢNG CHUNG NHƯNG THEO LỜI PHÀN NÀN CỦA ANH ẤY THỂ LỰC CỦA ANH ẤY ĐANG KHÔNG ĐẢM BẢO,13800,20700,6900,3 4,2,ReadyContext,21,False,False
+buffered,stream_35_EN_en_035_MLCommons__peoples_speech__clean__test__40,EN,A PACIFELS CONSULT,0,2783,2783,0,1,UserStop,3,False,True
+buffered,stream_360_VI_vi_360_google__fleurs__vi_vn__validation__152,VI,CÁC CA SĨ NỔI TIẾNG TRÊN KHẮP CẢ NƯỚC TRÌNH BÀY,0,5400,5400,0,1,ReadyContext,11,False,False
+buffered,stream_360_VI_vi_360_google__fleurs__vi_vn__validation__152,VI,HOẶC CÁC BÀI HÁT NGỘ ĐẠO TẠI CHÂN CỦA SERIES SAM,5400,10500,5100,1,1,ReadyContext,11,False,False
+buffered,stream_361_VI_vi_361_google__fleurs__vi_vn__validation__153,VI,NGAY SAU ĐÓ CÁC CẢNH SÁT ĐƯỢC TRANG BỊ CÔNG CỤ CHỐNG BẠO ĐỘNG TIẾN MÀU XANH VÀ DÒNG,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_361_VI_vi_361_google__fleurs__vi_vn__validation__153,VI,VÀO GÓC MÀ HƠI CAY,6000,7920,1920,1,1,UserStop,5,False,False
+buffered,stream_362_VI_vi_362_google__fleurs__vi_vn__validation__154,VI,NHỮNG ĐIỀU NHƯ VẬY ĐÃ TRỞ THÀNH NHỮNG QUY TẮC RIÊNG TẬP TRUNG VÀO VIỆC,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_362_VI_vi_362_google__fleurs__vi_vn__validation__154,VI,CÁC GIẢI PHÁP ĐỐI VỚI CÁC VẤN ĐỀ THỰC TIỄN TRONG CUỘC SỐNG,6000,10100,4100,1,1,ReadyContext,13,False,False
+buffered,stream_363_VI_vi_363_google__fleurs__vi_vn__validation__155,VI,TRONG NHIỀU TRƯỜNG HỢP VÀO KHÓA HỌC TRONG THỜI GIAN,0,5900,5900,0 1,2,ReadyContext,10,False,False
+buffered,stream_363_VI_vi_363_google__fleurs__vi_vn__validation__155,VI,NGHỈ PHÉP Ở NƯỚC NGOÀI THỰC SỰ CÓ THỂ NÂNG CAO CƠ HỘI CỦA BẠN,5900,11300,5400,2,1,ReadyContext,15,False,False
+buffered,stream_363_VI_vi_363_google__fleurs__vi_vn__validation__155,VI,VIỆC GIÁO DỤC CẤP CAO HƠN Ở ĐẤT NƯỚC QUÊ NHÀ CỦA BẠN,11300,15700,4400,3,1,ReadyContext,13,False,False
+buffered,stream_364_VI_vi_364_google__fleurs__vi_vn__validation__156,VI,MỘT SỐ BÁO CÁO CHO BIẾT SỐ NGƯỜI CHẾT LÀ TÁM VÀ CÁC BÁO CÁO CHÍNH THỨC,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_364_VI_vi_364_google__fleurs__vi_vn__validation__156,VI,CÓ TỚI BA MƯƠI NGƯỜI BỊ THƯƠNG NHƯNG CON SỐ CUỐI CÙNG VẪN CHƯA GÕ,6000,10560,4560,1,1,ReadyContext,15,False,False
+buffered,stream_365_VI_vi_365_google__fleurs__vi_vn__validation__157,VI,BẠN CÓ THỂ NHÌN THẤY CÁC KIM TỰ THÁP TRONG BÓNG TỐI,0,5100,5100,0,1,ReadyContext,12,False,False
+buffered,stream_365_VI_vi_365_google__fleurs__vi_vn__validation__157,VI,BẠN CÓ THỂ NGẮM NHÌN CHÚNG TRONG TĨNH LẶNG,5100,8900,3800,1,1,ReadyContext,9,False,False
+buffered,stream_365_VI_vi_365_google__fleurs__vi_vn__validation__157,VI,BUỔI TRÌNH DIỄN BẮT ĐẦU,8900,10800,1900,2,1,UserStop,5,False,False
+buffered,stream_366_VI_vi_366_google__fleurs__vi_vn__validation__158,VI,TRONG HỆ THỐNG CHUYÊN CHỞ CON THÔI ĐỘNG LỰC,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_366_VI_vi_366_google__fleurs__vi_vn__validation__158,VI,TẤT CẢ MỌI NGƯỜI ĐỀU KẾT NỐI VỚI VÀ HỖ TRỢ MỘT HỆ THỐNG CHUYÊN CHỞ BẰNG XE,4100,10100,6000,1,1,ReadyContext,18,False,False
+buffered,stream_366_VI_vi_366_google__fleurs__vi_vn__validation__158,VI,RIÊNG,10100,12180,2080,2,1,UserStop,1,False,True
+buffered,stream_367_VI_vi_367_google__fleurs__vi_vn__validation__159,VI,CÁC NHÀ NGHIÊN CỨU CHO RẰNG MẶC DÙ ĐÂY LÀ ĐUÔI CỦA MỘT CON KHỦNG LONG NON,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_367_VI_vi_367_google__fleurs__vi_vn__validation__159,VI,THỬ CHO THẤY BỘ LÔNG CHIM CỦA CON TRƯỞNG THÀNH,6000,10100,4100,1,1,ReadyContext,10,False,False
+buffered,stream_367_VI_vi_367_google__fleurs__vi_vn__validation__159,VI,PHẢI LÀ LÔNG CỦA MỘT CON GÀ,10100,12240,2140,2,1,ReadyContext,7,False,False
+buffered,stream_368_VI_vi_368_google__fleurs__vi_vn__validation__16,VI,PHẦN PHÍA BẮC CỦA DÃY NÚI CENTINAIL CÓ NHỮNG NGỌN NÚI CAO NHẤT BẮC BĂNG,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_368_VI_vi_368_google__fleurs__vi_vn__validation__16,VI,CÓ ĐỈNH CAO VINCOLN BỐN NGHÌN TÁM TRĂM CHÍN MƯƠI HAI MÉT,6000,13860,7860,1 2,2,ReadyContext,12,False,False
+buffered,stream_369_VI_vi_369_google__fleurs__vi_vn__validation__160,VI,NGÀY NAY KHOA HỌC CHO RẰNG NỀN KINH TẾ,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_369_VI_vi_369_google__fleurs__vi_vn__validation__160,VI,KHỔNG LỒ NÀY ĐÃ ĐẨY SINH QUYỂN,4100,7200,3100,1,1,ReadyContext,7,False,False
+buffered,stream_369_VI_vi_369_google__fleurs__vi_vn__validation__160,VI,TRẠNG THÁI ỔN ĐỊNH VỐN ĐÃ GIÚP LOÀI NGƯỜI TIẾN HÓA TRONG HAI TRIỆU NĂM QUA,7200,12300,5100,2,1,ReadyContext,16,False,False
+buffered,stream_36_EN_en_036_MLCommons__peoples_speech__clean__test__41,EN,ALL THE WORK HAD TO BE DONE,0,2443,2443,0,1,ReadyContext,7,False,False
+buffered,stream_370_VI_vi_370_google__fleurs__vi_vn__validation__161,VI,SỬ DỤNG RỘNG RÃI NHẤT LÀ TRONG CỘNG ĐỒNG KHÔNG PHẢI NGƯỜI ROMAN,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_370_VI_vi_370_google__fleurs__vi_vn__validation__161,VI,TỪ DU MỤC VÌ NÓ GỬI LÊN,6000,12800,6800,1 2,2,ReadyContext,7,False,False
+buffered,stream_370_VI_vi_370_google__fleurs__vi_vn__validation__161,VI,NHỮNG HÌNH MẪU TIÊU CỰC VÀ QUAN NIỆM KHÔNG CHÍNH XÁC VỀ NGƯỜI ROMANIA,12800,18000,5200,3,1,ReadyContext,14,False,False
+buffered,stream_371_VI_vi_371_google__fleurs__vi_vn__validation__162,VI,ĐÂY LÀ ỦY BAN BẦU CỬ LÂM THỜI THỨ NĂM,0,5700,5700,0,1,ReadyContext,10,False,False
+buffered,stream_371_VI_vi_371_google__fleurs__vi_vn__validation__162,VI,LẬP RA TRONG VÒNG BỐN NĂM,5700,9800,4100,1,1,UserStop,6,False,False
+buffered,stream_372_VI_vi_372_google__fleurs__vi_vn__validation__163,VI,NHỮNG LÝ THUYẾT NÀY GỬI RẰNG CON NGƯỜI CÓ MỘT SỐ NHU CẦU VÀ HOẶC TIẾP THU TỪ BÊN NGOÀI KHI HỌ TRƯỞNG THÀNH,0,9300,9300,0 1,2,MaxDuration,24,False,False
+buffered,stream_373_VI_vi_373_google__fleurs__vi_vn__validation__164,VI,CẢNH SÁT CHO BIẾT THI THỂ NẠN NHÂN ĐÃ Ở ĐÓ ĐƯỢC KHOẢNG MỘT NGÀY,0,4320,4320,0,1,ReadyContext,15,False,False
+buffered,stream_374_VI_vi_374_google__fleurs__vi_vn__validation__165,VI,SAU ĐÓ LẮC GA GIỮ VAI TRÒ CHÍNH,0,6500,6500,0 1,2,ReadyContext,8,False,False
+buffered,stream_374_VI_vi_374_google__fleurs__vi_vn__validation__165,VI,HÁT CÁC BÀI HÁT,6500,9000,2500,2,1,UserStop,4,False,True
+buffered,stream_375_VI_vi_375_google__fleurs__vi_vn__validation__166,VI,CÁC YẾU TỐ XÁC ĐỊNH VĂN HÓA VÙNG MIỀN KHÁC BIỆT NHAU CÓ THỂ LÀ NGÔN NGỮ,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_375_VI_vi_375_google__fleurs__vi_vn__validation__166,VI,TÔN GIÁO CHÍNH TRỊ TÌNH DỤC ĐỊA LÝ HOẶC SỰ KẾT HỢP CỦA CÁC YẾU TỐ NÀY,6000,11760,5760,1,1,UserStop,17,True,False
+buffered,stream_376_VI_vi_376_google__fleurs__vi_vn__validation__167,VI,VÌ XE CÁCH VỚI LỤC ĐỊA NÊN CÁC LOÀI THÚ CÓ VÚ KHÔNG ĐỂ ĐẾN ĐƯỢC ĐÂY,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_376_VI_vi_376_google__fleurs__vi_vn__validation__167,VI,CHO BỜ BIỂN KHỔNG LỒ TRỞ THÀNH LOÀI ĐỘNG VẬT ĂN CỎ CHÍNH,6000,9800,3800,1,1,ReadyContext,13,False,False
+buffered,stream_376_VI_vi_376_google__fleurs__vi_vn__validation__167,VI,LAB BAGOS,9800,11580,1780,2,1,UserStop,2,False,True
+buffered,stream_377_VI_vi_377_google__fleurs__vi_vn__validation__168,VI,HÀNG NGÀN NĂM TRƯỚC MỘT NGƯỜI ĐÀN ÔNG TÊN LÀ GHI TA CHÚT NÓI RẰNG,0,7800,7800,0 1,2,UserStop,15,True,False
+buffered,stream_378_VI_vi_378_google__fleurs__vi_vn__validation__169,VI,HỌ VẪN ĐANG CỐ GẮNG XÁC ĐỊNH VỤ VA CHẠM,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_378_VI_vi_378_google__fleurs__vi_vn__validation__169,VI,CỠ NÀO VÀ TRÁI ĐẤT SẼ BỊ ẢNH HƯỞNG THẾ NÀO,4700,8340,3640,1,1,ReadyContext,11,False,False
+buffered,stream_379_VI_vi_379_google__fleurs__vi_vn__validation__17,VI,TÔI BỊ LẠC EM GÁI CỦA CÔ ẤY,0,5400,5400,0 1,2,ReadyContext,8,False,False
+buffered,stream_379_VI_vi_379_google__fleurs__vi_vn__validation__17,VI,ĐÊM TRÊN ĐƯỜNG CÓ HAI NGƯỜI KHUYẾT TẬT NGƯỜI XE LĂN,5400,12400,7000,2 3,2,ReadyContext,11,False,False
+buffered,stream_379_VI_vi_379_google__fleurs__vi_vn__validation__17,VI,VÀ XÔ ĐẨY HỌ,12400,15500,3100,4,1,UserStop,4,False,True
+buffered,stream_37_EN_en_037_MLCommons__peoples_speech__clean__test__42,EN,THE HOUSE AND SERVANCES THAT PROT IVIC ON THE OUTSIDE AND MAKE SURE THAT WHEN WE PUT THE FIVE WITH US IN THE WALL MAY SHOE PUT,0,6000,6000,0,1,ReadyContext,27,False,False
+buffered,stream_37_EN_en_037_MLCommons__peoples_speech__clean__test__42,EN,OF POLLYA OF THAT CLEAR PLASQUE IN THE INSIDE THAT'S DEATH TO A WALL WITH,6000,11930,5930,1,1,UserStop,15,True,False
+buffered,stream_380_VI_vi_380_google__fleurs__vi_vn__validation__170,VI,THÔNG THƯỜNG PHÁ HỌC SẼ ĐỀ CẬP ĐẾN TẤT CẢ NHỮNG VẤN ĐỀ ĐƯỢC,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_380_VI_vi_380_google__fleurs__vi_vn__validation__170,VI,TẠI ĐÂY MỘT CÁCH CHI TIẾT HƠN,6000,9500,3500,1,1,ReadyContext,7,False,False
+buffered,stream_380_VI_vi_380_google__fleurs__vi_vn__validation__170,VI,VÀ THƯỜNG KÈM THEO KINH NGHIỆM THỰC TẾ,9500,13600,4100,2,1,ReadyContext,8,False,False
+buffered,stream_381_VI_vi_381_google__fleurs__vi_vn__validation__171,VI,SAU KHI CHỨNG KIẾN SỰ TAN THƯƠNG VÀ TÀN BẠO CỦA CHIẾN TRANH QUA ĐỆ NHẤT,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_381_VI_vi_381_google__fleurs__vi_vn__validation__171,VI,CÁC QUỐC GIA ĐỀU MONG MUỐN TRÁNH TÁI DIỄN TÌNH TRẠNG ĐÓ TRONG TƯƠNG LAI,6000,11100,5100,1,1,ReadyContext,15,False,False
+buffered,stream_382_VI_vi_382_google__fleurs__vi_vn__validation__172,VI,MỤC TIÊU CHÍNH CỦA KHOA HỌC TÌM CÁI CÁCH THỨC MÀ THẾ GIỚI VẬN HÀNH THÔNG QUA CÁC PHƯƠNG TIỆN,0,7200,7200,0 1,2,ReadyContext,20,False,False
+buffered,stream_382_VI_vi_382_google__fleurs__vi_vn__validation__172,VI,PHÁP KHOA HỌC THỰC TẾ ĐÃ DỄ DẮT HẦU HẾT CÁC NGHIÊN CỨU KHOA HỌC,7200,15240,8040,2 3,2,MaxDuration,15,False,False
+buffered,stream_383_VI_vi_383_google__fleurs__vi_vn__validation__173,VI,CHÚNG TA CÓ THỂ BẮT ĐẦU SỐNG THÂN THIỆN HƠN VỚI MÔI TRƯỜNG CHÚNG TA,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_383_VI_vi_383_google__fleurs__vi_vn__validation__173,VI,PHONG TRÀO MÔI TRƯỜNG CÓ THỂ TRỞ THÀNH NHÀ HOẠT ĐỘNG VÌ MÔI TRƯỜNG ĐỂ GIẢM BỚT GÁNH NẶNG CHO TƯƠNG LAI Ở MỨC ĐỘ NÀO ĐÓ,6000,15500,9500,1 2,2,MaxDuration,27,False,False
+buffered,stream_384_VI_vi_384_google__fleurs__vi_vn__validation__174,VI,CON TEM THỨ MỘT NGHẸN CỦA ANH ẤY LÀ BỨC TRANH TRÁNG LỢI,0,5700,5700,0,1,ReadyContext,13,False,False
+buffered,stream_384_VI_vi_384_google__fleurs__vi_vn__validation__174,VI,THƯ VĨ ĐẠI VUA THÙY ĐIỂN DAVID LOCKER,5700,13200,7500,1 2 3,3,ReadyContext,8,False,False
+buffered,stream_384_VI_vi_384_google__fleurs__vi_vn__validation__174,VI,EGG TRÀ NĂM HAI NGÀN ĐƯỢC ĐI CHƠI TRONG SÁCH KỶ LỤC U,13200,19200,6000,4,1,ReadyContext,13,False,False
+buffered,stream_385_VI_vi_385_google__fleurs__vi_vn__validation__175,VI,CÁC QUAN ĐIỂM THƯỜNG ĐƯỢC TRÌNH BÀY KHÓ HIỂU CHUNG CHUNG,0,5400,5400,0,1,ReadyContext,11,False,False
+buffered,stream_385_VI_vi_385_google__fleurs__vi_vn__validation__175,VI,QUÁ ĐƠN GIẢN SO VỚI NHỮNG THÔNG TIN CHI TIẾT HƠN CÓ THỂ TÌM THẤY Ở NƠI KHÁC,5400,11280,5880,1,1,ReadyContext,18,False,False
+buffered,stream_386_VI_vi_386_google__fleurs__vi_vn__validation__176,VI,THEO LỊCH CÂY NÀY SẼ BỊ CHẶT VÀO THỨ BA NHƯNG RỒI ĐƯỢC GIỮ LẠI,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_387_VI_vi_387_google__fleurs__vi_vn__validation__177,VI,ĐÂY LÀ ỦY BAN BẦU CỬ NĂM THỜI THỨ NĂM ĐƯỢC MARTELLI LẬP RA TRONG VÒNG,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_388_VI_vi_388_google__fleurs__vi_vn__validation__178,VI,VẪN NGUYÊN THỊ NAM CỦA BA LAN,0,5300,5300,0 1,2,ReadyContext,7,False,False
+buffered,stream_388_VI_vi_388_google__fleurs__vi_vn__validation__178,VI,VÀ NGƯỜI HƯỚNG DẪN ANNA Ở NỘI DUNG SUPERGY,5300,14400,9100,2 3,2,MaxDuration,9,False,False
+buffered,stream_388_VI_vi_388_google__fleurs__vi_vn__validation__178,VI,VỊ TRÍ MƯỜI BỐN Ở NỘI DUNG SUPERGI,14400,19500,5100,4,1,ReadyContext,8,False,False
+buffered,stream_388_VI_vi_388_google__fleurs__vi_vn__validation__178,VI,DÀNH CHO NAM,19500,21720,2220,5,1,UserStop,3,False,True
+buffered,stream_389_VI_vi_389_google__fleurs__vi_vn__validation__179,VI,THEO THỜI GIAN KHI NHÓM CƯ DÂN MỚI BẮT ĐẦU THÍCH NGHI VỚI MÔI,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_389_VI_vi_389_google__fleurs__vi_vn__validation__179,VI,HỌ BẮT ĐẦU ÍT GIỐNG NHỮNG NHÓM CƯ DÂN KHÁC,6000,11580,5580,1 2,2,ReadyContext,10,False,False
+buffered,stream_38_EN_en_038_MLCommons__peoples_speech__clean__test__43,EN,THAT MAY WINDOW REPLACED WITH A FLAT ONE OR NOT COST ME ANOTHER FOUR THOUSAND DOLLARS AND,0,5100,5100,0,1,UserStop,17,True,False
+buffered,stream_390_VI_vi_390_google__fleurs__vi_vn__validation__18,VI,VỀ NGUYÊN TẮC RẤT ĐƠN GIẢN NÓ BAO GỒM,0,5600,5600,0 1,2,ReadyContext,9,False,False
+buffered,stream_390_VI_vi_390_google__fleurs__vi_vn__validation__18,VI,THIỀN PHÁP VÀ CON ĐƯỜNG BAO TRÙM TÌNH YÊU,5600,9400,3800,2,1,ReadyContext,9,False,False
+buffered,stream_391_VI_vi_391_google__fleurs__vi_vn__validation__180,VI,CON TEM THỨ MỘT NGÀN CỦA ANH ẤY LÀ BỨC TRANH TRÁNG LỢI,0,4700,4700,0,1,ReadyContext,13,False,False
+buffered,stream_391_VI_vi_391_google__fleurs__vi_vn__validation__180,VI,VĨ ĐẠI CỦA CÁC VỊ VUA THỤY ĐIỂN,4700,7800,3100,1,1,ReadyContext,8,False,False
+buffered,stream_391_VI_vi_391_google__fleurs__vi_vn__validation__180,VI,DAVID LOCKER EGG CH NĂM HAI NGÀN,7800,15400,7600,2 3,2,ReadyContext,7,False,False
+buffered,stream_391_VI_vi_391_google__fleurs__vi_vn__validation__180,VI,CHƠI TRONG SÁCH KỶ LUẬT U N THẾ,15400,18500,3100,4,1,ReadyContext,8,False,False
+buffered,stream_392_VI_vi_392_google__fleurs__vi_vn__validation__181,VI,CÔN TRÙNG LÀ NHỮNG ĐỘNG VẬT ĐẦU TIÊN VA VÀO KHÔNG TRUNG,0,5400,5400,0,1,ReadyContext,12,False,False
+buffered,stream_392_VI_vi_392_google__fleurs__vi_vn__validation__181,VI,GIÚP CHÚNG THƯỜNG DỄ DÀNG HƠN KIẾM THỨC ĂN VÀ BẠN TÌNH HIỆU QUẢ HƠN,5400,12660,7260,1 2 3,3,ReadyContext,15,False,False
+buffered,stream_393_VI_vi_393_google__fleurs__vi_vn__validation__182,VI,DU NGOẠN BẰNG ĐƯỜNG THỦY TRÊN ĐẤT LIỀN CÓ THỂ LÀ MỘT Ý TƯỞNG,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_394_VI_vi_394_google__fleurs__vi_vn__validation__183,VI,TRƯỚC KHI MỘT TỔ CHỨC CÓ THỂ SÁNG TẠO BAN LÃNH ĐẠO CẦN PHẢI TẠO,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_394_VI_vi_394_google__fleurs__vi_vn__validation__183,VI,SÁNG TẠO CŨNG NHƯ CHIA SẺ KIẾN THỨC VÀ SỰ TÌM TÒI CỦA CÁI VẬT THỂ,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_395_VI_vi_395_google__fleurs__vi_vn__validation__184,VI,TIẾP THEO MỘT SỐ Ý NGỰA ĐẶC BIỆT LÀ Ý NGỰA CỦA ANH CÓ THANH CHẮN AN TOÀN,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_395_VI_vi_395_google__fleurs__vi_vn__validation__184,VI,PHẦN ĐA DA RƠI XUỐNG KHỎI YÊN NGỰA NẾU NGƯỜI CƯỠI NGỰA BỊ NGÃ KÉO VỀ PHÍA SAU,6000,11640,5640,1,1,ReadyContext,18,False,False
+buffered,stream_396_VI_vi_396_google__fleurs__vi_vn__validation__185,VI,KHÔNG CÓ KHU RỪNG LỚN NÀO TRONG VÙNG,0,3500,3500,0,1,ReadyContext,8,False,False
+buffered,stream_396_VI_vi_396_google__fleurs__vi_vn__validation__185,VI,NAN NÊN Ở ĐÂY GỖ RẤT ĐẮT ĐỎ,3500,7900,4400,1,1,ReadyContext,8,False,False
+buffered,stream_397_VI_vi_397_google__fleurs__vi_vn__validation__186,VI,MẶC DÙ CÓ BA NGƯỜI Ở TRONG NHÀ KHI CHIẾC XE ĐÂM VÀO NHƯNG KHÔNG AI BỊ THƯƠNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_398_VI_vi_398_google__fleurs__vi_vn__validation__187,VI,TRONG SỐ MỘT NGHÌN BỐN TRĂM NGƯỜI THAM GIA THĂM DÒ Ý KIẾN TRƯỚC KỲ BẦU CỬ LIÊN BANG NĂM HAI NGÀN KHÔNG TRĂM,0,6000,6000,0,1,ReadyContext,24,False,False
+buffered,stream_398_VI_vi_398_google__fleurs__vi_vn__validation__187,VI,SỐ NGƯỜI PHẢN ĐỐI VIỆC ÚC TRỞ THÀNH MỘT NƯỚC CỘNG HÒA,6000,10400,4400,1,1,ReadyContext,12,False,False
+buffered,stream_398_VI_vi_398_google__fleurs__vi_vn__validation__187,VI,TÁM PHẦN TRĂM SO VỚI NĂM HAI NGÀN KHÔNG TRĂM LINH TÁM,10400,13900,3500,2,1,ReadyContext,12,False,False
+buffered,stream_399_VI_vi_399_google__fleurs__vi_vn__validation__188,VI,TRƯỚC ĐÂY GIÁM ĐỐC ĐIỀU HÀNH CỦA RIÊNG YAMI SIMINO,0,6000,6000,0,1,ReadyContext,10,False,False
+buffered,stream_399_VI_vi_399_google__fleurs__vi_vn__validation__188,VI,PHÁT BIỂU RẰNG CÔNG TY RA ĐỜI KHI ÔNG KHÔNG NGHE TIẾNG CHUÔNG CỬA,6000,11400,5400,1,1,ReadyContext,14,False,False
+buffered,stream_399_VI_vi_399_google__fleurs__vi_vn__validation__188,VI,KHI Ở TRONG GARA,11400,13680,2280,2,1,UserStop,4,False,True
+buffered,stream_39_EN_en_039_MLCommons__peoples_speech__clean__test__44,EN,INSTEAD OF DOING THAT ONINA PUT A BUNCH OF FOUR BY FOURS,0,5400,5400,0,1,ReadyContext,12,False,False
+buffered,stream_39_EN_en_039_MLCommons__peoples_speech__clean__test__44,EN,INTO THE GROUND THAT THE,5400,6340,940,1,1,UserStop,5,True,False
+buffered,stream_3_EN_en_003_MLCommons__peoples_speech__clean__test__11,EN,HOUSES IN VERMONT THE,0,2750,2750,0,1,UserStop,4,True,True
+buffered,stream_400_VI_vi_400_google__fleurs__vi_vn__validation__189,VI,TRỰC TIẾP LÀ HOẠT ĐỘNG DU LỊCH LỚN VỚI NHIỀU NGƯỜI ĐAM MÊ,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_400_VI_vi_400_google__fleurs__vi_vn__validation__189,VI,KHI ĐƯỢC GỌI LÀ CÂY BUM LÊN KẾ HOẠCH CHO TOÀN BỘ KỲ NGHỈ CHỈ XOAY QUANH VIỆC TRƯỢT TUYẾT TẠI MỘT ĐỊA ĐIỂM CỤ THỂ NÀO ĐÓ,6000,15100,9100,1 2,2,MaxDuration,28,False,False
+buffered,stream_401_VI_vi_401_google__fleurs__vi_vn__validation__19,VI,TÁM MƯƠI PHẦN TRĂM HÀNG HÓA CỦA CHÚNG TA BỊ ĐÁNH THUẾ THÔNG QUA THUẾ XUẤT NHẬP KHẨU,0,5400,5400,0,1,ReadyContext,18,False,False
+buffered,stream_401_VI_vi_401_google__fleurs__vi_vn__validation__19,VI,NƯỚC TRUNG MỸ CHÚNG TÔI ĐỐI XỬ VỚI BẠN,5400,8900,3500,1,1,ReadyContext,9,False,False
+buffered,stream_402_VI_vi_402_google__fleurs__vi_vn__validation__190,VI,NGƯỜI DÂN HUY CHƯƠNG VÀNG NGÔ LÊN BẾP ĐƯỢC TRÔNG ĐỢI SẼ THAM DỰ CÁC NỘI DUNG B MỘT TRĂM MÉT,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_402_VI_vi_402_google__fleurs__vi_vn__validation__190,VI,TỰ DO VÀ BA LẦN THI TIẾP SỨC TẠI ĐẠI HỘI THỂ THAO KHỐI THỊNH VƯỢNG CHUNG NHƯNG THEO LỜI,6000,12000,6000,1,1,ReadyContext,20,False,False
+buffered,stream_402_VI_vi_402_google__fleurs__vi_vn__validation__190,VI,KHÔNG ĐẢM BẢO,12000,15100,3100,2,1,UserStop,3,False,True
+buffered,stream_403_VI_vi_403_google__fleurs__vi_vn__validation__191,VI,TRƯỚC KHI MỘT TỔ CHỨC CÓ THỂ SÁNG TẠO,0,5400,5400,0,1,ReadyContext,9,False,False
+buffered,stream_403_VI_vi_403_google__fleurs__vi_vn__validation__191,VI,BAN LÃNH ĐẠO CẦN PHẢI TẠO RA VĂN HÓA SÁNG TẠO CŨNG NHƯ CHIA SẺ KIẾN THỨC,5400,10800,5400,1,1,ReadyContext,17,False,False
+buffered,stream_403_VI_vi_403_google__fleurs__vi_vn__validation__191,VI,TIM TÔI CỦA CẢ TẬP THỂ,10800,13900,3100,2,1,UserStop,6,False,False
+buffered,stream_404_VI_vi_404_google__fleurs__vi_vn__validation__192,VI,TAI NẠN KHÔNG LƯU RẤT THƯỜNG XẢY RA Ở YGAN,0,4400,4400,0,1,ReadyContext,10,False,False
+buffered,stream_404_VI_vi_404_google__fleurs__vi_vn__validation__192,VI,CÓ ĐỘI TÀU CŨ KỸ ĐƯỢC BẢO TRÌ KÉM TRONG NHỮNG HOẠT ĐỘNG CẢ QUÂN SỰ,4400,10400,6000,1,1,ReadyContext,16,False,False
+buffered,stream_405_VI_vi_405_google__fleurs__vi_vn__validation__193,VI,THÊM BA VỎ BƠM NỮA PHÁT NỔ GẦN CÁC TÒA NHÀ CHÍNH PHỦ TRONG KHOẢNG HAI TIẾNG ĐỒNG HỒ,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_406_VI_vi_406_google__fleurs__vi_vn__validation__194,VI,HIỆN ĐÃ CÓ KHẮP NƠI QUẦN ĐẢO,0,6600,6600,0 1,2,ReadyContext,7,False,False
+buffered,stream_406_VI_vi_406_google__fleurs__vi_vn__validation__194,VI,BAO GỒM MỘT LOẠT CÁC MÓN ĂN CHẾ BIẾN GIA VỊ ĐƠN GIẢN,6600,12600,6000,2,1,ReadyContext,13,False,False
+buffered,stream_406_VI_vi_406_google__fleurs__vi_vn__validation__194,VI,HƯƠNG VỊ YÊU THÍCH CỦA NGƯỜI JAVA LÀ ĐƯỜNG ĐẶC BIỆT LÀ ĐƯỜNG DỪA JAVA,12600,22000,9400,3 4 5,3,MaxDuration,15,False,False
+buffered,stream_406_VI_vi_406_google__fleurs__vi_vn__validation__194,VI,GIA VỊ VẬY MÙI THƠM KHÁC NHAU,22000,26100,4100,6,1,ReadyContext,7,False,False
+buffered,stream_407_VI_vi_407_google__fleurs__vi_vn__validation__195,VI,LIÊN HIỆP QUỐC CŨNG HY VỌNG THÔNG QUA MỘT KHOẢN NGÂN SÁCH ĐỂ HỖ TRỢ CÁC QUỐC GIA,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_407_VI_vi_407_google__fleurs__vi_vn__validation__195,VI,CHỊU ẢNH HƯỞNG CỦA SỰ NÓNG LÊN TOÀN CẦU,6000,9100,3100,1,1,ReadyContext,9,False,False
+buffered,stream_407_VI_vi_407_google__fleurs__vi_vn__validation__195,VI,VỚI TÁC ĐỘNG,9100,11300,2200,2,1,UserStop,3,False,True
+buffered,stream_408_VI_vi_408_google__fleurs__vi_vn__validation__196,VI,NGÀY NAY KHOA HỌC CHO RẰNG NỀN KINH TẾ,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_408_VI_vi_408_google__fleurs__vi_vn__validation__196,VI,KHỔNG LỒ NÀY QUYỂN RA KHỎI TRẠNG THÁI ỔN ĐỊNH,4100,8800,4700,1 2,2,ReadyContext,10,False,False
+buffered,stream_408_VI_vi_408_google__fleurs__vi_vn__validation__196,VI,GIÚP LOÀI NGƯỜI TIẾN HÓA TRONG HAI TRIỆU NĂM QUA,8800,12240,3440,3,1,ReadyContext,10,False,False
+buffered,stream_409_VI_vi_409_google__fleurs__vi_vn__validation__197,VI,ROBIN THÁP BA TRONG HIỆP ĐẤU BẢY MƯƠI LỜI CHẠY CHỈ BỐN MÔN BÓP BÓNG,0,11400,11400,0 1,2,MaxDuration,15,False,False
+buffered,stream_409_VI_vi_409_google__fleurs__vi_vn__validation__197,VI,ĐÁNH MƯỜI MỘT BÓNG BỐN ĐIỂM VÀ HAI BÓNG SÁU ĐIỂM,11400,15840,4440,2,1,ReadyContext,11,False,False
+buffered,stream_40_EN_en_040_MLCommons__peoples_speech__clean__test__45,EN,OF A NUMBER,0,1328,1328,0,1,UserStop,3,False,True
+buffered,stream_410_VI_vi_410_google__fleurs__vi_vn__validation__198,VI,ĐIỀU LỆ CẦN CÓ SỰ NHẤT TRÍ TỪ TẤT CẢ CÁC BAN TRƯỚC KHI SỬA ĐỔI,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_410_VI_vi_410_google__fleurs__vi_vn__validation__198,VI,CÁC BÊN XEM NHẸ CHÍNH QUYỀN TRUNG ƯƠNG ĐẾN MỨC ĐẠI DIỆN BAN THƯỜNG XUYÊN VẮNG MẶT,6000,11700,5700,1,1,ReadyContext,17,False,False
+buffered,stream_411_VI_vi_411_google__fleurs__vi_vn__validation__199,VI,ĐÂY LÀ ỦY BAN BẦU CỬ LÂM THỜI THỨ NĂM TRỰC MARCELLI LẬP RA,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_412_VI_vi_412_google__fleurs__vi_vn__validation__2,VI,CÁC SẢN PHẨM THỦ CÔNG CÓ THỂ ĐƯỢC COI LÀ ĐỒ CỔ MẶC DÙ TUỔI ĐỜI CỦA CHÚNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_412_VI_vi_412_google__fleurs__vi_vn__validation__2,VI,RẤT NHIỀU CÁC SẢN PHẨM TƯƠNG TỰ ĐƯỢC SẢN XUẤT HÀNG LOẠT,6000,8880,2880,1,1,ReadyContext,12,False,False
+buffered,stream_413_VI_vi_413_google__fleurs__vi_vn__validation__20,VI,KHOẢNG CÁCH XA GIỮA BON BA RYON,0,4400,4400,0,1,ReadyContext,7,False,False
+buffered,stream_413_VI_vi_413_google__fleurs__vi_vn__validation__20,VI,TẠO NÊN NHỮNG ĐIỀU KIỆN LÁI XE KHÓ KHĂN NHẤT TRÊN QUỐC LỘ BUFFALO,4400,10400,6000,1,1,ReadyContext,14,False,False
+buffered,stream_413_VI_vi_413_google__fleurs__vi_vn__validation__20,VI,THƯỜNG XUYÊN ĐI QUA NHỮNG VÙNG GỪ NGẬM CÔ QUẠNH,10400,15100,4700,2,1,ReadyContext,10,False,False
+buffered,stream_414_VI_vi_414_google__fleurs__vi_vn__validation__200,VI,NGƯỜI Ở TRẬT CỔ ĐẠI THỜI TÂN VƯƠNG QUỐC,0,4700,4700,0,1,ReadyContext,9,False,False
+buffered,stream_414_VI_vi_414_google__fleurs__vi_vn__validation__200,VI,TRƯỚC NHỮNG CÔNG TRÌNH CỦA TỔ TIÊN MÀ ĐẾN NGÀN NĂM SAU VẪN CÒN,4700,9720,5020,1,1,ReadyContext,14,False,False
+buffered,stream_415_VI_vi_415_google__fleurs__vi_vn__validation__201,VI,MẶC DÙ VẬY BẤT CỨ TÌNH HUỐNG YÊU CẦU HAY ĐIỀU CHỈNH NÀO ĐỀU KHÔNG ĐƯỢC GỬI TRỰC,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_415_VI_vi_415_google__fleurs__vi_vn__validation__201,VI,ĐẠI LÝ DU LỊCH,6000,10500,4500,1,1,UserStop,4,False,True
+buffered,stream_416_VI_vi_416_google__fleurs__vi_vn__validation__202,VI,HỌ VẪN ĐANG CỐ GẮNG XÁC ĐỊNH VỤ VA CHẠM SẼ LỚN,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_416_VI_vi_416_google__fleurs__vi_vn__validation__202,VI,VÀ TRÁI ĐẤT SẼ BỊ ẢNH HƯỞNG THẾ NÀO,6000,10500,4500,1,1,ReadyContext,9,False,False
+buffered,stream_417_VI_vi_417_google__fleurs__vi_vn__validation__203,VI,MẶC DÙ VẬY BẤT CỨ TÌNH HUỐNG YÊU CẦU HAY ĐIỀU CHỈNH NÀO,0,5700,5700,0,1,ReadyContext,13,False,False
+buffered,stream_417_VI_vi_417_google__fleurs__vi_vn__validation__203,VI,TRỰC TIẾP ĐẾN KHÁCH SẠN MÀ PHẢI ĐƯỢC XỬ LÝ TRƯỚC TIÊN,5700,10800,5100,1,1,ReadyContext,12,False,False
+buffered,stream_417_VI_vi_417_google__fleurs__vi_vn__validation__203,VI,ĐẠI LÝ DU LỊCH,10800,12720,1920,2,1,UserStop,4,False,True
+buffered,stream_418_VI_vi_418_google__fleurs__vi_vn__validation__204,VI,NƯỚC TRÀN QUA ĐÊ KÉO RỘNG ĐẾN MỘT TRĂM PHÍ,0,5040,5040,0,1,ReadyContext,10,False,False
+buffered,stream_419_VI_vi_419_google__fleurs__vi_vn__validation__205,VI,KHI BẠN RA NƯỚC NGOÀI LẦN ĐẦU MỌI NGƯỜI CÓ THỂ KIÊN NHẪN VÀ THÔNG CẢM,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_419_VI_vi_419_google__fleurs__vi_vn__validation__205,VI,BIẾT RẰNG NGƯỜI MỚI ĐẾN MỘT QUỐC GIA KHÁC CẦN CÓ THỜI GIAN ĐỂ THÍCH NGHI,6000,10700,4700,1,1,ReadyContext,16,False,False
+buffered,stream_41_EN_en_041_MLCommons__peoples_speech__clean__test__46,EN,ASKED THE CRUSHEN DON'T,0,1610,1610,0,1,UserStop,4,False,True
+buffered,stream_420_VI_vi_420_google__fleurs__vi_vn__validation__206,VI,NGƯỜI BỒ ĐÀO NHA HỦY VÀ XÂY DỰNG LẠI NÓ VỚI CÁI TÊN,0,6200,6200,0 1,2,ReadyContext,13,False,False
+buffered,stream_420_VI_vi_420_google__fleurs__vi_vn__validation__206,VI,VÀ CHỈ BỎ HOANG SAU TRẬN ĐỘNG ĐẤT NĂM MỘT BẢY NĂM NĂM,6200,11900,5700,2,1,ReadyContext,13,False,False
+buffered,stream_421_VI_vi_421_google__fleurs__vi_vn__validation__207,VI,TUY NHIÊN DÙNG ĐỂ BIỂU THỊ HẦU HẾT CÁC KÝ HIỆU,0,6200,6200,0 1,2,ReadyContext,11,False,False
+buffered,stream_421_VI_vi_421_google__fleurs__vi_vn__validation__207,VI,ĐẦU TIÊN,6200,9000,2800,2,1,UserStop,2,False,True
+buffered,stream_422_VI_vi_422_google__fleurs__vi_vn__validation__208,VI,GIA ĐÌNH HEBREW ĐÃ DÀNH HẦU HẾT THỜI GIAN SỐNG NGOÀI KHÔNG GIAN MỞ,0,5700,5700,0,1,ReadyContext,14,False,False
+buffered,stream_423_VI_vi_423_google__fleurs__vi_vn__validation__209,VI,NÓ CŨNG KHÔNG CÓ THẨM QUYỀN TRONG VIỆC SỬA ĐỔI LUẬT THUẾ,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_423_VI_vi_423_google__fleurs__vi_vn__validation__209,VI,HAY BIỂU THẾ TIỂU BANG,6000,10860,4860,1 2,2,UserStop,5,False,False
+buffered,stream_424_VI_vi_424_google__fleurs__vi_vn__validation__21,VI,NHỮNG LÝ THUYẾT NÀY CON NGƯỜI CÓ MỘT SỐ NHU CẦU,0,6600,6600,0 1,2,ReadyContext,11,False,False
+buffered,stream_424_VI_vi_424_google__fleurs__vi_vn__validation__21,VI,EM MUỐN NHẤT ĐỊNH ĐƯỢC TIẾP THU TỪ BÊN NGOÀI KHI HỌ TRƯỞNG THÀNH,6600,11760,5160,2,1,ReadyContext,14,False,False
+buffered,stream_425_VI_vi_425_google__fleurs__vi_vn__validation__210,VI,LIÊN HIỆP QUỐC CŨNG HY VỌNG MỘT KHOẢN NGÂN SÁCH ĐỂ HỖ TRỢ CÁC QUỐC GIA ĐANG CHỊU ẢNH HƯỞNG CỦA SỰ NÓNG LÊN TOÀN CẦU VÀ CHỐNG CHỌI VỚI TÁC ĐỘNG,0,9500,9500,0 1,2,MaxDuration,32,False,False
+buffered,stream_426_VI_vi_426_google__fleurs__vi_vn__validation__211,VI,MỘT SỐ LỄ HỘI CÓ CÁC KHU VỰC CẮM TRẠI ĐẶC BIỆT DÀNH CHO CÁC GIA ĐÌNH CÓ CON NHỎ,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_427_VI_vi_427_google__fleurs__vi_vn__validation__212,VI,KHI BẠN RA NƯỚC NGOÀI LẦN ĐẦU,0,4100,4100,0,1,ReadyContext,7,False,False
+buffered,stream_427_VI_vi_427_google__fleurs__vi_vn__validation__212,VI,NGƯỜI CÓ THỂ KIÊN NHẪN VÀ THÔNG CẢM BIẾT RẰNG NGƯỜI MỚI ĐẾN MỘT QUỐC GIA KHÁC,4100,8800,4700,1,1,ReadyContext,17,False,False
+buffered,stream_427_VI_vi_427_google__fleurs__vi_vn__validation__212,VI,THỜI GIAN ĐỂ THÍCH NGHI,8800,11000,2200,2,1,UserStop,5,False,False
+buffered,stream_428_VI_vi_428_google__fleurs__vi_vn__validation__213,VI,SAU KHI CÔ ĐÃ CHẤM DỨT VỀ NGƯỜI BỊ THƯƠNG ĐƯỢC ĐƯA ĐẾN BỆNH VIỆN KHOẢNG BỐN,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_428_VI_vi_428_google__fleurs__vi_vn__validation__213,VI,TÙ NHÂN KHÁC VẪN LÀ NGƯỜI KHÔNG CHỊU VỀ QUAY VỀ PHÒNG GIAM,6000,10920,4920,1,1,ReadyContext,13,False,False
+buffered,stream_429_VI_vi_429_google__fleurs__vi_vn__validation__214,VI,CHÚNG CÓ THỂ THẤY RẤT RÕ TRONG BÓNG TỐI VỚI KHẢ NĂNG NHÌN BAN ĐÊM,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_429_VI_vi_429_google__fleurs__vi_vn__validation__214,VI,KHÉO LÉO KHÔNG AI BIẾT MÈO RỪNG XANH CON MỒI BẰNG CÁCH NGỤY TRANG,6000,10700,4700,1,1,ReadyContext,14,False,False
+buffered,stream_429_VI_vi_429_google__fleurs__vi_vn__validation__214,VI,XUNG QUANH LẤY CON MỒI,10700,15720,5020,2 3,2,UserStop,5,False,False
+buffered,stream_42_EN_en_042_MLCommons__peoples_speech__clean__test__47,EN,SOON AS THE ENERGY THAT YOU'RE USING GOES UP IN PRICE,0,5400,5400,0,1,ReadyContext,11,False,False
+buffered,stream_42_EN_en_042_MLCommons__peoples_speech__clean__test__47,EN,YOUR PASSIVE HOUSE IS USING NINE PER CENT LESS THAN THAT HOUSE,5400,10100,4700,1,1,ReadyContext,12,False,False
+buffered,stream_42_EN_en_042_MLCommons__peoples_speech__clean__test__47,EN,MENTAL INCREASING COST IS SMALLER,10100,12900,2800,2,1,UserStop,5,False,False
+buffered,stream_430_VI_vi_430_google__fleurs__vi_vn__validation__215,VI,MỘT LỰA CHỌN NGÀY CÀNG PHỔ BIẾN CHO NHỮNG NGƯỜI CÓ KẾ HOẠCH,0,4700,4700,0,1,ReadyContext,13,False,False
+buffered,stream_430_VI_vi_430_google__fleurs__vi_vn__validation__215,VI,PHÉP MỘT NĂM LÀ ĐI DU LỊCH,4700,8800,4100,1,1,ReadyContext,7,False,False
+buffered,stream_431_VI_vi_431_google__fleurs__vi_vn__validation__216,VI,SAFARI CÓ LẼ LÀ ĐỊA ĐIỂM THU HÚT,0,4700,4700,0,1,ReadyContext,8,False,False
+buffered,stream_431_VI_vi_431_google__fleurs__vi_vn__validation__216,VI,DU KHÁCH NHẤT Ở CHÂU PHI ĐIỂM NỔI BẬT ĐỐI VỚI NHIỀU DU KHÁCH,4700,10000,5300,1 2,2,ReadyContext,14,False,False
+buffered,stream_432_VI_vi_432_google__fleurs__vi_vn__validation__217,VI,MẶC DÙ CÓ BA NGƯỜI Ở TRONG NHÀ KHI CHIẾC XE ĐÂM VÀO NHƯNG KHÔNG AI BỊ THƯƠNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_433_VI_vi_433_google__fleurs__vi_vn__validation__218,VI,MẶC DÙ VẬY BẤT CỨ TÌNH HUỐNG,0,4400,4400,0,1,ReadyContext,7,False,False
+buffered,stream_433_VI_vi_433_google__fleurs__vi_vn__validation__218,VI,ĐIỀU CHỈNH KHÔNG ĐƯỢC GỬI TRỰC TIẾP ĐẾN KHÁCH SẠN MÀ PHẢI ĐƯỢC XỬ LÝ TRƯỚC TIÊN,4400,10100,5700,1,1,ReadyContext,17,False,False
+buffered,stream_434_VI_vi_434_google__fleurs__vi_vn__validation__219,VI,NỀN ẨM THỰC CỦA MAZOKA CŨNG GIỐNG NHƯ NHỮNG KHU VỰC TƯƠNG TỰ TRONG VÙNG ĐỊA TRUNG HẢI CHỦ YẾU BAO GỒM BÁNH MÌ RAU CỦ VÀ,0,10400,10400,0 1,2,MaxDuration,27,True,False
+buffered,stream_434_VI_vi_434_google__fleurs__vi_vn__validation__219,VI,NHẤT LÀ THỊT HEO VÀ DẦU Ô LIU ĐƯỢC SỬ DỤNG RỘNG RÃI,10400,15100,4700,2,1,ReadyContext,13,False,False
+buffered,stream_435_VI_vi_435_google__fleurs__vi_vn__validation__22,VI,NGƯỜI BỆNH ĐÃ TỪNG TỚI NƠI MỘT SỐ CA MẮC BỆNH NAPOLA XẢY RA,0,9600,9600,0 1 2,3,MaxDuration,14,False,False
+buffered,stream_436_VI_vi_436_google__fleurs__vi_vn__validation__220,VI,KHI BẠN GỌI AI ĐÓ CÁCH XA HÀNG NGÀN DẶM BẠN ĐANG SỬ DỤNG VỆ TINH,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_437_VI_vi_437_google__fleurs__vi_vn__validation__221,VI,CÔNG VIÊN CÓ DIỆN TÍCH TRÊN MƯỜI CHÍN NGÀN NĂM TRĂM KM VUÔNG VÀ ĐƯỢC CHIA THÀNH MƯỜI BỐN,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_437_VI_vi_437_google__fleurs__vi_vn__validation__221,VI,KHÁC NHAU MỖI KHU LÀ NƠI Ở CỦA MỘT HỆ ĐỘNG VẬT HOANG DÃ,6000,10400,4400,1,1,ReadyContext,14,False,False
+buffered,stream_438_VI_vi_438_google__fleurs__vi_vn__validation__222,VI,NGƯỜI TÂY BAN NHA ĐÃ MỞ THỰC DÂN KÉO DÀI SUỐT BA THẾ KỶ,0,6840,6840,0 1,2,ReadyContext,14,False,False
+buffered,stream_439_VI_vi_439_google__fleurs__vi_vn__validation__223,VI,MỤC TIÊU CHÍNH CỦA KHOA HỌC LÀ TÌM RA CÁCH THỨC MÀ THẾ GIỚI VẬN HÀNH,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_439_VI_vi_439_google__fleurs__vi_vn__validation__223,VI,PHƯƠNG PHÁP KHOA HỌC DẪN DẮT HẦU HẾT CÁC NGHIÊN CỨU KHOA HỌC,6000,12300,6300,1 2,2,ReadyContext,13,False,False
+buffered,stream_43_EN_en_043_MLCommons__peoples_speech__clean__test__48,EN,THEY CONTRACTOR WHO DOES A ENERGY AUDITS AND WE WALK AROUND THE THERMAL ENERGY,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_43_EN_en_043_MLCommons__peoples_speech__clean__test__48,EN,CAMERA,6000,7840,1840,1,1,UserStop,1,False,True
+buffered,stream_440_VI_vi_440_google__fleurs__vi_vn__validation__224,VI,PHẦN PHÍA BẮC CỦA DÃY NÚI CENTINA,0,3800,3800,0,1,ReadyContext,7,False,False
+buffered,stream_440_VI_vi_440_google__fleurs__vi_vn__validation__224,VI,NHỮNG NGỌN NÚI CAO NHẤT BẮC BĂNG DƯƠNG,3800,7600,3800,1,1,ReadyContext,8,False,False
+buffered,stream_440_VI_vi_440_google__fleurs__vi_vn__validation__224,VI,MẮT XÍCH VIN CAO BỐN NGÀN TÁM TRĂM CHÍN MƯƠI HAI MÉT,7600,13900,6300,2 3,2,ReadyContext,12,False,False
+buffered,stream_441_VI_vi_441_google__fleurs__vi_vn__validation__225,VI,QUYỀN LỰC TOÀN DIỆN CỦA NÓ ĐÃ TÁC ĐỘNG ĐẾN MỌI NGƯỜI,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_441_VI_vi_441_google__fleurs__vi_vn__validation__225,VI,CHÚA ĐẾN THƯỜNG DÂN,6000,7440,1440,1,1,UserStop,4,False,True
+buffered,stream_442_VI_vi_442_google__fleurs__vi_vn__validation__226,VI,BÁC SĨ MON NGHĨ RẰNG MỘT SỐ BỆNH NHÂN CÓ THỂ ĐÃ BỊ,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_442_VI_vi_442_google__fleurs__vi_vn__validation__226,VI,Ở BỆNH VIỆN ÍT NHẤT HAI NGƯỜI,6000,10100,4100,1,1,ReadyContext,7,False,False
+buffered,stream_443_VI_vi_443_google__fleurs__vi_vn__validation__227,VI,CHI PHÍ CHIẾN TRANH CỦA CHỦ NGHĨA ĐẾ QUỐC HOA KỲ TRONG CUỘC CHINH PHẠT PHILIPIN,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_443_VI_vi_443_google__fleurs__vi_vn__validation__227,VI,ĐƯỢC CHÍNH NHỮNG NGƯỜI DÂN PHILIPIN CHI TRẢ,6000,9800,3800,1,1,ReadyContext,8,False,False
+buffered,stream_444_VI_vi_444_google__fleurs__vi_vn__validation__228,VI,GIA ĐÌNH HEBREW HẦU HẾT THỜI GIAN SỐNG NGOÀI KHÔNG GIAN MỞ,0,7300,7300,0 1,2,ReadyContext,12,False,False
+buffered,stream_445_VI_vi_445_google__fleurs__vi_vn__validation__229,VI,CŨNG THÔNG TIN RẰNG NHÀ MÁY HẠT NHÂN,0,6000,6000,0,1,ReadyContext,8,False,False
+buffered,stream_445_VI_vi_445_google__fleurs__vi_vn__validation__229,VI,TẠI QUẬN NIGHT ĐANG HOẠT ĐỘNG BÌNH THƯỜNG,6000,12000,6000,1,1,ReadyContext,8,False,False
+buffered,stream_446_VI_vi_446_google__fleurs__vi_vn__validation__23,VI,VỚI ĐẶC ĐIỂM TƯƠNG ĐỐI KHÓ TIẾP CẬN,0,4700,4700,0,1,ReadyContext,8,False,False
+buffered,stream_446_VI_vi_446_google__fleurs__vi_vn__validation__23,VI,ĐÃ ĐƯỢC SỬ DỤNG NHƯ MỘT ẨN DỤ CHỈ VỀ NHỮNG VÙNG ĐẤT XA XÔI KỲ LẠ,4700,10020,5320,1,1,ReadyContext,17,False,False
+buffered,stream_447_VI_vi_447_google__fleurs__vi_vn__validation__230,VI,QUYỀN LỰC TOÀN DIỆN CỦA NÓ ĐÃ TÁC ĐỘNG ĐẾN MỌI NGƯỜI TỪ VUA CHÚA ĐẾN,0,6000,6000,0,1,UserStop,16,True,False
+buffered,stream_448_VI_vi_448_google__fleurs__vi_vn__validation__231,VI,PHẦN PHÍA BẮC CỦA DÃY NÚI CÓ NHỮNG NGỌN NÚI CAO NHẤT,0,7900,7900,0 1,2,ReadyContext,12,False,False
+buffered,stream_448_VI_vi_448_google__fleurs__vi_vn__validation__231,VI,VÌ JOHN CÓ VIN JOHN CAO,7900,17000,9100,2 3,2,MaxDuration,6,False,False
+buffered,stream_448_VI_vi_448_google__fleurs__vi_vn__validation__231,VI,BỐN NGÀN CHÍN MƯƠI HAI MÉT,17000,21100,4100,4 5,2,UserStop,6,False,False
+buffered,stream_449_VI_vi_449_google__fleurs__vi_vn__validation__232,VI,VỀ NGUYÊN TẮC PHẬT GIÁO TÂY TẠNG RẤT ĐƠN GIẢN NÓ BAO GỒM,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_449_VI_vi_449_google__fleurs__vi_vn__validation__232,VI,YOGA THIỀN PHÁP VÀ CON ĐƯỜNG BAO TRÙM TÌNH YÊU,6000,11100,5100,1,1,ReadyContext,10,False,False
+buffered,stream_44_EN_en_044_MLCommons__peoples_speech__clean__test__49,EN,WHAT IS A COST FOR THIS PERSON WHO IS LIVING IN THIS HOUSE NOW THAT IS A HABITAT HOUSE LIKE,0,3450,3450,0,1,ReadyContext,20,False,False
+buffered,stream_450_VI_vi_450_google__fleurs__vi_vn__validation__233,VI,HAI NGÀN NĂM TRƯỚC TÊN LÀ AGRIT CHÚT,0,7900,7900,0 1,2,ReadyContext,8,False,False
+buffered,stream_450_VI_vi_450_google__fleurs__vi_vn__validation__233,VI,ẤY MẶT TRỜI,7900,11300,3400,2,1,UserStop,3,False,True
+buffered,stream_451_VI_vi_451_google__fleurs__vi_vn__validation__234,VI,CUỘC ĐUA ĐẦU TIÊN CỦA CÔ LÀ SLAM,0,4700,4700,0,1,ReadyContext,8,False,False
+buffered,stream_451_VI_vi_451_google__fleurs__vi_vn__validation__234,VI,CÔ BỊ ĐÁNH DẤU KHÔNG HOÀN THÀNH,4700,8200,3500,1,1,ReadyContext,7,False,False
+buffered,stream_451_VI_vi_451_google__fleurs__vi_vn__validation__234,VI,TRONG LẦN CHẠY ĐẦU TIÊN TRONG SỐ MỘT TRĂM MƯỜI SÁU NGƯỜI THI ĐẤU TRONG CUỘC ĐUA CÓ CÙNG KẾT QUẢ NÀY,8200,17400,9200,2 3,2,MaxDuration,22,True,False
+buffered,stream_452_VI_vi_452_google__fleurs__vi_vn__validation__235,VI,VỚI CHỈ MƯỜI TÁM HUY CHƯƠNG MỖI NGÀY MỘT SỐ NƯỚC KHÔNG ĐƯỢC,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_452_VI_vi_452_google__fleurs__vi_vn__validation__235,VI,NHẬN HUY CHƯƠNG,6000,7900,1900,1,1,UserStop,3,False,True
+buffered,stream_453_VI_vi_453_google__fleurs__vi_vn__validation__236,VI,CÓ RẤT NHIỀU TÁC ĐỘNG CHÍNH TRỊ VỀ XÃ HỘI NHƯ VIỆC SỬ DỤNG HỆ THỐNG SỐ LIỆU,0,5700,5700,0,1,ReadyContext,18,False,False
+buffered,stream_453_VI_vi_453_google__fleurs__vi_vn__validation__236,VI,CHẾ ĐỘ QUÂN CHỦ SANG CỘNG HÒA CHỦ NGHĨA DÂN TỘC VÀ NIỀM TIN ĐẤT NƯỚC THUỘC VỀ NGƯỜI DÂN CHỨ KHÔNG THUỘC VỀ CÁI CHUYỆN NÀO ĐÓ,5700,15120,9420,1 2 3,3,MaxDuration,28,False,False
+buffered,stream_454_VI_vi_454_google__fleurs__vi_vn__validation__237,VI,CÁC SẢN PHẨM THỦ CÔNG CÓ THỂ ĐƯỢC COI LÀ ĐỒ CỔ MẶC DÙ TUỔI ĐỜI CỦA CHÚNG TRẺ,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_454_VI_vi_454_google__fleurs__vi_vn__validation__237,VI,NHIỀU CÁC SẢN PHẨM TƯƠNG TỰ ĐƯỢC SẢN XUẤT HÀNG LOẠT,6000,9800,3800,1,1,ReadyContext,11,False,False
+buffered,stream_455_VI_vi_455_google__fleurs__vi_vn__validation__238,VI,NGƯỜI BẦU ĐÀO NHA ĐÃ PHÁ HỦY VÀ XÂY DỰNG LẠI NÓ DƯỚI CÁI TÊN,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_455_VI_vi_455_google__fleurs__vi_vn__validation__238,VI,VÀ CHỈ BỎ HOANG SAU TRẬN ĐỘNG ĐẤT NĂM MỘT NGÀN BẢY TRĂM NĂM LĂM,6000,12000,6000,1,1,ReadyContext,15,False,False
+buffered,stream_456_VI_vi_456_google__fleurs__vi_vn__validation__239,VI,TÔN GIÁO CHÍNH Ở MOLDOVA CHÍNH THỐNG GIÁO,0,5400,5400,0 1,2,ReadyContext,8,False,False
+buffered,stream_457_VI_vi_457_google__fleurs__vi_vn__validation__24,VI,TỔNG THỐNG MỸ RÊU TÚP LIỀU BỚT NHIỆT LIỆT HOAN NGHÊNH THÔNG BÁO NÀY,0,8200,8200,0 1,2,MaxDuration,14,True,False
+buffered,stream_458_VI_vi_458_google__fleurs__vi_vn__validation__240,VI,CÔNG VIÊN QUỐC GIA NATIONAL PLAST CANA B NẰM Ở,0,8800,8800,0 1,2,MaxDuration,10,True,False
+buffered,stream_458_VI_vi_458_google__fleurs__vi_vn__validation__240,VI,BẮC CỦA NAM PHI CHẠY DỌC THEO BIÊN GIỚI,8800,14100,5300,2 3,2,ReadyContext,9,False,False
+buffered,stream_458_VI_vi_458_google__fleurs__vi_vn__validation__240,VI,BIWARE Ở PHÍA ĐÔNG JIM BA QUE Ở PHÍA BẮC,14100,21900,7800,4 5,2,ReadyContext,10,False,False
+buffered,stream_458_VI_vi_458_google__fleurs__vi_vn__validation__240,VI,BIÊN GIỚI PHÍA NAM LÀ SÔNG CÓ ĐI LEO BÍ NGÔ,21900,28320,6420,6 7,2,ReadyContext,11,False,False
+buffered,stream_459_VI_vi_459_google__fleurs__vi_vn__validation__241,VI,XIN HÃY ĐỐI XỬ VỚI ĐỊA ĐIỂM NÀY BẰNG TẤT CẢ THÁI ĐỘ,0,4400,4400,0,1,ReadyContext,13,False,False
+buffered,stream_459_VI_vi_459_google__fleurs__vi_vn__validation__241,VI,HOÀNG SỰ TRÂN TRỌNG VÀ TÔN TRỌNG MÀ NÓ XỨNG ĐÁNG ĐƯỢC HƯỞNG,4400,9100,4700,1,1,ReadyContext,13,False,False
+buffered,stream_459_VI_vi_459_google__fleurs__vi_vn__validation__241,VI,VAI TRÒ VỀ HOLO HAY QUỐC XÃ,9100,14280,5180,2 3,2,ReadyContext,7,False,False
+buffered,stream_45_EN_en_045_MLCommons__peoples_speech__clean__test__5,EN,WELL NO I'VE BUILT IT OUT THE TABLE,0,2290,2290,0,1,ReadyContext,8,False,False
+buffered,stream_460_VI_vi_460_google__fleurs__vi_vn__validation__242,VI,CÁC BỮA ĂN THỜI LA MÃ CỔ ĐẠI KHÔNG XUẤT HIỆN CÁC LOẠI THỰC PHẨM,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_460_VI_vi_460_google__fleurs__vi_vn__validation__242,VI,CHÂU ÂU TỪ MỸ HOẶC TỪ CHÂU Á TRONG CÁC THẾ KỶ SAU,6000,11400,5400,1,1,ReadyContext,13,False,False
+buffered,stream_461_VI_vi_461_google__fleurs__vi_vn__validation__243,VI,NỀN ẨM THỰC CỦA MAI DO CA CŨNG GIỐNG NHƯ NHỮNG KHU VỰC TƯƠNG TỰ TRONG CHỦ YẾU BAO GỒM BÁNH MÌ RAU CỦ VÀ THỊT,0,11400,11400,0 1,2,MaxDuration,26,False,False
+buffered,stream_461_VI_vi_461_google__fleurs__vi_vn__validation__243,VI,THỊT HEO,11400,13300,1900,2,1,UserStop,2,False,True
+buffered,stream_462_VI_vi_462_google__fleurs__vi_vn__validation__244,VI,CÓ RẤT NHIỀU BÃI BIỂN AO LÊN NẰM GIỮA,0,9100,9100,0 1,2,MaxDuration,9,False,False
+buffered,stream_462_VI_vi_462_google__fleurs__vi_vn__validation__244,VI,NHÓM BÁI BIẾN NỔI TIẾNG NHẤT BA KHU VỰC,9100,13800,4700,2 3,2,ReadyContext,9,False,False
+buffered,stream_463_VI_vi_463_google__fleurs__vi_vn__validation__245,VI,TỶ SỐ CHUNG CƯ LÀ CHIẾN THẮNG VỚI CÁCH BIỆT CHỈ MỘT ĐIỂM,0,5700,5700,0,1,ReadyContext,13,False,False
+buffered,stream_463_VI_vi_463_google__fleurs__vi_vn__validation__245,VI,CHẤM DỨT CHUỖI MƯỜI LĂM TRẬN TOÀN THẮNG CỦA,5700,11700,6000,1,1,UserStop,9,True,False
+buffered,stream_464_VI_vi_464_google__fleurs__vi_vn__validation__246,VI,MỘT SỐ BÁO CÁO CHO BIẾT SỐ NGƯỜI,0,4400,4400,0,1,ReadyContext,8,False,False
+buffered,stream_464_VI_vi_464_google__fleurs__vi_vn__validation__246,VI,LÀ TÁM VÀ CÁC BÁO CÁO CHÍNH THỨC XÁC NHẬN RẰNG CÓ TỚI BA MƯƠI NGƯỜI,4400,10400,6000,1,1,ReadyContext,16,False,False
+buffered,stream_464_VI_vi_464_google__fleurs__vi_vn__validation__246,VI,NHƯNG CÓ SỐ CUỐI CÙNG VẪN CHƯA RÕ,10400,12840,2440,2,1,ReadyContext,8,False,False
+buffered,stream_465_VI_vi_465_google__fleurs__vi_vn__validation__247,VI,CÓ THỂ ĐỔI TIỀN Ở NGÂN HÀNG DUY NHẤT TRÊN ĐẢO TỌA LẠC TRÊN PHỐ STANLEY ĐỐI,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_466_VI_vi_466_google__fleurs__vi_vn__validation__248,VI,NGƯỜI BỆNH CŨNG ĐÃ TỪNG TỚI NINJÉRRE,0,5000,5000,0,1,ReadyContext,7,False,False
+buffered,stream_466_VI_vi_466_google__fleurs__vi_vn__validation__248,VI,MỘT SỐ CA MẮC BỆNH ALPOLA XẢY RA,5000,8500,3500,1,1,ReadyContext,8,False,False
+buffered,stream_467_VI_vi_467_google__fleurs__vi_vn__validation__249,VI,KHÔNG CHỈ CÓ ĐẦM LẦY RỪNG GẶP MẶN,0,5400,5400,0,1,ReadyContext,8,False,False
+buffered,stream_467_VI_vi_467_google__fleurs__vi_vn__validation__249,VI,MỘT SỐ KHU VỰC CÒN SÓT LẠI CỦA NHỮNG KHU RỪNG HÙNG VĨ,5400,10500,5100,1,1,ReadyContext,13,False,False
+buffered,stream_467_VI_vi_467_google__fleurs__vi_vn__validation__249,VI,PHỦ ĐỒNG BẰNG,10500,12700,2200,2,1,UserStop,3,True,True
+buffered,stream_468_VI_vi_468_google__fleurs__vi_vn__validation__25,VI,THÊM BA QUẢ BOM NỮA PHÁT LỖ GẦN CÁC TÒA NHÀ CHÍNH PHỦ TRONG KHOẢNG HAI TIẾNG,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_469_VI_vi_469_google__fleurs__vi_vn__validation__250,VI,VÍ DỤ HỌC TẬP VÀ XÃ HỘI HÓA ĐƯỢC ĐỀ XUẤT LÀ ĐỘNG LỰC QUAN TRỌNG,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_469_VI_vi_469_google__fleurs__vi_vn__validation__250,VI,SỬ DỤNG INTERNET HẾT MỘT NGÀN CHÍN TRĂM CHÍN LĂM,6000,11600,5600,1 2,2,ReadyContext,10,False,False
+buffered,stream_470_VI_vi_470_google__fleurs__vi_vn__validation__251,VI,CÁC CA SĨ NỔI TIẾNG TRÊN KHẮP CẢ NƯỚC,0,5600,5600,0 1,2,ReadyContext,9,False,False
+buffered,stream_470_VI_vi_470_google__fleurs__vi_vn__validation__251,VI,HÀ GIANG CÁC BÀI HÁT TẠI CHÂN CỔ,5600,12400,6800,2 3 4,3,ReadyContext,8,False,False
+buffered,stream_471_VI_vi_471_google__fleurs__vi_vn__validation__252,VI,VÍ DỤ HỌC TẬP VÀ XÃ HỘI HÓA,0,4400,4400,0,1,ReadyContext,8,False,False
+buffered,stream_471_VI_vi_471_google__fleurs__vi_vn__validation__252,VI,ĐỀ XUẤT LÀ ĐỘNG LỰC QUAN TRỌNG ĐỂ SỬ DỤNG INTERNET,4400,8800,4400,1,1,ReadyContext,11,False,False
+buffered,stream_471_VI_vi_471_google__fleurs__vi_vn__validation__252,VI,RÈM HẾT O CHÍN TRĂM CHÍN LĂM,8800,13100,4300,2 3,2,ReadyContext,7,False,False
+buffered,stream_472_VI_vi_472_google__fleurs__vi_vn__validation__253,VI,QUẦN ĐẢO ĐÔNG PHI THUỘC ẤN ĐÔ DƯƠNG GẦN BỜ BIỂN PHÍA ĐÔNG CỦA CHÂU PHI,0,5040,5040,0,1,ReadyContext,16,False,False
+buffered,stream_473_VI_vi_473_google__fleurs__vi_vn__validation__254,VI,ĐÃ CÓ KHẮP NƠI TRÊN QUẦN ĐẢO ẨM THỰC JAVA,0,6000,6000,0,1,ReadyContext,10,False,False
+buffered,stream_473_VI_vi_473_google__fleurs__vi_vn__validation__254,VI,BAO GỒM MỘT LOẠT CÁC MÓN ĂN CHẾ BIẾN GIA VỊ ĐƠN GIẢN,6000,10700,4700,1,1,ReadyContext,13,False,False
+buffered,stream_473_VI_vi_473_google__fleurs__vi_vn__validation__254,VI,YÊU THÍCH HƠN CẢ CỦA NGƯỜI JAVA LÀ ĐẬU ỚT,10700,15400,4700,2,1,ReadyContext,10,False,False
+buffered,stream_473_VI_vi_473_google__fleurs__vi_vn__validation__254,VI,ĐẶC BIỆT LÀ ĐƯỜNG DỪA GIA VA,15400,18500,3100,3,1,ReadyContext,7,False,False
+buffered,stream_473_VI_vi_473_google__fleurs__vi_vn__validation__254,VI,VÀ NHIỀU GIA VỊ DẬY MÙI THƠM KHÁC NHAU,18500,22300,3800,4,1,ReadyContext,9,False,False
+buffered,stream_474_VI_vi_474_google__fleurs__vi_vn__validation__255,VI,TIẾP TỤC HIỆN DIỆN CỦA QUÂN ĐỘI TẠI THUNG LŨNG,0,6000,6000,0,1,ReadyContext,10,False,False
+buffered,stream_474_VI_vi_474_google__fleurs__vi_vn__validation__255,VI,THỎA THUẬN ĐƯỢC KÝ KẾT SỰ HIỆN DIỆN TRONG NĂM NĂM,6000,13800,7800,1 2,2,ReadyContext,11,False,False
+buffered,stream_475_VI_vi_475_google__fleurs__vi_vn__validation__256,VI,NƯỚC TRÀN QUA ĐÊ KÉO RỘNG ĐẾN MỘT TRĂM PHÍCH,0,5340,5340,0,1,ReadyContext,10,False,False
+buffered,stream_476_VI_vi_476_google__fleurs__vi_vn__validation__257,VI,CÁC THÀNH VIÊN CỦA MỘT NHÓM VĂN HÓA THƯỜNG THỂ HIỆN MỐI QUAN HỆ THOA VIỆC SỬ DỤNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_476_VI_vi_476_google__fleurs__vi_vn__validation__257,VI,MANG TÍNH ĐẶC TRƯNG VÀ BIỂU TƯỢNG NHƯ THỜI TRANG,6000,9800,3800,1,1,ReadyContext,10,False,False
+buffered,stream_476_VI_vi_476_google__fleurs__vi_vn__validation__257,VI,VÀ TIẾNG LÓNG,9800,11160,1360,2,1,UserStop,3,False,True
+buffered,stream_477_VI_vi_477_google__fleurs__vi_vn__validation__258,VI,NGƯỜI Ả RẬP ĐÃ ĐƯA ĐẠO HỒI ĐẾN CÁC VÙNG ĐẤT VÀ NÓ,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_477_VI_vi_477_google__fleurs__vi_vn__validation__258,VI,MAYOTE,6000,11760,5760,1,1,UserStop,1,False,True
+buffered,stream_478_VI_vi_478_google__fleurs__vi_vn__validation__259,VI,HẦU HẾT CÁC QUẬN ĐƯỢC PHỤC VỤ BỞI LOẠI XE BUÝT,0,4400,4400,0,1,ReadyContext,11,False,False
+buffered,stream_478_VI_vi_478_google__fleurs__vi_vn__validation__259,VI,NHỎ CỦA NHẬT VỐN RẤT THOẢI MÁI VÀ CHẮC CHẮN,4400,8040,3640,1,1,ReadyContext,10,False,False
+buffered,stream_479_VI_vi_479_google__fleurs__vi_vn__validation__26,VI,CỰU CHỦ TỊCH THÁO VIỆN NEW GUNW,0,4400,4400,0,1,ReadyContext,7,False,False
+buffered,stream_479_VI_vi_479_google__fleurs__vi_vn__validation__26,VI,THỐNG ĐỐC BANG TEXAS GRIS BURY VÀ NỮ DÂN BIỂU,4400,10000,5600,1 2,2,ReadyContext,10,False,False
+buffered,stream_479_VI_vi_479_google__fleurs__vi_vn__validation__26,VI,LẦN LƯỢT VỀ THỨ TƯ NĂM VÀ SÁU,10000,16000,6000,3,1,ReadyContext,8,False,False
+buffered,stream_47_EN_en_047_MLCommons__peoples_speech__clean__test__7,EN,ITS OWN ITS OWN PA,0,2170,2170,0,1,UserStop,5,False,False
+buffered,stream_480_VI_vi_480_google__fleurs__vi_vn__validation__260,VI,VỚI GẦN BẢY NGÀN ĐẢO LỚN NHẤT LÀ ĐẢO HNSU NHẬT BẢN TRỞ,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_480_VI_vi_480_google__fleurs__vi_vn__validation__260,VI,THỨ BẢY TRÊN THẾ GIỚI,6000,9720,3720,1,1,UserStop,5,False,False
+buffered,stream_481_VI_vi_481_google__fleurs__vi_vn__validation__261,VI,SAU ĐÓ LUCK HASHI GIỮ VAI TRÒ CHÍNH KHI,0,6000,6000,0,1,UserStop,9,True,False
+buffered,stream_482_VI_vi_482_google__fleurs__vi_vn__validation__262,VI,TRONG HỆ THỐNG CHUYÊN CHỞ CON THÔI ĐỘNG LỰC TẤT CẢ MỌI NGƯỜI ĐỀU KẾT NỐI VỚI HỖ TRỢ MỘT HỆ THỐNG CHUYÊN CHỞ BẰNG XE HƠI RIÊNG,0,10100,10100,0 1,2,MaxDuration,28,False,False
+buffered,stream_483_VI_vi_483_google__fleurs__vi_vn__validation__263,VI,QUẦN ĐẢO ĐÔNG PHI THUỘC ẤN ĐỘ DƯƠNG,0,3800,3800,0,1,ReadyContext,8,False,False
+buffered,stream_483_VI_vi_483_google__fleurs__vi_vn__validation__263,VI,BIỂN PHÍA ĐÔNG CỦA CHÂU PHI,3800,5760,1960,1,1,UserStop,6,False,False
+buffered,stream_484_VI_vi_484_google__fleurs__vi_vn__validation__264,VI,CÁC NHÀ TỰ NHIÊN HỌC VÀ CÁC NHÀ TRIẾT HỌC TẬP TRUNG VÀO NHỮNG CỔ ĐIỂN VÀ ĐẶC BIỆT LÀ KÍNH THÁNH CỦA NGƯỜI LA TINH,0,10320,10320,0 1,2,MaxDuration,26,False,False
+buffered,stream_485_VI_vi_485_google__fleurs__vi_vn__validation__265,VI,VỚI CHỈ MƯỜI TÁM HUY CHƯƠNG MỖI NGÀY MỘT SỐ NƯỚC KHÔNG ĐƯỢC LÊN BỤC NHẬN HUY CHƯƠNG,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_486_VI_vi_486_google__fleurs__vi_vn__validation__266,VI,CÔNG VIÊN CÓ DIỆN TÍCH TRÊN MƯỜI CHÍN NGÀN NĂM TRĂM KM VUÔNG VÀ ĐƯỢC CHIA THÀNH,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_486_VI_vi_486_google__fleurs__vi_vn__validation__266,VI,MỖI KHU LÀ NƠI Ở CỦA MỘT HỆ ĐỘNG VẬT HOANG DÃ,6000,10800,4800,1,1,ReadyContext,12,False,False
+buffered,stream_487_VI_vi_487_google__fleurs__vi_vn__validation__267,VI,CỰU CHỦ TỊCH HẠ VIỆN GIÁM ĐỐC BANG TEXAS RICH BERRY VÀ NỮ DÂN BIỂU MICHAEL BẮC NINH,0,10100,10100,0 1,2,MaxDuration,18,False,False
+buffered,stream_487_VI_vi_487_google__fleurs__vi_vn__validation__267,VI,VỀ THỨ TƯ NĂM VÀ SÁU,10100,12900,2800,2,1,UserStop,6,False,False
+buffered,stream_488_VI_vi_488_google__fleurs__vi_vn__validation__268,VI,TÔI BỊ LẠC EM GÁI CỦA CÔ ẤY VÀ KHI ĐANG TRÊN ĐƯỜNG CÓ HAI NGƯỜI KHUYẾT TẬT NGỒI XE LĂN,0,9800,9800,0 1,2,MaxDuration,21,False,False
+buffered,stream_488_VI_vi_488_google__fleurs__vi_vn__validation__268,VI,MỌI NGƯỜI CỨ CHỒM LÊN VÀ XÔ ĐẨY HỌ,9800,13300,3500,2,1,ReadyContext,9,False,False
+buffered,stream_488_VI_vi_488_google__fleurs__vi_vn__validation__268,VI,NÓI,13300,17520,4220,3,1,UserStop,1,False,True
+buffered,stream_489_VI_vi_489_google__fleurs__vi_vn__validation__269,VI,PHÁT ÂM TRONG TIẾNG Ý TƯƠNG ĐỐI DỄ VÌ ĐA PHẦN CÁC TỪ ĐỀU VIẾT SAO ĐỌC,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_48_EN_en_048_MLCommons__peoples_speech__clean__test__8,EN,AS A GREAT PLACE TO READ THE FAMILY,0,2673,2673,0,1,ReadyContext,8,False,False
+buffered,stream_490_VI_vi_490_google__fleurs__vi_vn__validation__27,VI,CÔNG VIÊN CÓ DIỆN TÍCH TRÊN MƯỜI CHÍN NGÀN NĂM TRĂM KM VUÔNG VÀ THÀNH MƯỜI BỐN KHU SINH THÁI KHÁC NHAU MỖI KHU LÀ NƠI Ở,0,10700,10700,0 1,2,MaxDuration,27,True,False
+buffered,stream_490_VI_vi_490_google__fleurs__vi_vn__validation__27,VI,MỘT HAI ĐỘNG VẬT HOANG DÃ,10700,13020,2320,2,1,UserStop,6,False,False
+buffered,stream_491_VI_vi_491_google__fleurs__vi_vn__validation__270,VI,LỰC MA SÁT TRÊN LÒNG ĐƯỜNG ĐÓNG BĂNG VÀ PHỦ TUYẾT THẤP,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_491_VI_vi_491_google__fleurs__vi_vn__validation__270,VI,BÌNH THƯỜNG,6000,10080,4080,1,1,UserStop,2,False,True
+buffered,stream_492_VI_vi_492_google__fleurs__vi_vn__validation__271,VI,MỘT SỐ LOÀI ĐỘNG VẬT NHƯ VÔI VÀ KHÔNG CAO CỔ THƯỜNG HAY LẠI,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_492_VI_vi_492_google__fleurs__vi_vn__validation__271,VI,VÀ CHỈ VỚI CÁC DỤNG CỤ BÌNH THƯỜNG CHÚNG TA CŨNG SẼ QUAN SÁT MỘT CÁCH DỄ DÀNG,6000,12000,6000,1,1,ReadyContext,18,False,False
+buffered,stream_493_VI_vi_493_google__fleurs__vi_vn__validation__272,VI,Ở NHẬT NHỮNG BỮA TIỆC NGẮM HOA ANH ĐÀO ĐẦU TIÊN ĐƯỢC HOÀNG ĐẾ TỔ CHỨC RIÊNG CHO VÀ NHỮNG THÀNH VIÊN QUÝ TỘC QUANH KHU VỰC TRIỀU ĐÌNH,0,10380,10380,0 1,2,MaxDuration,29,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,VỚI VAI TRÒ N A ÔNG HỖ TRỢ CÁT TƠ,0,5300,5300,0,1,ReadyContext,10,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,LÝ VỀ MẶT NGOẠI GIAO KIỆN CỦA THẾ GIỚI NHƯ HÒA ƯỚC CHẠY DAVID,5300,12200,6900,1 2,2,ReadyContext,14,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,CHÍN TRĂM BẢY TÁM BÌNH THƯỜNG HÓA QUAN HỆ MỸ TRUNG NHỮNG NĂM CUỐI THẬP NIÊN MỘT NGHÌN CHÍN TRĂM BẢY MƯƠI,12200,18200,6000,3,1,ReadyContext,22,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,CÁCH MẠNG DẪN TỚI KHỦNG HOẢNG CON TIN IRAN,18200,23200,5000,4 5,2,ReadyContext,9,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,CHÍN TRĂM BẢY MƯƠI CHÍN COVID XÂM LƯỢC,23200,27600,4400,6 7,2,ReadyContext,8,False,False
+buffered,stream_494_VI_vi_494_google__fleurs__vi_vn__validation__273,VI,TĂNG MỘT NGÀN CHÍN TRĂM BẢY MƯƠI CHÍN,27600,31100,3500,8,1,ReadyContext,8,False,False
+buffered,stream_495_VI_vi_495_google__fleurs__vi_vn__validation__274,VI,CÁC THÀNH VIÊN CỦA MỘT NHÓM VĂN HÓA THƯỜNG THỂ HIỆN MỐI QUAN HỆ THÔNG QUA,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_495_VI_vi_495_google__fleurs__vi_vn__validation__274,VI,VIỆC SỬ DỤNG PHONG CÁCH MANG TÍNH ĐẶC TRƯNG,6000,9800,3800,1,1,ReadyContext,9,False,False
+buffered,stream_495_VI_vi_495_google__fleurs__vi_vn__validation__274,VI,BIỂU TƯỢNG NHƯ THỜI TRANG VÀ TIẾNG LÓNG,9800,13680,3880,2 3,2,ReadyContext,8,False,False
+buffered,stream_496_VI_vi_496_google__fleurs__vi_vn__validation__275,VI,NHÓM NÀY CẢNH BÁO KHÔNG AI CÓ THỂ ĐẢM BẢO RẰNG BẤT CỨ MỘT HÀNH ĐỘNG NÀO Ở IRA,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_496_VI_vi_496_google__fleurs__vi_vn__validation__275,VI,VÀO THỜI ĐIỂM NÀY SẼ GIÚP CHẤM DỨT CHIẾN TRANH PHE PHÁI SỰ GIA TĂNG BẠO LỰC,6000,12000,6000,1,1,ReadyContext,17,False,False
+buffered,stream_496_VI_vi_496_google__fleurs__vi_vn__validation__275,VI,HAY SỰ LÚN SÂU VÀO TÌNH THẾ HỖN LOẠN,12000,15400,3400,2,1,ReadyContext,9,False,False
+buffered,stream_497_VI_vi_497_google__fleurs__vi_vn__validation__276,VI,CÁC NHÀ TỰ NHIÊN HỌC VÀ CÁC NHÀ TRIẾT HỌC TẬP TRUNG VÀO NHỮNG VĂN BẢN,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_497_VI_vi_497_google__fleurs__vi_vn__validation__276,VI,KINH THÁNH NGƯỜI LA KINH,6000,9000,3000,1,1,UserStop,5,False,False
+buffered,stream_498_VI_vi_498_google__fleurs__vi_vn__validation__277,VI,PHÁT ÂM TRONG TIẾNG Ý TƯƠNG ĐỐI DỄ VÌ ĐA PHẦN CÁC TỪ ĐỀU,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_498_VI_vi_498_google__fleurs__vi_vn__validation__277,VI,VẬY,6000,8100,2100,1,1,UserStop,1,False,True
+buffered,stream_499_VI_vi_499_google__fleurs__vi_vn__validation__278,VI,THEO CẢNH SÁT NGƯỜI LÁI CHIẾC XE TÔNG VÀO PHÓNG VIÊN ẢNH CÓ THỂ KHÔNG BỊ,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_499_VI_vi_499_google__fleurs__vi_vn__validation__278,VI,HÌNH SỰ,6000,8040,2040,1,1,UserStop,2,False,True
+buffered,stream_49_EN_en_049_MLCommons__peoples_speech__clean__test__9,EN,THE AMOUNT OF MOISTURE LET IN AT,0,3770,3770,0,1,UserStop,7,True,False
+buffered,stream_4_EN_en_004_MLCommons__peoples_speech__clean__test__12,EN,YOU NOTICED IS THAT THE TEMPERATURE'S INSIDE THIS HOUSE ARE VERY EVEN THEY ARE,0,4580,4580,0,1,ReadyContext,14,False,False
+buffered,stream_500_VI_vi_500_google__fleurs__vi_vn__validation__279,VI,MỘT SỐ LỄ HỘI CÓ CÁC KHU VỰC CẮM TRẠI ĐẶC BIỆT DÀNH CHO CÁC GIA ĐÌNH,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_500_VI_vi_500_google__fleurs__vi_vn__validation__279,VI,CON NHỎ,6000,7440,1440,1,1,UserStop,2,False,True
+buffered,stream_501_VI_vi_501_google__fleurs__vi_vn__validation__28,VI,NHIỀU ĐỊNH DẠNG PHỔ BIẾN VÍ DỤ TẬP ĐỊNH DẠNG ABS TƯƠNG ĐƯƠNG HOẶC TỶ LỆ KHUNG HÌNH NÀY,0,9100,9100,0 1,2,MaxDuration,19,True,False
+buffered,stream_502_VI_vi_502_google__fleurs__vi_vn__validation__280,VI,CÔNG VIÊN QUỐC GIA RU MATIONAL BẮC,0,5600,5600,0 1,2,ReadyContext,7,False,False
+buffered,stream_502_VI_vi_502_google__fleurs__vi_vn__validation__280,VI,N B NẰM Ở PHÍA ĐÔNG BẮC CỦA NAM PHI,5600,9700,4100,2,1,ReadyContext,10,False,False
+buffered,stream_502_VI_vi_502_google__fleurs__vi_vn__validation__280,VI,CHẠY DỌC THEO BIÊN GIỚI MOZA BIGWARE,9700,13500,3800,3,1,ReadyContext,7,False,False
+buffered,stream_502_VI_vi_502_google__fleurs__vi_vn__validation__280,VI,ĐÔNG JEAN BABY Ở PHÍA BẮC VÀ BIÊN GIỚI PHÍA NAM LÀ SÔNG RÔ KUDAI RIVER,13500,22000,8500,4 5,2,MaxDuration,16,False,False
+buffered,stream_503_VI_vi_503_google__fleurs__vi_vn__validation__281,VI,TRONG SỐ MỘT NGÀN BỐN TRĂM NGƯỜI THAM GIA,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_503_VI_vi_503_google__fleurs__vi_vn__validation__281,VI,THĂM DÒ Ý KIẾN TRƯỚC KỲ BẦU CỬ LIÊN BANG NĂM HAI NGÀN KHÔNG TRĂM MƯỜI,4100,9200,5100,1,1,ReadyContext,16,False,False
+buffered,stream_503_VI_vi_503_google__fleurs__vi_vn__validation__281,VI,PHẢN ĐỐI VIỆC ÚC TRỞ THÀNH MỘT NƯỚC CỘNG HÒA TĂNG THÊM TÁM PHẦN TRĂM SO VỚI NĂM HAI NGÀN KHÔNG TRĂM LINH TÁM,9200,15200,6000,2,1,ReadyContext,24,False,False
+buffered,stream_504_VI_vi_504_google__fleurs__vi_vn__validation__282,VI,NÓ CŨNG KHÔNG CÓ THẨM QUYỀN TRONG VIỆC SỬA ĐỔI,0,5100,5100,0,1,ReadyContext,10,False,False
+buffered,stream_504_VI_vi_504_google__fleurs__vi_vn__validation__282,VI,LUẬT THUẾ QUAN HAY BIỂU THẾ GIỮA CÁC TIỂU BANG,5100,10620,5520,1,1,ReadyContext,10,False,False
+buffered,stream_505_VI_vi_505_google__fleurs__vi_vn__validation__283,VI,VỆ TINH TRONG KHÔNG GIAN NHỮNG VÀ SAU ĐÓ PHẢN LẠI XUỐNG GẦN NHƯ TỨC THÌ,0,10200,10200,0 1,2,MaxDuration,16,True,False
+buffered,stream_506_VI_vi_506_google__fleurs__vi_vn__validation__284,VI,NGƯỜI Ả RẬP ĐÃ ĐƯA ĐẠO HỒI ĐẾN CÁC VÙNG ĐẤT,0,5400,5400,0,1,ReadyContext,11,False,False
+buffered,stream_506_VI_vi_506_google__fleurs__vi_vn__validation__284,VI,RỘNG RÃI TẠI,5400,8200,2800,1,1,UserStop,3,False,True
+buffered,stream_507_VI_vi_507_google__fleurs__vi_vn__validation__285,VI,ÔNG ĐÃ LẮP MỘT CHUÔNG CỬA KHÔNG CHO BIẾT,0,6000,6000,0 1,2,ReadyContext,9,False,False
+buffered,stream_508_VI_vi_508_google__fleurs__vi_vn__validation__286,VI,NGAY SAU KHI BẠN THOÁT KHỎI DÒNG NƯỚC XOÁY VIỆC BƠI TRỞ LẠI KHÔNG CÒN,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_508_VI_vi_508_google__fleurs__vi_vn__validation__286,VI,KHÓ KHĂN HƠN BÌNH THƯỜNG,6000,7860,1860,1,1,UserStop,5,False,False
+buffered,stream_509_VI_vi_509_google__fleurs__vi_vn__validation__287,VI,CÔNG NGHỆ CUNG ỨNG GIẢI PHÁP BẰNG CÁC CHUYẾN ĐI THỰC TẾ ẢO SINH VIÊN CÓ,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_509_VI_vi_509_google__fleurs__vi_vn__validation__287,VI,CÁC HIỆN VẬT BẢO TÀNG THAM QUAN HỒ THỦY SINH HOẶC CHIÊM NGƯỠNG TÁC PHẨM ĐẸP TRONG KHI NGỒI TRONG LỚP,6000,12000,6000,1,1,ReadyContext,21,False,False
+buffered,stream_50_EN_en_050_MLCommons__peoples_speech__dirty__train__0,EN,EMOTION THAT JOHN WE'VE EXPERIENCED MAINLY IN OUR CHILD,0,6000,6000,0,1,ReadyContext,9,False,False
+buffered,stream_50_EN_en_050_MLCommons__peoples_speech__dirty__train__0,EN,WHICH STOPPED US FROM LIVING OUR LIFE IN JUST OPEN FREEDOM AND IN TRUST,6000,11700,5700,1,1,ReadyContext,14,False,False
+buffered,stream_510_VI_vi_510_google__fleurs__vi_vn__validation__288,VI,NẾU ĐẾN THĂM VÙNG BẮC CỰC HOẶC NAM CỰC VÀO MÙA ĐÔNG,0,5400,5400,0,1,ReadyContext,12,False,False
+buffered,stream_510_VI_vi_510_google__fleurs__vi_vn__validation__288,VI,ĐƯỢC TRẢI NGHIỆM ĐÊM VÙNG CỰC NGHĨA LÀ MẶT TRỜI KHÔNG NHÚ LÊN KHỎI CHÂN TRỜI,5400,11400,6000,1 2,2,ReadyContext,16,False,False
+buffered,stream_511_VI_vi_511_google__fleurs__vi_vn__validation__289,VI,Ở NHẬT NHỮNG BỮA TIỆC NGẮM HOA ĐÀO ĐẦU TIÊN ĐƯỢC HOÀNG ĐẾ TỔ CHỨC RIÊNG CHO MÌNH,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_511_VI_vi_511_google__fleurs__vi_vn__validation__289,VI,QUÝ TỘC QUANH KHU VỰC TRIỀU ĐÌNH,6000,10920,4920,1,1,ReadyContext,7,False,False
+buffered,stream_512_VI_vi_512_google__fleurs__vi_vn__validation__29,VI,CÁC BỮA ĂN THỜI LA MÃ CỔ ĐẠI KHÔNG XUẤT HIỆN,0,4700,4700,0,1,ReadyContext,11,False,False
+buffered,stream_512_VI_vi_512_google__fleurs__vi_vn__validation__29,VI,ĐẾN CHÂU ÂU TỪ MỸ TRONG CÁC THẾ KỶ SAU,4700,12000,7300,1 2,2,ReadyContext,10,False,False
+buffered,stream_513_VI_vi_513_google__fleurs__vi_vn__validation__290,VI,CŨNG LÀ CON SÔNG RỘNG NHẤT TRÊN TRÁI ĐẤT,0,4400,4400,0,1,ReadyContext,9,False,False
+buffered,stream_513_VI_vi_513_google__fleurs__vi_vn__validation__290,VI,NHỮNG THỜI ĐIỂM,4400,6200,1800,1,1,UserStop,3,False,True
+buffered,stream_514_VI_vi_514_google__fleurs__vi_vn__validation__291,VI,ĐIỀU ĐÓ DƯỜNG NHƯ KHÔNG HỢP LÝ ĐỐI VỚI TÔI,0,4400,4400,0,1,ReadyContext,10,False,False
+buffered,stream_514_VI_vi_514_google__fleurs__vi_vn__validation__291,VI,ĐIỀU ĐÓ CHẮC CHẮN KHÔNG CÔNG BẰNG,4400,7800,3400,1,1,UserStop,7,True,False
+buffered,stream_515_VI_vi_515_google__fleurs__vi_vn__validation__292,VI,BÁC SĨ MON NGHĨ RẰNG MỘT SỐ BỆNH NHÂN CÓ THỂ ĐÃ BỊ LÂY,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_515_VI_vi_515_google__fleurs__vi_vn__validation__292,VI,Ở BỆNH VIỆN VÀ ÍT NHẤT HAI NGƯỜI LÀ NHÂN VIÊN Y TẾ TRONG BỆNH VIỆN,6000,11400,5400,1,1,ReadyContext,16,False,False
+buffered,stream_516_VI_vi_516_google__fleurs__vi_vn__validation__293,VI,CÁC NHÀ NGHIÊN CỨU CHO RẰNG MẶC DÙ ĐÂY LÀ ĐUÔI CÓ MỘT CON KHỦNG LONG NON,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_516_VI_vi_516_google__fleurs__vi_vn__validation__293,VI,MẪU THỬ CHO THẤY BỘ LÔNG CHIM CỦA CON TRƯỞNG THÀNH,6000,9800,3800,1,1,ReadyContext,11,False,False
+buffered,stream_516_VI_vi_516_google__fleurs__vi_vn__validation__293,VI,KHÔNG PHẢI LÀ LÔNG CỔ MỘT CON GÀ,9800,13260,3460,2,1,ReadyContext,8,False,False
+buffered,stream_517_VI_vi_517_google__fleurs__vi_vn__validation__294,VI,CÓ RẤT NHIỀU BÃI BIỂN ỐC LÊN NẰM GIỮA HAI HẢI CẢNG NHỮNG BÃI BIỂN NỔI TIẾNG,0,9500,9500,0 1,2,MaxDuration,17,False,False
+buffered,stream_517_VI_vi_517_google__fleurs__vi_vn__validation__294,VI,NẰM TRONG BA KHU VỰC,9500,12000,2500,2,1,UserStop,5,False,False
+buffered,stream_518_VI_vi_518_google__fleurs__vi_vn__validation__295,VI,CÁC CÔNG NHÂN CỦA TỔNG THỐNG BER,0,3700,3700,0,1,ReadyContext,7,False,False
+buffered,stream_518_VI_vi_518_google__fleurs__vi_vn__validation__295,VI,JOHN GRA CAM KẾT CỦA BẮC HÀN LÀ MỘT BƯỚC QUAN TRỌNG,3700,12200,8500,1 2,2,MaxDuration,12,False,False
+buffered,stream_518_VI_vi_518_google__fleurs__vi_vn__validation__295,VI,ĐẾN MỘT TIÊU PHI HẠT NHÂN HÓA CÓ THỂ KIỂM CHỨNG TRÊN BẾN ĐẢO TRIỀU,12200,18200,6000,3,1,ReadyContext,15,False,False
+buffered,stream_519_VI_vi_519_google__fleurs__vi_vn__validation__296,VI,NGƯỜI TÂY BAN NHA ĐÃ MỞ ĐẦU THỜI KỲ THỰC DÂN KÉO DÀI SUỐT BA THẾ,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_51_EN_en_051_MLCommons__peoples_speech__dirty__train__1,EN,STOP THAT STRONG OH BEING ABLE TO INTERACT WITH PEOPLE FREELY,0,8500,8500,0 1,2,MaxDuration,11,False,False
+buffered,stream_51_EN_en_051_MLCommons__peoples_speech__dirty__train__1,EN,OF OUR LIVES OPENING FREEDOM RATHER THAN LIVING OUR LIVES,8500,13200,4700,2,1,ReadyContext,10,False,False
+buffered,stream_520_VI_vi_520_google__fleurs__vi_vn__validation__297,VI,CÁC THÀNH VIÊN CỦA MỘT NHÓM VĂN HÓA THƯỜNG THỂ HIỆN MỐI QUAN HỆ THÔNG QUA VIỆC SỬ DỤNG PHONG CÁCH,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_520_VI_vi_520_google__fleurs__vi_vn__validation__297,VI,ĐẶC TRƯNG VÀ BIỂU TƯỢNG CÁCH ĂN NÓI VÀ TIẾNG LÓNG,6000,12240,6240,1 2,2,ReadyContext,11,False,False
+buffered,stream_521_VI_vi_521_google__fleurs__vi_vn__validation__298,VI,CHÚNG TA CÓ THỂ BẮT ĐẦU HƠN VỚI MÔI TRƯỜNG CHÚNG TA CÓ THỂ THAM GIA VÀO PHONG TRÀO MÔI TRƯỜNG,0,8200,8200,0 1,2,MaxDuration,21,False,False
+buffered,stream_521_VI_vi_521_google__fleurs__vi_vn__validation__298,VI,CHÚNG TA CÒN CÓ THỂ TRỞ THÀNH,8200,11000,2800,2,1,ReadyContext,7,False,False
+buffered,stream_521_VI_vi_521_google__fleurs__vi_vn__validation__298,VI,GÁNH NẶNG CHO TƯƠNG LAI Ở MỨC ĐỘ NÀO ĐÓ,11000,15660,4660,3,1,ReadyContext,10,False,False
+buffered,stream_522_VI_vi_522_google__fleurs__vi_vn__validation__299,VI,KHI BẠN GỌI AI ĐÓ CÁCH XA HÀNG NGÀN DẶM BẠN ĐANG SỬ DỤNG VỆ TINH,0,5700,5700,0,1,ReadyContext,16,False,False
+buffered,stream_523_VI_vi_523_google__fleurs__vi_vn__validation__3,VI,SAU ĐÓ LA KHAI SINH KHI HÁT CÁC BÀI HÁT,0,7000,7000,0 1,2,ReadyContext,10,False,False
+buffered,stream_523_VI_vi_523_google__fleurs__vi_vn__validation__3,VI,HÀ GIANG,7000,8520,1520,2,1,UserStop,2,False,True
+buffered,stream_524_VI_vi_524_google__fleurs__vi_vn__validation__30,VI,CÁC NHÀ KHOA HỌC CHO RẰNG BỘ LÔNG CỦA LÒ NÀY CÓ MÀU NÂU HẠT DẺ,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_524_VI_vi_524_google__fleurs__vi_vn__validation__30,VI,VÀ MÀU XANH XÁM HOẶC VÀNG BÊN DƯỚI,6000,11400,5400,1 2,2,ReadyContext,8,False,False
+buffered,stream_525_VI_vi_525_google__fleurs__vi_vn__validation__31,VI,THEO BÁO CÁO TÌNH TRẠNG HÔ CỦA TRÊN DIỆN RỘNG,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_525_VI_vi_525_google__fleurs__vi_vn__validation__31,VI,ĐÊM PHI CẢNH SÁT KHÔNG CÓ MẶT TRÊN ĐƯỜNG PHỐ PICKET,4700,8220,3520,1,1,ReadyContext,11,False,False
+buffered,stream_526_VI_vi_526_google__fleurs__vi_vn__validation__32,VI,ĐIỆN THOẠI VỚI TIN NÓI CHUNG KHÔNG PHẢI LÀ SỰ THUÊ THỚI CHO ĐIỆN THOẠI DI ĐỘNG,0,5700,5700,0,1,ReadyContext,17,False,False
+buffered,stream_526_VI_vi_526_google__fleurs__vi_vn__validation__32,VI,BẠN PHẢI Ở NGOÀI TRỜI CÓ TẦM NHÌN THÔNG THOÁNG THẲNG ĐẾN VỆ TINH THÌ MỚI SỬ DỤNG ĐƯỢC,5700,12420,6720,1 2,2,ReadyContext,19,False,False
+buffered,stream_527_VI_vi_527_google__fleurs__vi_vn__validation__33,VI,CON TEM THỨ MỘT NGÀN CỦA ANH ẤY,0,3800,3800,0,1,ReadyContext,8,False,False
+buffered,stream_527_VI_vi_527_google__fleurs__vi_vn__validation__33,VI,TRÊN TRÁN LỆ VĨ ĐẠI CỦA CÁC VỊ VUA THỤY ĐIỂN,3800,9100,5300,1 2,2,ReadyContext,11,False,False
+buffered,stream_527_VI_vi_527_google__fleurs__vi_vn__validation__33,VI,DAVID BLOCKER NĂM HAI NGHÌN LIỆT KÊ TRONG SÁCH KỶ LỤC GREENNE THẾ GIỚI,9100,17500,8400,3 4 5,3,MaxDuration,14,False,False
+buffered,stream_528_VI_vi_528_google__fleurs__vi_vn__validation__34,VI,MỤC TIÊU CHÍNH CỦA KHOA HỌC LÀ TÌM RA CÁCH THỨC MÀ THẾ GIỚI VẬN HÀNH THÔNG QUA CÁC PHƯƠNG PHÁP KHOA,0,6000,6000,0,1,ReadyContext,22,False,False
+buffered,stream_528_VI_vi_528_google__fleurs__vi_vn__validation__34,VI,PHƯƠNG PHÁP NÀY THỰC TẾ HẦU HẾT CÁC NGHIÊN CỨU KHOA HỌC,6000,12120,6120,1 2,2,ReadyContext,12,False,False
+buffered,stream_529_VI_vi_529_google__fleurs__vi_vn__validation__35,VI,NGAY SAU ĐÓ ĐƯỢC TRANG BỊ CÔNG CỤ CHỐNG BẠO ĐỘNG TIẾN VÀO SÂN VÀ DỒN NHÂN VÀO GÓC BẰNG HƠI CA,0,8200,8200,0 1,2,MaxDuration,22,False,False
+buffered,stream_52_EN_en_052_MLCommons__peoples_speech__dirty__train__10,EN,TRUTH TOTAL TRUTH AND THAT TOTAL TRUTH IS KNOWING THAT,0,5700,5700,0,1,ReadyContext,10,False,False
+buffered,stream_52_EN_en_052_MLCommons__peoples_speech__dirty__train__10,EN,TO BE IN ONE WITH WHATEVER IT IS I,5700,11700,6000,1,1,ReadyContext,9,False,False
+buffered,stream_52_EN_en_052_MLCommons__peoples_speech__dirty__train__10,EN,EVEN THEMSELVES,11700,13000,1300,2,1,UserStop,2,False,True
+buffered,stream_530_VI_vi_530_google__fleurs__vi_vn__validation__36,VI,TIẾP THEO MỘT SỐ NHỎ Ý NGỰ CỦA ANH,0,6500,6500,0 1,2,ReadyContext,9,False,False
+buffered,stream_530_VI_vi_530_google__fleurs__vi_vn__validation__36,VI,THANH CHẮN AN TOÀN CHO PHÉP PHẦN ĐAI DA,6500,12400,5900,2 3,2,ReadyContext,9,False,False
+buffered,stream_530_VI_vi_530_google__fleurs__vi_vn__validation__36,VI,KHỎI NẾU MÀ CỨ NGỠ BỊ NGÃ KÉO VỀ PHÍA SAU,12400,18120,5720,4,1,ReadyContext,11,False,False
+buffered,stream_531_VI_vi_531_google__fleurs__vi_vn__validation__37,VI,CẤU TRÚC CỦA LONG VŨ GỢI Ý RẰNG BỘ LÔNG NÀY DÙNG ĐỂ BAY,0,7600,7600,0 1,2,ReadyContext,14,False,False
+buffered,stream_531_VI_vi_531_google__fleurs__vi_vn__validation__37,VI,KIẾM SÉT NHIỀU ĐỘ CƠ THỂ ĐỂ KHOE MẼ,7600,12500,4900,2 3,2,ReadyContext,9,False,False
+buffered,stream_531_VI_vi_531_google__fleurs__vi_vn__validation__37,VI,CÁC NHÀ NGHIÊN CỨU MẶC DÙ ĐÂY LÀ ĐUÔI CỦA MỘT CON KHỦNG LONG NON,12500,21300,8800,4 5,2,MaxDuration,15,False,False
+buffered,stream_531_VI_vi_531_google__fleurs__vi_vn__validation__37,VI,VẬT THỂ HIỆN TRƯỞNG THÀNH CHỨ KHÔNG PHẢI LÀ LÔNG TƠ,21300,29940,8640,6 7 8,3,MaxDuration,11,False,False
+buffered,stream_532_VI_vi_532_google__fleurs__vi_vn__validation__38,VI,TRONG SÂN NHÀ THỜ CÓ NHỮNG TÁC PHẨM ĐIÊU KHẮC BẰNG ĐÁ CẨM THẠCH KHÁ LÀ ĐỘC ĐÁO TRÊN,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_533_VI_vi_533_google__fleurs__vi_vn__validation__39,VI,THÔNG THƯỜNG KHOA HỌC SẼ ĐỀ CẬP ĐẾN TẤT CẢ NHỮNG VẤN ĐỀ,0,4700,4700,0,1,ReadyContext,13,False,False
+buffered,stream_533_VI_vi_533_google__fleurs__vi_vn__validation__39,VI,CHI TIẾT HƠN NHIỀU VÀ THƯỜNG KÈM THEO KINH NGHIỆM THỰC TẾ,4700,9540,4840,1,1,ReadyContext,12,False,False
+buffered,stream_534_VI_vi_534_google__fleurs__vi_vn__validation__4,VI,BÁC SĨ MOLL NGHĨ RẰNG MỘT SỐ BỆNH NHÂN CÓ THỂ ĐÃ BỊ LAY GHẸP Ở BỆNH,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_534_VI_vi_534_google__fleurs__vi_vn__validation__4,VI,VÀ ÍT NHẤT HAI NGƯỜI LÀ NHÂN VIÊN Y TẾ TRONG BỆNH VIỆN,6000,10080,4080,1,1,ReadyContext,13,False,False
+buffered,stream_535_VI_vi_535_google__fleurs__vi_vn__validation__40,VI,MÔI TRƯỜNG MỚI NÀY CÓ NHỮNG NGUỒN LỰC KHÁC,0,3800,3800,0,1,ReadyContext,9,False,False
+buffered,stream_535_VI_vi_535_google__fleurs__vi_vn__validation__40,VI,NHỮNG ĐỐI THỦ CẠNH TRANH KHÁC VÌ THẾ DÂN SỐ MỚI SẼ CẦN NHỮNG ĐẶC ĐIỂM HOẶC KHẢ NĂNG THÍCH NGHI KHÁC,3800,12000,8200,1 2,2,MaxDuration,22,False,False
+buffered,stream_535_VI_vi_535_google__fleurs__vi_vn__validation__40,VI,ĐỂ TRỞ THÀNH MỘT ĐỐI THỦ CẠNH TRANH HÙNG MẠNH HƠN,12000,15800,3800,3,1,ReadyContext,11,False,False
+buffered,stream_535_VI_vi_535_google__fleurs__vi_vn__validation__40,VI,HỌ VỐN CÓ TRƯỚC KIA,15800,18000,2200,4,1,UserStop,5,False,False
+buffered,stream_536_VI_vi_536_google__fleurs__vi_vn__validation__41,VI,LÚC ĐẦU TRANG PHỤC CHỊU ẢNH HƯỞNG NẶNG NỀ CỦA NỀN VĂN HÓA BAY GIAN TIN Ở PHÍA ĐÔNG,0,5940,5940,0,1,ReadyContext,19,False,False
+buffered,stream_537_VI_vi_537_google__fleurs__vi_vn__validation__42,VI,NHỮNG TRƯỜNG HỢP MẮC BỆNH ĐẦU TIÊN MÙA NÀY ĐƯỢC CHO LÀ XUẤT HIỆN VÀO CUỐI,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_538_VI_vi_538_google__fleurs__vi_vn__validation__43,VI,CÁC NHÀ NGHIÊN CỨU CHO RẰNG CHO THẤY BỘ LÔNG CHIM CỦA CON TRƯỞNG,0,10100,10100,0 1,2,MaxDuration,14,False,False
+buffered,stream_538_VI_vi_538_google__fleurs__vi_vn__validation__43,VI,VÀ KHÔNG PHẢI LÀ LÔNG CỦA MỘT CON GÀ,10100,14200,4100,2,1,ReadyContext,9,False,False
+buffered,stream_539_VI_vi_539_google__fleurs__vi_vn__validation__44,VI,NỬA GIỜ ĐỂ ĐI DẠO ĐẾN NGÔI LÀNG,0,4100,4100,0,1,ReadyContext,8,False,False
+buffered,stream_539_VI_vi_539_google__fleurs__vi_vn__validation__44,VI,NÀY THẬT XỨNG ĐÁNG,4100,5880,1780,1,1,UserStop,4,False,True
+buffered,stream_53_EN_en_053_MLCommons__peoples_speech__dirty__train__11,EN,IS ABSOLUTE AND THEN YOU CAN HAVE A CONVERSATION WITH ALLAH AH YOU COULD BE DRIVING YOUR CARN YOU,0,8500,8500,0 1,2,MaxDuration,19,False,False
+buffered,stream_53_EN_en_053_MLCommons__peoples_speech__dirty__train__11,EN,SAID HE ALWAYS PUT TOGETHER SOME SORT OF PROGRAMME YET TO HAVE SOME SORT OF METHOD OR SOME SORT OF,8500,14290,5790,2,1,UserStop,20,True,False
+buffered,stream_540_VI_vi_540_google__fleurs__vi_vn__validation__45,VI,HẦU HẾT CÁC QUẬN ĐƯỢC PHỤC VỤ BỞI LOẠI XE BUÝT COSTER NHỎ CỦA NHẬT,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_540_VI_vi_540_google__fleurs__vi_vn__validation__45,VI,RẤT THOẢI MÁI VÀ CHẮC CHẮN,6000,9500,3500,1,1,UserStop,6,False,False
+buffered,stream_541_VI_vi_541_google__fleurs__vi_vn__validation__46,VI,VỆ TINH TRONG KHÔNG GIAN NHẬN CUỘC GỌI,0,4100,4100,0,1,ReadyContext,8,False,False
+buffered,stream_541_VI_vi_541_google__fleurs__vi_vn__validation__46,VI,ĐÓ PHẢN LẠI XUỐNG THỨC THẦY,4100,7500,3400,1 2,2,UserStop,6,False,False
+buffered,stream_542_VI_vi_542_google__fleurs__vi_vn__validation__47,VI,TIẾP THEO ĐẶC BIỆT CÓ THANH CHẮN AN TOÀN CHO PHÉP VÀNH ĐAI,0,10100,10100,0 1 2,3,MaxDuration,13,False,False
+buffered,stream_542_VI_vi_542_google__fleurs__vi_vn__validation__47,VI,CÓ YÊN NGỰA NẾU NGƯỜI CƯỠNG BỊ NGÃ,10100,14500,4400,3,1,ReadyContext,8,False,False
+buffered,stream_543_VI_vi_543_google__fleurs__vi_vn__validation__48,VI,MỘT CỰU CẢNH SÁT PHILIPPIN ĐÃ BẮT MỘT SỐ DU KHÁCH ĐẾN TỪ HỒNG KÔNG,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_543_VI_vi_543_google__fleurs__vi_vn__validation__48,VI,BẰNG CÁCH CẤT XE BUÝT CHỞ HỌ Ở MANILA THỦ ĐÔ CỦA PHILIPPINES,6000,12000,6000,1,1,ReadyContext,13,False,False
+buffered,stream_544_VI_vi_544_google__fleurs__vi_vn__validation__49,VI,TRONG SÂN NHÀ THỜ CÓ NHỮNG TÁC PHẨM ĐIÊU KHẮC BẰNG ĐÁ CẨM THẠCH,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_544_VI_vi_544_google__fleurs__vi_vn__validation__49,VI,ĐỘC ĐÁO TRÊN MỘT SỐ NGÔI MỘ,6000,9100,3100,1,1,ReadyContext,7,False,False
+buffered,stream_545_VI_vi_545_google__fleurs__vi_vn__validation__5,VI,TÔI KHÔNG BIẾT BẠN CÓ NHẬN RA HAY KHÔNG,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_545_VI_vi_545_google__fleurs__vi_vn__validation__5,VI,TỪ TRUNG MỸ NƯỚC NÀY ĐỀU ĐƯỢC MIỄN THUẾ,4100,10560,6460,1 2,2,ReadyContext,9,False,False
+buffered,stream_546_VI_vi_546_google__fleurs__vi_vn__validation__50,VI,CÁC NHÀ KHOA HỌC CHO BIẾT VỤ VA CHẠM ĐÃ GÂY RA VỤ NỔ RẤT LỚN,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_547_VI_vi_547_google__fleurs__vi_vn__validation__51,VI,GIẢI ĐẤU LỚN NHẤT TRONG NĂM DIỄN RA VÀO THÁNG MƯỜI HAI TRÊN SÂN MÃ CẦU,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_547_VI_vi_547_google__fleurs__vi_vn__validation__51,VI,LẮC CANNITART,6000,9800,3800,1,1,UserStop,2,False,True
+buffered,stream_548_VI_vi_548_google__fleurs__vi_vn__validation__52,VI,YÊU CẦU SỰ TIẾP TỤC HIỆN DIỆN CỦA QUÂN ĐỘI TẠI THUNG LŨ,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_548_VI_vi_548_google__fleurs__vi_vn__validation__52,VI,TRONG MƯỜI NĂM MỘT KHI THỎA THUẬN,6000,11300,5300,1 2,2,ReadyContext,7,False,False
+buffered,stream_548_VI_vi_548_google__fleurs__vi_vn__validation__52,VI,KÝ KẾT TRONG KHI CHÍNH QUYỀN KHI ĐỒNG Ý,11300,19100,7800,3 4,2,ReadyContext,9,False,False
+buffered,stream_548_VI_vi_548_google__fleurs__vi_vn__validation__52,VI,HIỆN DIỆN TRONG NĂM NĂM,19100,21900,2800,5,1,UserStop,5,False,False
+buffered,stream_549_VI_vi_549_google__fleurs__vi_vn__validation__53,VI,BẢN BÁO CÁO MỞ ĐẦU BẰNG LỜI BIỆN HỘ CHO CUỘC TRANH LUẬN MỞ VÀ TẠO LẬP SỰ,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_549_VI_vi_549_google__fleurs__vi_vn__validation__53,VI,CỦA HOA KỲ VỀ CHÍNH SÁCH ĐỐI VỚI TRUNG ĐÔNG,6000,9800,3800,1,1,ReadyContext,10,False,False
+buffered,stream_54_EN_en_054_MLCommons__peoples_speech__dirty__train__12,EN,THIS IS WHAT WE FEEL AS WORKS AROUND THE WORLD,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_54_EN_en_054_MLCommons__peoples_speech__dirty__train__12,EN,COLD AND IF YOU FEEL THAT THIS CAN WORK FOR YOU THEN YOU DO IT IF YOU DON'T YOU DON,4700,10700,6000,1,1,ReadyContext,20,False,False
+buffered,stream_54_EN_en_054_MLCommons__peoples_speech__dirty__train__12,EN,THE MEANING OF ANY PIECES OF PAPER THAT YOU BOUND,10700,14770,4070,2,1,ReadyContext,10,False,False
+buffered,stream_550_VI_vi_550_google__fleurs__vi_vn__validation__54,VI,CÁC NHÀ KHOA HỌC NGHĨ RẰNG MÈO RỪNG NAM MỸ THEO DẤU VÀ TÌM CÁC LOÀI ĐỘNG VẬT ĐỂ ĂN THỊT,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_550_VI_vi_550_google__fleurs__vi_vn__validation__54,VI,CON MỒI BẰNG MÙI CON MỒI ĐÃ ĐỨNG,6000,12120,6120,1 2,2,ReadyContext,8,False,False
+buffered,stream_551_VI_vi_551_google__fleurs__vi_vn__validation__55,VI,TRÊN NHỮNG LỜI DẠY CỦA ĐỨC PHẬT NHƯNG ĐƯỢC MỞ RỘNG BẰNG CON,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_551_VI_vi_551_google__fleurs__vi_vn__validation__55,VI,PHẬT GIÁO ĐẠI THỪA VÀ RẤT NHIỀU KỸ THUẬT YOGA ẤN ĐỘ,6000,10560,4560,1,1,ReadyContext,12,False,False
+buffered,stream_552_VI_vi_552_google__fleurs__vi_vn__validation__56,VI,DÂN SỐ BAN ĐẦU HOÀN TOÀN KHÔNG THAY ĐỔI,0,4700,4700,0,1,ReadyContext,9,False,False
+buffered,stream_552_VI_vi_552_google__fleurs__vi_vn__validation__56,VI,VẪN CẦN SỰ THÍCH NGHI NHƯ TRƯỚC KIA,4700,7800,3100,1,1,ReadyContext,8,False,False
+buffered,stream_553_VI_vi_553_google__fleurs__vi_vn__validation__57,VI,MEXICO VỀ THỨ MƯỜI LĂM ĐẾN TỪ NEW ZEALAND,0,12000,12000,0 1,2,MaxDuration,9,False,False
+buffered,stream_553_VI_vi_553_google__fleurs__vi_vn__validation__57,VI,ĐƯỢC ĐỨNG NHÌN CHO NAM,12000,17400,5400,2,1,UserStop,5,False,False
+buffered,stream_554_VI_vi_554_google__fleurs__vi_vn__validation__58,VI,CÁC CƠ QUAN TẠI ĐỊA PHƯƠNG ĐANG CẢNH BÁO CƯ DÂN Ở VÙNG PHỤ CẬN,0,7900,7900,0 1,2,ReadyContext,15,False,False
+buffered,stream_554_VI_vi_554_google__fleurs__vi_vn__validation__58,VI,MÁI NÊN Ở TRONG NHÀ BỊ ĐIỀU HÒA KHÔNG KHÍ,7900,15400,7500,2 3,2,ReadyContext,10,False,False
+buffered,stream_554_VI_vi_554_google__fleurs__vi_vn__validation__58,VI,KHÔNG UỐNG NƯỚC TỪ DỪA NƯỚC,15400,18480,3080,4 5,2,UserStop,6,False,False
+buffered,stream_555_VI_vi_555_google__fleurs__vi_vn__validation__59,VI,LÚC ĐẦU TRANG PHỤC CHỮA ẢNH HƯỞNG NẶNG NỀ CỦA NỀN VĂN HÓA BAZANGTHIN Ở PHÍA,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_556_VI_vi_556_google__fleurs__vi_vn__validation__6,VI,ARGENTINA CÓ MỘT TRONG NHỮNG ĐỘI BÓNG BÔ LÔ,0,7200,7200,0 1,2,ReadyContext,9,False,False
+buffered,stream_556_VI_vi_556_google__fleurs__vi_vn__validation__6,VI,THỦ GIỎI NHẤT THẾ GIỚI,7200,9060,1860,2,1,UserStop,5,False,False
+buffered,stream_557_VI_vi_557_google__fleurs__vi_vn__validation__60,VI,ALI VỀ LÁT VỀ CỦA MEXICO VỀ THỨ MƯỜI LĂM,0,10100,10100,0 1,2,MaxDuration,10,False,False
+buffered,stream_557_VI_vi_557_google__fleurs__vi_vn__validation__60,VI,TRONG GIẢI TRƯỢT NGỒI DÀNH CHO NAM,10100,15600,5500,2 3,2,ReadyContext,7,False,False
+buffered,stream_557_VI_vi_557_google__fleurs__vi_vn__validation__60,VI,ĐẾN TỪ NEW ZEALAND ĐÃ XẾP THỨ CHÍN TRÊN BẢNG XẾP HẠNG SURGER ĐƯỢC ĐỨNG DÀNH CHO,15600,21600,6000,4,1,UserStop,17,True,False
+buffered,stream_558_VI_vi_558_google__fleurs__vi_vn__validation__61,VI,PHÁT NGÔN NHÂN CỦA TỔNG THỐNG GORDON GO,0,9700,9700,0 1,2,MaxDuration,8,False,False
+buffered,stream_558_VI_vi_558_google__fleurs__vi_vn__validation__61,VI,CỦA BẮC HÀN LÀ MỘT BƯỚC QUAN TRỌNG HƯỚNG ĐẾN MỤC TIÊU,9700,14800,5100,2,1,ReadyContext,12,False,False
+buffered,stream_558_VI_vi_558_google__fleurs__vi_vn__validation__61,VI,NHÂN HÓA CÓ THỂ KIỂM CHỨNG TRÊN BÁN ĐẢO TRIỀU TIÊN,14800,19260,4460,3,1,ReadyContext,11,False,False
+buffered,stream_559_VI_vi_559_google__fleurs__vi_vn__validation__62,VI,DU NGOẠN BẰNG ĐƯỜNG THỦY TRÊN ĐẤT LIỀN CÓ THỂ LÀ MỘT Ý TƯỞNG KHÁ HAY,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_55_EN_en_055_MLCommons__peoples_speech__dirty__train__13,EN,OH YOU DON'T GET PUT ON ANY HYPNOTIC SPELL OR TRY TO GET CON,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_55_EN_en_055_MLCommons__peoples_speech__dirty__train__13,EN,FROM YOUR RELIGIOUS BELIEF CHOICE AND READY YOU MUST UNDERSTAND THAT,6000,14200,8200,1 2,2,MaxDuration,11,False,False
+buffered,stream_560_VI_vi_560_google__fleurs__vi_vn__validation__63,VI,PHẬT GIÁO TÂY TẠNG DỰA TRÊN NHỮNG LỜI DẠY CỦA ĐỨC PHẬT,0,4400,4400,0,1,ReadyContext,12,False,False
+buffered,stream_560_VI_vi_560_google__fleurs__vi_vn__validation__63,VI,ĐƯỢC MỞ RỘNG BẰNG CON ĐƯỜNG TỪ BI CỦA PHẬT GIÁO ĐẠI THỪA VÀ RẤT NHIỀU KỸ THUẬT YOGA ẤN,4400,10400,6000,1,1,ReadyContext,20,False,False
+buffered,stream_561_VI_vi_561_google__fleurs__vi_vn__validation__64,VI,LỰC MA SÁT TRÊN LÒNG ĐƯỜNG VÀ PHỦ TUYẾT,0,6000,6000,0 1,2,ReadyContext,9,False,False
+buffered,stream_561_VI_vi_561_google__fleurs__vi_vn__validation__64,VI,KÊU BẠN KHÔNG THỂ LÁI XE NHƯ ĐANG LÁI TRÊN ĐƯỜNG NHỰA BÌNH THƯỜNG,6000,10440,4440,2,1,ReadyContext,14,False,False
+buffered,stream_562_VI_vi_562_google__fleurs__vi_vn__validation__65,VI,CẢNH SÁT CHO BIẾT THI THỂ NẠN NHÂN ĐÃ Ở ĐÓ ĐƯỢC KHOẢNG MỘT NGÀY,0,4920,4920,0,1,ReadyContext,15,False,False
+buffered,stream_563_VI_vi_563_google__fleurs__vi_vn__validation__66,VI,TÁM ĐĨA BÁNH TRONG MÓN ĐỒ GIÁO,0,9100,9100,0 1,2,MaxDuration,7,False,False
+buffered,stream_563_VI_vi_563_google__fleurs__vi_vn__validation__66,VI,MÓN ĂN NHƯ ĐỒ NGỌT TRÁI CÂY CÁC LOẠI HẠT CÁC MÓN ĂN ĐƯỢC DÂNG LÊN THẦN LINH,9100,15100,6000,2,1,ReadyContext,18,False,False
+buffered,stream_564_VI_vi_564_google__fleurs__vi_vn__validation__67,VI,MỘT SỐ BÁO CÁO CHO BIẾT CHẾT LÀ TÁM,0,5300,5300,0 1,2,ReadyContext,9,False,False
+buffered,stream_564_VI_vi_564_google__fleurs__vi_vn__validation__67,VI,BÁO CÁO CHÍNH THỨC XÁC NHẬN RẰNG CÓ TỚI BA MƯƠI NGƯỜI BỊ THƯƠNG NHƯNG CON SỐ CUỐI CÙNG VẪN CHƯA GÕ,5300,11280,5980,2,1,ReadyContext,22,False,False
+buffered,stream_565_VI_vi_565_google__fleurs__vi_vn__validation__68,VI,TÔN GIÁO CHÍNH Ở MONOVA LÀ CHÍNH THỐNG GIÁO,0,4700,4700,0,1,ReadyContext,9,False,False
+buffered,stream_566_VI_vi_566_google__fleurs__vi_vn__validation__69,VI,NÓ SỬ DỤNG CÔNG NGHỆ VỆ TINH CƠ THỂ,0,4700,4700,0,1,ReadyContext,9,False,False
+buffered,stream_566_VI_vi_566_google__fleurs__vi_vn__validation__69,VI,CHO PHÉP KIỂM SOÁT VIÊN KHÔNG LƯU ĐỊNH VỊ MÁY BAY,4700,10700,6000,1,1,ReadyContext,11,False,False
+buffered,stream_566_VI_vi_566_google__fleurs__vi_vn__validation__69,VI,CHÍNH XÁC CAO HƠN VÀ CHO PHÉP THI CÔNG,10700,13800,3100,2,1,ReadyContext,9,False,False
+buffered,stream_566_VI_vi_566_google__fleurs__vi_vn__validation__69,VI,CHÍNH XÁC HƠN,13800,15540,1740,3,1,UserStop,3,False,True
+buffered,stream_567_VI_vi_567_google__fleurs__vi_vn__validation__7,VI,TỶ SỐ CHUNG CUỘC LÀ CHIẾN THẮNG VỚI CÁCH BIỆT CHỈ MỘT ĐIỂM HAI MƯƠI MỐT HAI MƯƠI,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_567_VI_vi_567_google__fleurs__vi_vn__validation__7,VI,CHẤM DỨT CHUỖI MƯỜI LĂM TRẬN TOÀN THẮNG CỦA ANH TẮC,6000,10700,4700,1,1,ReadyContext,11,False,False
+buffered,stream_568_VI_vi_568_google__fleurs__vi_vn__validation__70,VI,CÔN TRÙNG LÀ NHỮNG ĐỘNG VẬT ĐẦU TIÊN BAY VÀO KHÔNG TRUNG,0,5700,5700,0,1,ReadyContext,12,False,False
+buffered,stream_568_VI_vi_568_google__fleurs__vi_vn__validation__70,VI,NÀNG BAY GIÚP CHÚNG TRÁNH KẺ THÙ,5700,8800,3100,1,1,ReadyContext,7,False,False
+buffered,stream_568_VI_vi_568_google__fleurs__vi_vn__validation__70,VI,DÀNG HƠN VÀ TÌM KIẾM THỨC ĂN VÀ BẠN TÌNH HIỆU QUẢ HƠN,8800,12900,4100,2,1,ReadyContext,13,False,False
+buffered,stream_569_VI_vi_569_google__fleurs__vi_vn__validation__71,VI,NGƯỜI BỒ ĐÀO NHA ĐÃ PHÁ HỦY VÀ XÂY DỰNG LẠI NÓ VỚI CÁI TÊN CASA BAN,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_569_VI_vi_569_google__fleurs__vi_vn__validation__71,VI,VÀ CHỈ BỎ HOANG ĐỘNG ĐẤT NĂM MỘT BẢY NĂM NĂM,6000,11900,5900,1 2,2,ReadyContext,11,False,False
+buffered,stream_56_EN_en_056_MLCommons__peoples_speech__dirty__train__14,EN,THE ONLY WAY TO NOW WHAT THE JOURNEY OF US IS ABOUT JACKSBY EXPERIENCED ONE YOURSELF AND,0,9700,9700,0 1,2,MaxDuration,17,True,False
+buffered,stream_56_EN_en_056_MLCommons__peoples_speech__dirty__train__14,EN,AT ANY MOMENT THAT THIS IS UNCOMFORTABLE I AM BEING THREATENED AS THE SAME AS,9700,14620,4920,2,1,UserStop,15,True,False
+buffered,stream_570_VI_vi_570_google__fleurs__vi_vn__validation__72,VI,NÓ CŨNG KHÔNG CÓ THẨM QUYỀN TRONG VIỆC SỬA ĐỔI LUẬT THUẾ QUAN HAY BIỂU,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_570_VI_vi_570_google__fleurs__vi_vn__validation__72,VI,GIỮA CÁC TIỂU BANG,6000,8200,2200,1,1,UserStop,4,False,True
+buffered,stream_571_VI_vi_571_google__fleurs__vi_vn__validation__73,VI,NHIỀU ĐỊNH DẠNG PHỔ BIẾN VÍ DỤ,0,5700,5700,0,1,ReadyContext,7,False,False
+buffered,stream_571_VI_vi_571_google__fleurs__vi_vn__validation__73,VI,TƯƠNG ĐƯƠNG HOẶC GẦN XẤP XỈ TỶ LỆ KHUNG HÌNH NÀY,5700,11040,5340,1,1,UserStop,11,True,False
+buffered,stream_572_VI_vi_572_google__fleurs__vi_vn__validation__74,VI,THEO CẢNH SÁT NGƯỜI LÁI CHIẾC XE TÔNG VÀO PHÓNG VIÊN ẢNH CÓ THỂ KHÔNG,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_572_VI_vi_572_google__fleurs__vi_vn__validation__74,VI,TỐ HÌNH SỰ,6000,7900,1900,1,1,UserStop,3,False,True
+buffered,stream_573_VI_vi_573_google__fleurs__vi_vn__validation__75,VI,PHẬT GIÁO TÂY TẠNG DỰA TRÊN NHỮNG LỜI DẠY CỦA ĐỨC PHẬT,0,4700,4700,0,1,ReadyContext,12,False,False
+buffered,stream_573_VI_vi_573_google__fleurs__vi_vn__validation__75,VI,ĐƯỢC MỞ RỘNG BẰNG CON ĐƯỜNG TỪ BI,4700,7800,3100,1,1,ReadyContext,8,False,False
+buffered,stream_573_VI_vi_573_google__fleurs__vi_vn__validation__75,VI,ĐẠI THỪA KỸ THUẬT CỐ GẮNG ĐỘ,7800,12240,4440,2 3,2,ReadyContext,7,False,False
+buffered,stream_574_VI_vi_574_google__fleurs__vi_vn__validation__76,VI,NGAY SAU ĐÓ CÁC CẢNH SÁT ĐƯỢC TRANG BỊ CÔNG CỤ CHỐNG BẠO LOẠN,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_574_VI_vi_574_google__fleurs__vi_vn__validation__76,VI,TÙ NHÂN VÀO GÓC BẰNG HƠI CAY,6000,9840,3840,1,1,ReadyContext,7,False,False
+buffered,stream_575_VI_vi_575_google__fleurs__vi_vn__validation__77,VI,NHỮNG ĐIỀU NHƯ VẬY ĐÃ TRỞ THÀNH NHỮNG QUY TẮC RIÊNG TẬP TRUNG VÀO VIỆC CUNG CẤP CÁC ĐỐI VỚI CÁC VẤN ĐỀ THỰC TIỄN TRONG CUỘC SỐNG,0,8820,8820,0 1,2,MaxDuration,28,False,False
+buffered,stream_576_VI_vi_576_google__fleurs__vi_vn__validation__78,VI,HÁT THENTINA NỔI TIẾNG MỘT TRONG NHỮNG ĐỘI BÓNG POLO,0,5900,5900,0 1,2,ReadyContext,10,False,False
+buffered,stream_576_VI_vi_576_google__fleurs__vi_vn__validation__78,VI,VÀ CẦU THỦ GIỎI NHẤT THẾ GIỚI,5900,8400,2500,2,1,ReadyContext,7,False,False
+buffered,stream_577_VI_vi_577_google__fleurs__vi_vn__validation__79,VI,TRÊN KHẮP NƯỚC MỸ HIỆN CÓ KHOẢNG BỐN TRĂM NGÀN TRƯỜNG HỢP MẮC BỆNH ĐA XƠ CỨNG,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_577_VI_vi_577_google__fleurs__vi_vn__validation__79,VI,HẾT CON SỐ NÀY ĐÃ KHIẾN ĐA XƠ CỨNG TRỞ THÀNH CĂN BỆNH LIÊN QUAN ĐẾN CÁC TẾ BÀO THẦN KINH PHỔ,6000,12000,6000,1,1,ReadyContext,22,False,False
+buffered,stream_577_VI_vi_577_google__fleurs__vi_vn__validation__79,VI,Ở NHỮNG NGƯỜI TRẺ TUỔI VÀ TRUNG NIÊN,12000,16100,4100,2,1,ReadyContext,8,False,False
+buffered,stream_578_VI_vi_578_google__fleurs__vi_vn__validation__8,VI,NẾU ĐẾN THĂM VÙNG BẮC CỰC HOẶC NAM CỰC VÀO MÙA ĐÔNG,0,5100,5100,0,1,ReadyContext,12,False,False
+buffered,stream_578_VI_vi_578_google__fleurs__vi_vn__validation__8,VI,BẠN SẼ ĐƯỢC TRẢI NGHIỆM ĐÊM VÙNG CỰC NGHĨA LÀ MẶT TRỜI KHÔNG NHÚ LÊN KHỎI CHÂN TRỜI,5100,10800,5700,1,1,ReadyContext,18,False,False
+buffered,stream_579_VI_vi_579_google__fleurs__vi_vn__validation__80,VI,CÓ THỂ KHÔ VÀ ƯỚT TÙY VÀO LẪN SỐT TRONG ĐÓ,0,5100,5100,0,1,ReadyContext,11,False,False
+buffered,stream_57_EN_en_057_MLCommons__peoples_speech__dirty__train__15,EN,MORE IN GOD THAT IS WHAT IS DONE FOR ME,0,4100,4100,0,1,ReadyContext,10,False,False
+buffered,stream_57_EN_en_057_MLCommons__peoples_speech__dirty__train__15,EN,THERE WAS A DISTANCE THAT I FOUND,4100,8200,4100,1,1,ReadyContext,7,False,False
+buffered,stream_57_EN_en_057_MLCommons__peoples_speech__dirty__train__15,EN,AND WHERE THIS DISTANCE CAME FROM BECAUSE THERE WAS LITTLE TRUST AND ALWAYS WAS,8200,14200,6000,2,1,ReadyContext,14,False,False
+buffered,stream_580_VI_vi_580_google__fleurs__vi_vn__validation__81,VI,CUỐI CÙNG BÁNH XE GỖ ĐÃ ĐƯỢC THAY THẾ BẰNG BÁNH XE SẮT VÀO,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_580_VI_vi_580_google__fleurs__vi_vn__validation__81,VI,BẢY TRĂM SÁU MƯƠI BẢY ĐƯỜNG GÂY TOÀN SẮT ĐẦU TIÊN ĐƯỢC RA MẮT,6000,11400,5400,1,1,ReadyContext,14,False,False
+buffered,stream_581_VI_vi_581_google__fleurs__vi_vn__validation__82,VI,THEO CẢNH SÁT CHIẾC XE TÔNG VÀO PHÓNG VIÊN ẢNH CÓ THỂ KHÔNG BỊ TRUY TỐ HÌNH SỰ,0,7440,7440,0 1,2,ReadyContext,18,False,False
+buffered,stream_582_VI_vi_582_google__fleurs__vi_vn__validation__83,VI,CÁC YẾU TỐ XÁC ĐỊNH VĂN HÓA VÙNG MIỀN,0,4100,4100,0,1,ReadyContext,9,False,False
+buffered,stream_582_VI_vi_582_google__fleurs__vi_vn__validation__83,VI,ĐỀU CÓ THỂ LÀ NGÔN NGỮ THẨM MỸ TÔN GIÁO CHÍNH TRỊ TÌNH DỤC ĐỊA LÝ HOẶC SỰ KẾT HỢP CỦA,4100,10100,6000,1,1,UserStop,21,True,False
+buffered,stream_583_VI_vi_583_google__fleurs__vi_vn__validation__84,VI,CÁC NHÀ KHOA HỌC CHO RẰNG BỘ LÔNG CỦA LOÀI NÀY CÓ MÀU NÂU HẠT DẺ PHÍA TRÊN,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_583_VI_vi_583_google__fleurs__vi_vn__validation__84,VI,VÀ MÀU XANH XÁM HOẶC VÀNG CAM BÊN DƯỚI,6000,10400,4400,1,1,ReadyContext,9,False,False
+buffered,stream_584_VI_vi_584_google__fleurs__vi_vn__validation__85,VI,GIA ĐÌNH HEBREW ĐÃ DÀNH HẦU HẾT THỜI GIAN SỐNG NGOÀI KHÔNG GIAN MỞ,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_585_VI_vi_585_google__fleurs__vi_vn__validation__86,VI,DÂN SỐ BAN ĐẦU HOÀN TOÀN KHÔNG THAY ĐỔI HỌ VẪN CẦN SỰ THÍCH NGHI NHƯ TRƯỚC KIA,0,5520,5520,0,1,ReadyContext,18,False,False
+buffered,stream_586_VI_vi_586_google__fleurs__vi_vn__validation__87,VI,ÔNG ĐÃ LẮP MỘT CHUÔNG CỬA WIFI ÔNG CHO BIẾT,0,4320,4320,0,1,ReadyContext,10,False,False
+buffered,stream_587_VI_vi_587_google__fleurs__vi_vn__validation__88,VI,NGHIÊN CỨU TRÍ TUỆ BAO GỒM TẠO RA NHỮNG CỖ MÁY TỰ ĐỘNG HÓA,0,6900,6900,0 1,2,ReadyContext,14,False,False
+buffered,stream_587_VI_vi_587_google__fleurs__vi_vn__validation__88,VI,CÁC TÁC DỤNG ĐÒI HỎI HÀNH VI THÔNG MINH,6900,10800,3900,2,1,ReadyContext,9,False,False
+buffered,stream_588_VI_vi_588_google__fleurs__vi_vn__validation__89,VI,NK CŨNG THÔNG TIN RẰNG NHÀ MÁY HẠT NHÂN,0,5100,5100,0,1,ReadyContext,9,False,False
+buffered,stream_588_VI_vi_588_google__fleurs__vi_vn__validation__89,VI,KARIWA TẠI QUẬN TA ĐÃ HOẠT ĐỘNG BÌNH THƯỜNG,5100,12000,6900,1 2,2,ReadyContext,9,False,False
+buffered,stream_589_VI_vi_589_google__fleurs__vi_vn__validation__9,VI,NGHIÊN CỨU TRÍ TUỆ NHÂN TẠO BAO GỒM TẠO RA NHỮNG CỖ MÁY TỰ ĐỘNG HÓA,0,5700,5700,0,1,ReadyContext,16,False,False
+buffered,stream_589_VI_vi_589_google__fleurs__vi_vn__validation__9,VI,ĐÒI HỎI HÀNH VI THÔNG MINH,5700,8460,2760,1,1,UserStop,6,False,False
+buffered,stream_58_EN_en_058_MLCommons__peoples_speech__dirty__train__16,EN,COMFORTABLE WITH WHAT I BELIEVE SNA COMING BACK TO WHAT YOU SAY JUST A FEW MOMENTS AGO YOU SAID YOU HAD A BELIEF,0,6000,6000,0,1,ReadyContext,23,False,False
+buffered,stream_58_EN_en_058_MLCommons__peoples_speech__dirty__train__16,EN,FIRST SOUND WAS IVAN HAS INAU PROBLEM OF HIS BELIEFS AS TO A MUSLING HIS HAPPY,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_58_EN_en_058_MLCommons__peoples_speech__dirty__train__16,EN,THE DECISION OF PLOSOPANA WOULD THAT OF HOW HIS LIFE IS,12000,14800,2800,2,1,ReadyContext,11,False,False
+buffered,stream_590_VI_vi_590_google__fleurs__vi_vn__validation__90,VI,MỘT CÔ CẢNH SÁT PHILIPPINES ĐÃ BẮT MỘT SỐ DU KHÁCH,0,4700,4700,0,1,ReadyContext,11,False,False
+buffered,stream_590_VI_vi_590_google__fleurs__vi_vn__validation__90,VI,ĐẾN TỪ HỒNG KÔNG LÀM CON TIN,4700,7800,3100,1,1,ReadyContext,7,False,False
+buffered,stream_590_VI_vi_590_google__fleurs__vi_vn__validation__90,VI,THỦ ĐÔ CỦA PHILIPPINES,7800,11900,4100,2,1,UserStop,4,False,True
+buffered,stream_591_VI_vi_591_google__fleurs__vi_vn__validation__91,VI,KẾT QUẢ PHÂN TÍCH ĐỒ THỊ SẼ ĐƯỢC ĐĂNG,0,5300,5300,0,1,ReadyContext,9,False,False
+buffered,stream_591_VI_vi_591_google__fleurs__vi_vn__validation__91,VI,TRANG WEB CÔNG CỘNG,5300,7500,2200,1,1,UserStop,4,False,True
+buffered,stream_592_VI_vi_592_google__fleurs__vi_vn__validation__92,VI,THEO LỊCH CÁI NÀY SẼ BỊ CHẶT VÀO THỨ BA NHƯNG RỒI,0,5700,5700,0,1,ReadyContext,12,False,False
+buffered,stream_592_VI_vi_592_google__fleurs__vi_vn__validation__92,VI,KHẨN CẤP CỦA TÒA,5700,9120,3420,1,1,UserStop,4,False,True
+buffered,stream_593_VI_vi_593_google__fleurs__vi_vn__validation__93,VI,HÀNG NGÀN NĂM TRƯỚC MỘT NGƯỜI ĐÀN ÔNG TÊN LÀ ARISTAT NÓI,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_593_VI_vi_593_google__fleurs__vi_vn__validation__93,VI,QUAY QUANH MẶT TRỜI,6000,9360,3360,1,1,UserStop,4,False,True
+buffered,stream_594_VI_vi_594_google__fleurs__vi_vn__validation__94,VI,MEXICO VỀ TRONG GIẢI TRƯỢT,0,9400,9400,0 1,2,MaxDuration,5,False,False
+buffered,stream_594_VI_vi_594_google__fleurs__vi_vn__validation__94,VI,SUPERINE DÀNH CHO NAM ĐẾN TỪ NEW ZEALAND,9400,15300,5900,2 3,2,ReadyContext,8,False,False
+buffered,stream_594_VI_vi_594_google__fleurs__vi_vn__validation__94,VI,ĐỨNG DÀNH CHO NAM,15300,20900,5600,4,1,UserStop,4,False,True
+buffered,stream_595_VI_vi_595_google__fleurs__vi_vn__validation__95,VI,CÓ THỂ ĐỔI TIỀN Ở NGÂN HÀNG DUY NHẤT TRÊN ĐẢO TỎA LẠC TRÊN PHỐ STANLEY ĐỐI,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_596_VI_vi_596_google__fleurs__vi_vn__validation__96,VI,THÊM BAO VẢ BƠM NỮA PHÁT NỔ GẦN CÁC TÒA NHÀ CHÍNH PHỦ TRONG KHOẢNG HAI TIẾNG ĐỒNG HỒ,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_597_VI_vi_597_google__fleurs__vi_vn__validation__97,VI,TAI NẠN KHÔNG LƯU RẤT THƯỜNG XẢY RA Ở IRAN,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_597_VI_vi_597_google__fleurs__vi_vn__validation__97,VI,ĐỘI TÀU CŨ KỸ ĐƯỢC BẢO TRÌ KÉM TRONG NHỮNG HOẠT ĐỘNG CẢ QUÂN SỰ LẪN NHÂN SỰ,4700,10700,6000,1,1,ReadyContext,18,False,False
+buffered,stream_598_VI_vi_598_google__fleurs__vi_vn__validation__98,VI,NỬA GIỜ ĐỂ ĐI DẠO ĐẾN NGÔI LÀNG PHÚ THÚ VỊ NÀY,0,5100,5100,0,1,UserStop,12,True,False
+buffered,stream_599_VI_vi_599_google__fleurs__vi_vn__validation__99,VI,VẬN ĐỘNG VIÊN TRỰC TIẾP KHIẾM THỊ NAM CỦA BA LAN,0,5100,5100,0,1,ReadyContext,11,False,False
+buffered,stream_599_VI_vi_599_google__fleurs__vi_vn__validation__99,VI,VÀ NGƯỜI HƯỚNG DẪN ANNA Ở VỊ TRÍ MƯỜI BA Ở NỘI DUNG SUPERGY,5100,16100,11000,1 2,2,MaxDuration,14,False,False
+buffered,stream_599_VI_vi_599_google__fleurs__vi_vn__validation__99,VI,VỊ TRÍ MƯỜI BỐN DÀNH CHO NAM,16100,24600,8500,3 4,2,MaxDuration,7,False,False
+buffered,stream_59_EN_en_059_MLCommons__peoples_speech__dirty__train__17,EN,IF YOU LISTEN AS THAT DO KNOW WHY WE DISCIDED TO RUN WITH THIS PARTICULAR PROGRAMME IS THAT THERE YOU KNOW,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_59_EN_en_059_MLCommons__peoples_speech__dirty__train__17,EN,THE OUTSIDE THE SEA THAT'S BEEN TO UPLIFT YOU AND MAKE LIFE EASIER FOR YOU AT ALL BUT,6000,13900,7900,1 2,2,UserStop,18,True,False
+buffered,stream_5_EN_en_005_MLCommons__peoples_speech__clean__test__13,EN,EXTRUDED A SORRY EXPANDED POLLY'S SIREN WHICH IS WHAT WE KNOW IS STYRO,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_5_EN_en_005_MLCommons__peoples_speech__clean__test__13,EN,THE,6000,6260,260,1,1,UserStop,1,True,True
+buffered,stream_60_EN_en_060_MLCommons__peoples_speech__dirty__train__18,EN,I HAVE BEEN GENERALLY IN MY HOUSE HE SAID THAT AFTER WE HAD SHOVED DOWN TWO THREES IN OUR,0,8400,8400,0 1,2,MaxDuration,19,False,False
+buffered,stream_60_EN_en_060_MLCommons__peoples_speech__dirty__train__18,EN,HOUSE NOW THEY LIVED IN OUR HOUSE AND WHEN I WAKE OFF A FOOTSTER AND OPEN THE CURTAINS IN THE LOUN,8400,14400,6000,2,1,ReadyContext,21,False,False
+buffered,stream_60_EN_en_060_MLCommons__peoples_speech__dirty__train__18,EN,I,14400,14880,480,3,1,UserStop,1,False,True
+buffered,stream_61_EN_en_061_MLCommons__peoples_speech__dirty__train__19,EN,NOISES IN MY ROOM DIVIDER AND IT'S AS IF IT RUNS THROUGH THE WOOD AND IT GOES WITH ME TO THE KITCHEN,0,6000,6000,0,1,ReadyContext,22,False,False
+buffered,stream_61_EN_en_061_MLCommons__peoples_speech__dirty__train__19,EN,SOME MOVEMENT AND ULCERING THE COUPLETS AS WELL IN THE BEDROOMS A YEAR THESE MOVEMENTS IN THE COUPS AS SURPRISE AFTER MIDNIGHT IN COMPLETE DIS,6000,14830,8830,1 2,2,MaxDuration,25,False,False
+buffered,stream_62_EN_en_062_MLCommons__peoples_speech__dirty__train__2,EN,IF YOU PLAYING WITH A GROUP OF CHILDREN AND THE CHILDREN SAY LOOK,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_62_EN_en_062_MLCommons__peoples_speech__dirty__train__2,EN,BECAUSE YOU'RE USELESS I BELIEVE THAT THEY ARE USELESS,6000,12800,6800,1 2,2,ReadyContext,9,False,False
+buffered,stream_63_EN_en_063_MLCommons__peoples_speech__dirty__train__20,EN,BRING WITH HER FACE AS SHE ALWAYS SEES BUBBLES IN THE DARKS AND FEELS THAT THE BUBBLES ON HER FACE,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_63_EN_en_063_MLCommons__peoples_speech__dirty__train__20,EN,GENA THE ARMY ALSO TOLD ME THAT THEY ARE EATING FROM MY FOOD HE SAID THAT HE REMOVED THEM BUT I AM,6000,12000,6000,1,1,ReadyContext,22,False,False
+buffered,stream_63_EN_en_063_MLCommons__peoples_speech__dirty__train__20,EN,THESE MOVEMENTS ARE AND NOISES CAN YOU,12000,14830,2830,2,1,ReadyContext,7,False,False
+buffered,stream_64_EN_en_064_MLCommons__peoples_speech__dirty__train__21,EN,AND YET WAS SO WRONG OF HIM TO SAY THAT I I MADE,0,5400,5400,0,1,ReadyContext,13,False,False
+buffered,stream_64_EN_en_064_MLCommons__peoples_speech__dirty__train__21,EN,LISTENING TO HIM FOR THE LAST FEW MINUTES THAT IT MADE ME BELIEVE,5400,11100,5700,1,1,ReadyContext,13,False,False
+buffered,stream_64_EN_en_064_MLCommons__peoples_speech__dirty__train__21,EN,I WAS EXCEED A VERY CONFUSED WHETHER HE IS A PERSON,11100,14940,3840,2,1,ReadyContext,11,False,False
+buffered,stream_65_EN_en_065_MLCommons__peoples_speech__dirty__train__22,EN,FOR HE IS NOT IN THE SLING,0,3500,3500,0,1,ReadyContext,7,False,False
+buffered,stream_65_EN_en_065_MLCommons__peoples_speech__dirty__train__22,EN,FOUND IT VERY DIFFICULT TO BELIEVE THAT A MUSLIN WOULD BE ABLE TO SAVE,3500,9500,6000,1,1,ReadyContext,14,False,False
+buffered,stream_65_EN_en_065_MLCommons__peoples_speech__dirty__train__22,EN,I REALLY PECULIED IT,9500,13900,4400,2,1,UserStop,4,False,True
+buffered,stream_66_EN_en_066_MLCommons__peoples_speech__dirty__train__23,EN,THE SPECTACLE AND I HAVE CHECKED THIS WHOLE YEARNING AT A SPECTICALLY,0,5700,5700,0,1,ReadyContext,12,False,False
+buffered,stream_66_EN_en_066_MLCommons__peoples_speech__dirty__train__23,EN,COULD SEE SOME CHAMPINE BEHIND THE THINGS,5700,11700,6000,1,1,ReadyContext,7,False,False
+buffered,stream_67_EN_en_067_MLCommons__peoples_speech__dirty__train__24,EN,IS THAT THINGS WHICH IS YOU KNOW,0,6000,6000,0,1,ReadyContext,7,False,False
+buffered,stream_67_EN_en_067_MLCommons__peoples_speech__dirty__train__24,EN,THE USUAL THINGS WHICH ANYBODY CAN JUST TOO LATE THAT IT IS YOU KNOW THE ENEMY'S THEY,6000,12000,6000,1,1,ReadyContext,17,False,False
+buffered,stream_68_EN_en_068_MLCommons__peoples_speech__dirty__train__25,EN,THE FRONT OF YOU MONTH YES CONTINUED ME ALSO,0,7800,7800,0 1 2,3,ReadyContext,9,False,False
+buffered,stream_68_EN_en_068_MLCommons__peoples_speech__dirty__train__25,EN,SHE SAYS WE CAN SEE LECO,7800,12190,4390,3 4,2,UserStop,6,False,False
+buffered,stream_69_EN_en_069_MLCommons__peoples_speech__dirty__train__26,EN,PEOPLE COME FORWARD YES MISS AND A LUS,0,8800,8800,0 1 2,3,MaxDuration,8,False,False
+buffered,stream_69_EN_en_069_MLCommons__peoples_speech__dirty__train__26,EN,I KNOW HIM AND THEN I'LL TELL YOU,8800,14800,6000,3,1,ReadyContext,8,False,False
+buffered,stream_6_EN_en_006_MLCommons__peoples_speech__clean__test__14,EN,I HAVE A CHIMNEY OUTSIDE HAS NOT,0,2620,2620,0,1,ReadyContext,7,False,False
+buffered,stream_70_EN_en_070_MLCommons__peoples_speech__dirty__train__27,EN,YOU FIRE SEE THE PEOPLE BUT WHEN SHE PRACTICALLY SHE DID THIS THINGS AND WHEN I HAVE VOICED,0,12000,12000,0 1,2,MaxDuration,18,False,False
+buffered,stream_70_EN_en_070_MLCommons__peoples_speech__dirty__train__27,EN,I CAN,12000,15000,3000,2,1,UserStop,2,False,True
+buffered,stream_71_EN_en_071_MLCommons__peoples_speech__dirty__train__28,EN,ATE YOUR CONCERN IN YOUR ER GETTY FIND SOME OF THE THINGS THAT FED THE SISTER HAD MENTIONED IN WHAT YOU HAVE MENTIONED,0,9800,9800,0 1,2,MaxDuration,23,False,False
+buffered,stream_71_EN_en_071_MLCommons__peoples_speech__dirty__train__28,EN,THOSE PEOPLE WHO DOING THIS ANYTHING ALSO,9800,13600,3800,2,1,ReadyContext,7,False,False
+buffered,stream_71_EN_en_071_MLCommons__peoples_speech__dirty__train__28,EN,ALL THE PEOPLE,13600,14730,1130,3,1,UserStop,3,False,True
+buffered,stream_72_EN_en_072_MLCommons__peoples_speech__dirty__train__29,EN,SHE CAME TO ME SHE HAD SHE WAS EXPEDIENT IN SOME OTHER PROBLEMS AND I WAS WORK,0,6000,6000,0,1,ReadyContext,17,False,False
+buffered,stream_72_EN_en_072_MLCommons__peoples_speech__dirty__train__29,EN,SHE WAS EXPRESSING MORE AND MORE THAN,6000,10700,4700,1,1,ReadyContext,7,False,False
+buffered,stream_72_EN_en_072_MLCommons__peoples_speech__dirty__train__29,EN,CONFUSED IN ONE OF THE IDEAS ASK YOU KNOW WHAT HAS HAPPENED I DON'T,10700,14800,4100,2,1,ReadyContext,14,False,False
+buffered,stream_73_EN_en_073_MLCommons__peoples_speech__dirty__train__3,EN,WHAT HAPPENED YOU HAVE THE OPPORTUNITY TO SPEAK TO THE ALIVE OR DEAD THAT PERSON IS NOT THEN PHYSICAL FORM,0,11400,11400,0 1,2,MaxDuration,20,False,False
+buffered,stream_73_EN_en_073_MLCommons__peoples_speech__dirty__train__3,EN,YOU ACTUALLY SPEAKING TO SOMEBODY IT WAS IN YOUR,11400,14760,3360,2,1,ReadyContext,9,False,False
+buffered,stream_74_EN_en_074_MLCommons__peoples_speech__dirty__train__30,EN,HE SEIZED A SOME PEOPLE AND IF YOU RECALL IN THE BEGINNING OF OUR DISCUSSION,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_74_EN_en_074_MLCommons__peoples_speech__dirty__train__30,EN,ON SEAF SHE MADE MENTION OF THE INCIDENT OF EYESHA DI LOVE WITH ALAN HOW WHERE,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_74_EN_en_074_MLCommons__peoples_speech__dirty__train__30,EN,LADY CAME WITH A DOG AND THEY WENT TO A PARTICULAR,12000,14950,2950,2,1,ReadyContext,11,False,False
+buffered,stream_75_EN_en_075_MLCommons__peoples_speech__dirty__train__31,EN,ON HIS WE DID NOT GIVE HIM AN OPPORTUNITY TO GO ON DESCRIB,0,6000,6000,0,1,ReadyContext,13,False,False
+buffered,stream_75_EN_en_075_MLCommons__peoples_speech__dirty__train__31,EN,THE WHOLE PROCESS AND FROM HIS OWN WORDS IT WAS SOMETHING THAT MAY TAKE HIM COMPARATIVES,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_75_EN_en_075_MLCommons__peoples_speech__dirty__train__31,EN,PEOPLE HAVE WENT TO MANY OF THE,12000,13720,1720,2,1,UserStop,7,True,False
+buffered,stream_76_EN_en_076_MLCommons__peoples_speech__dirty__train__32,EN,TIED UP WATER SKIN OR OPENED A DOOR OR UNCOVER A VESSEL,0,6000,6000,0,1,ReadyContext,12,False,False
+buffered,stream_76_EN_en_076_MLCommons__peoples_speech__dirty__train__32,EN,UPON WHICH THE NAME OF A LASS OF HANOU TALA HAS BEEN MENTIONED SO WE,6000,11400,5400,1,1,ReadyContext,15,False,False
+buffered,stream_76_EN_en_076_MLCommons__peoples_speech__dirty__train__32,EN,ASPECTS THAT IN SPITE OF THE ABILITIES THAT THEY HAVE IN,11400,14890,3490,2,1,UserStop,11,True,False
+buffered,stream_77_EN_en_077_MLCommons__peoples_speech__dirty__train__33,EN,AND HE MAKES THIS LOOK NICE TO HIM AND OWE THE RESULT HE STARTS DOING,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_77_EN_en_077_MLCommons__peoples_speech__dirty__train__33,EN,I RECALL MOUNT MAN A FEW WEEKS AGO YOU MENTIONED THAT IN THE LOTLENTY INCIDENT OF WHO AS A VERY PIOUS PERSON IN SOMEBODY,6000,14950,8950,1 2,2,MaxDuration,24,False,False
+buffered,stream_78_EN_en_078_MLCommons__peoples_speech__dirty__train__34,EN,HE MADE THE PERSON DO THINGS WHICH WAS INCORRECT SO FROM THE HISTORIC COTE,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_78_EN_en_078_MLCommons__peoples_speech__dirty__train__34,EN,SO KNOW THAT SHE THAN WILL TAKE HIS TIME AND GRADUALLY CAUSE PEOPLE TO DO THINGS WRONG,6000,12000,6000,1,1,ReadyContext,17,False,False
+buffered,stream_78_EN_en_078_MLCommons__peoples_speech__dirty__train__34,EN,ALSO CAUSES PEOPLE TO FORGET WHAT IS,12000,14531,2531,2,1,ReadyContext,7,False,False
+buffered,stream_79_EN_en_079_MLCommons__peoples_speech__dirty__train__35,EN,WE HAD BEEN DISCUSSING JAADO A WE SPOKE OF THE SHAYATHI,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_79_EN_en_079_MLCommons__peoples_speech__dirty__train__35,EN,AND WHY IS IT NOW THAT WE ARE THRIFTING THOUTILY FROM IT BUT THIS IS PART OF THE DISCUSSION,6000,12000,6000,1,1,ReadyContext,19,False,False
+buffered,stream_79_EN_en_079_MLCommons__peoples_speech__dirty__train__35,EN,HE MUST LEAVES PEOPLE THE,12000,15000,3000,2 3,2,UserStop,5,True,False
+buffered,stream_7_EN_en_007_MLCommons__peoples_speech__clean__test__15,EN,UP INTO THEIR HOUSE AFTER,0,1990,1990,0,1,UserStop,5,False,False
+buffered,stream_80_EN_en_080_MLCommons__peoples_speech__dirty__train__36,EN,IN THE CELL AVERTED AWAY FROM BEING HE GETS DIVERTED FROM VIRTUOUS ACTS,0,8800,8800,0 1,2,MaxDuration,13,False,False
+buffered,stream_80_EN_en_080_MLCommons__peoples_speech__dirty__train__36,EN,ALL THE MEANS THAT SHAIATHAN WILL USE TO MISGUIDE PEOPLE TO TAKE PEOPLE AWAY FROM THEE,8800,14590,5790,2,1,ReadyContext,16,False,False
+buffered,stream_81_EN_en_081_MLCommons__peoples_speech__dirty__train__37,EN,AND HE WILL INCITE YOU TO START TALKING ABOUT PEOPLE,0,4700,4700,0,1,ReadyContext,10,False,False
+buffered,stream_81_EN_en_081_MLCommons__peoples_speech__dirty__train__37,EN,EVEN CAUSES FAMILIES TO THIS UNITE BECAUSE THEN PEOPLE WILL START TALK,4700,10700,6000,1,1,ReadyContext,12,False,False
+buffered,stream_81_EN_en_081_MLCommons__peoples_speech__dirty__train__37,EN,EACH OTHER SO THIS IS THE WAYS THAT SHAITHON USES,10700,14800,4100,2,1,ReadyContext,10,False,False
+buffered,stream_82_EN_en_082_MLCommons__peoples_speech__dirty__train__38,EN,BOSSES THIS INFLAMMATION TO HIS BROTHERS AND ALLIES AMONG MANKIND SO THAT WHEN THEY WANT,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_82_EN_en_082_MLCommons__peoples_speech__dirty__train__38,EN,THADDEUS AIMS AGAINST ONE ANOTHER THROUGH MEANS OF THAT WHICH PEOPLE LOVE AND DESIRE WHOEVER TRIES TO ENTER THROUGH,6000,14640,8640,1 2,2,MaxDuration,19,False,False
+buffered,stream_83_EN_en_083_MLCommons__peoples_speech__dirty__train__39,EN,INTO YOUR BELIEFS AND THESE ARE ALL THE WAYS BY WHICH ONCE A PERSON DOES NOT,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_83_EN_en_083_MLCommons__peoples_speech__dirty__train__39,EN,THIS IS VERY CRUSHER OF OUR LISTENERS TO UNDERSTAND THAT WE HAD FROM THE BEGINNING OF IN HOW TO PREVENT YOURSELVES FROM BEING,6000,14910,8910,1 2,2,MaxDuration,23,False,False
+buffered,stream_84_EN_en_084_MLCommons__peoples_speech__dirty__train__4,EN,AND ALSO THE ASPECT OF THE UNLOCKING SOME OF THOSE MEMORIES,0,6000,6000,0,1,ReadyContext,11,False,False
+buffered,stream_84_EN_en_084_MLCommons__peoples_speech__dirty__train__4,EN,I HAVE ALSO READ IN SOME OF THE ER LITERATURE THAT IT EVEN MEANS SOMETIMES UNLOCKING,6000,12000,6000,1,1,ReadyContext,16,False,False
+buffered,stream_84_EN_en_084_MLCommons__peoples_speech__dirty__train__4,EN,MEMORIES,12000,13290,1290,2,1,UserStop,1,False,True
+buffered,stream_85_EN_en_085_MLCommons__peoples_speech__dirty__train__40,EN,LOSS OF LA HULI HE WILL SEND THEM HAS SAID THERE IS NO ONE AMONG YOU BUT APPOINTED FOR HIM A FARENE A COMPANION FROM AMONG THE JINN,0,12000,12000,0 1,2,MaxDuration,28,False,False
+buffered,stream_85_EN_en_085_MLCommons__peoples_speech__dirty__train__40,EN,FROM AMONG THE ANGELS THEY,12000,14770,2770,2,1,UserStop,5,False,False
+buffered,stream_86_EN_en_086_MLCommons__peoples_speech__dirty__train__41,EN,YOU TOO OWE MESSENGER OF ALLAH HE SAID ME TOO BUT ALLAH HELP ME AGAIN,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_86_EN_en_086_MLCommons__peoples_speech__dirty__train__41,EN,AND HE HAS BECOME A MOSLEM AND HE DOES NOT TELL ME TO DO ANYTHING,6000,11400,5400,1,1,ReadyContext,15,False,False
+buffered,stream_86_EN_en_086_MLCommons__peoples_speech__dirty__train__41,EN,FROM THIS WE LEARN THAT EVERY PERSON,11400,14650,3250,2,1,ReadyContext,7,False,False
+buffered,stream_87_EN_en_087_MLCommons__peoples_speech__dirty__train__42,EN,DIFFICULT TO UNDERSTAND ZE THAT IF A PERSON MAKES NAZART HOW DOES IT HAVE AN EFFECT ON TO UNDERSTAND IT THROUGH AN EXAMPLE IF A PERSON LOOKS AT YOU WITH A SMILE IT BRINGS,0,12000,12000,0 1,2,MaxDuration,34,False,False
+buffered,stream_87_EN_en_087_MLCommons__peoples_speech__dirty__train__42,EN,IF A PLEASANT LOOKS AT YOU WITH,12000,14110,2110,2,1,UserStop,7,True,False
+buffered,stream_88_EN_en_088_MLCommons__peoples_speech__dirty__train__43,EN,HET HIM WHEN SHATON CAME WITH A FLAMING BRAND OF FIRE TO THROW IT ON THE FACE OF ROSO LA,0,6000,6000,0,1,ReadyContext,20,False,False
+buffered,stream_88_EN_en_088_MLCommons__peoples_speech__dirty__train__43,EN,SELEC WE HAVE WE ALSO KNOW THE WAYS OF DISC OF CAUSING MENTAL AND PHYSICAL HARM TO MEN,6000,14980,8980,1 2,2,MaxDuration,18,False,False
+buffered,stream_89_EN_en_089_MLCommons__peoples_speech__dirty__train__44,EN,TO BE IN LOVE WITH A HUMAN BEING NOW I HAVE THE PROBLEM FOR MANY MANY YEARS AND IS,0,6000,6000,0,1,ReadyContext,19,False,False
+buffered,stream_89_EN_en_089_MLCommons__peoples_speech__dirty__train__44,EN,CAN HELP SAY I GO ON DO THE TREATMENT COMPLETE EVERYTHING FROM EIGHT TO DEATH BUT I AM STILL SUFF,6000,12000,6000,1,1,ReadyContext,20,False,False
+buffered,stream_89_EN_en_089_MLCommons__peoples_speech__dirty__train__44,EN,PRINCES AND I FEEL EVERYTHING I DON'T SEE,12000,14950,2950,2,1,ReadyContext,8,False,False
+buffered,stream_8_EN_en_008_MLCommons__peoples_speech__clean__test__16,EN,SIX INCHES DIGGING OVER THE WINDOW STARTS HERE HOW DO I ACTUALLY MAKE THAT WORK IN THE NEWT I JUST DECID,0,6000,6000,0,1,ReadyContext,21,False,False
+buffered,stream_8_EN_en_008_MLCommons__peoples_speech__clean__test__16,EN,I,6000,6870,870,1,1,UserStop,1,False,True
+buffered,stream_90_EN_en_090_MLCommons__peoples_speech__dirty__train__45,EN,BUT I FEEL EVERYTHING VERY DIFFICULT TO LOVE LIKE THIS BECAUSE IT CAUSES A BIG PROBLEM IN YOUR MARRIAGE,0,8500,8500,0 1,2,MaxDuration,19,False,False
+buffered,stream_90_EN_en_090_MLCommons__peoples_speech__dirty__train__45,EN,LIKE TO KNOW WHAT ARE MY SWORE THE STEPS FOR ME TO TAKE IN ORDER TO GET CURED FROM THE PROBLEM,8500,14310,5810,2,1,ReadyContext,21,False,False
+buffered,stream_91_EN_en_091_MLCommons__peoples_speech__dirty__train__46,EN,MENTIONING THE PREVIOUSLY THAT I'M NOT AN AMYL AND I WOULD NOT KNOW REALLY EXACTLY,0,6000,6000,0,1,ReadyContext,15,False,False
+buffered,stream_91_EN_en_091_MLCommons__peoples_speech__dirty__train__46,EN,TIP SHOULD BE TAKEN AND MAYBE YOU SHOULD GET IN TOUCH WITH SOME HAMIL I AM NOT GOING TO BE,6000,12000,6000,1,1,ReadyContext,20,False,False
+buffered,stream_91_EN_en_091_MLCommons__peoples_speech__dirty__train__46,EN,MELIA ON E GOOD,12000,15000,3000,2 3,2,UserStop,4,False,True
+buffered,stream_92_EN_en_092_MLCommons__peoples_speech__dirty__train__47,EN,CAN YOU DREAM THAT INSH ALLAH WE WILL BE ABLE TO OVERPOWER THAT SHEN THAT COMES,0,6000,6000,0,1,ReadyContext,16,False,False
+buffered,stream_92_EN_en_092_MLCommons__peoples_speech__dirty__train__47,EN,AND THE,6000,6840,840,1,1,UserStop,2,True,True
+buffered,stream_93_EN_en_093_MLCommons__peoples_speech__dirty__train__48,EN,THE GIN AND THE SHERIFFIN WILL NOT BE ABLE TO CAUSE ANY HARM TO YOU,0,5300,5300,0,1,ReadyContext,15,False,False
+buffered,stream_93_EN_en_093_MLCommons__peoples_speech__dirty__train__48,EN,LEARN FROM THE AHEADIS SOMETIMES THESE DREAMS ARE FROM THE SHANTE HOWEVER IF YOU DO IN STILL CONTINUES THEN WHEN YOU GET UP WITH A,5300,14790,9490,1 2,2,MaxDuration,25,True,False
+buffered,stream_94_EN_en_094_MLCommons__peoples_speech__dirty__train__49,EN,BROUGHT THIS BED ON SO THAT HE COULD FIND A WAY TO EAT THE FOOD THROUGH HIS ACTION,0,6000,6000,0,1,ReadyContext,18,False,False
+buffered,stream_94_EN_en_094_MLCommons__peoples_speech__dirty__train__49,EN,RUBBED HIS HAND WHOSE HAND IS MY SOUL HE'S HAND IS IN MINE ALONG WITH HER HAND,6000,14500,8500,1 2,2,MaxDuration,17,False,False
+buffered,stream_95_EN_en_095_MLCommons__peoples_speech__dirty__train__5,EN,CONCEPTION I KNOW HAD ANY JE,0,8500,8500,0 1,2,MaxDuration,6,False,False
+buffered,stream_95_EN_en_095_MLCommons__peoples_speech__dirty__train__5,EN,PROCESS ABOUT PAST LIVES OR ANYTHING LIKE THAT IN MY JOURNEY PROCESS HAS ALWAYS,8500,14500,6000,2,1,ReadyContext,14,False,False
+buffered,stream_96_EN_en_096_MLCommons__peoples_speech__dirty__train__6,EN,ASKING FORGIVENESS FOR THE WRONG THINGS THAT WE MIGHT HAVE DONE,0,5400,5400,0,1,ReadyContext,11,False,False
+buffered,stream_96_EN_en_096_MLCommons__peoples_speech__dirty__train__6,EN,WHOEVER YOU MAY HAVE WRONGED IN YOUR LIFE,5400,9500,4100,1,1,ReadyContext,8,False,False
+buffered,stream_96_EN_en_096_MLCommons__peoples_speech__dirty__train__6,EN,IF THAT PERSON IS A DISEASED HOW DO YOU DO THAT,9500,12850,3350,2,1,ReadyContext,11,False,False
+buffered,stream_97_EN_en_097_MLCommons__peoples_speech__dirty__train__7,EN,IF PEOPLE ARE THE CHRISTIAN FAITH THEY WILL CHOOSE THEIR OWN MENTAL,0,4230,4230,0,1,ReadyContext,12,False,False
+buffered,stream_98_EN_en_098_MLCommons__peoples_speech__dirty__train__8,EN,YOU ARE NOT LIVING YOUR LIFE IN TOTAL FREEDOM IF YOU'RE LIVING YOUR PERFECT,0,6000,6000,0,1,ReadyContext,14,False,False
+buffered,stream_98_EN_en_098_MLCommons__peoples_speech__dirty__train__8,EN,OTHER PEOPLE IN YOUR DAILY LIFE EVERY OTHER MEMBER OF A SOCIETY,6000,14350,8350,1 2,2,MaxDuration,12,False,False
+buffered,stream_99_EN_en_099_MLCommons__peoples_speech__dirty__train__9,EN,BE OF THE UNRELIGIOUS HE IS ARE YOU LIVING,0,6900,6900,0 1,2,ReadyContext,9,False,False
+buffered,stream_99_EN_en_099_MLCommons__peoples_speech__dirty__train__9,EN,NEED THIS PROCESS I FEEL AT EVERY PERSON LIVING IN THIS WORLD AND EXPERIEN,6900,12900,6000,2,1,ReadyContext,14,False,False
+buffered,stream_99_EN_en_099_MLCommons__peoples_speech__dirty__train__9,EN,SHOULD BE LIVING THEIR LIFE,12900,14880,1980,3,1,UserStop,5,False,False
+buffered,stream_9_EN_en_009_MLCommons__peoples_speech__clean__test__17,EN,A LOT OF PEOPLE WHO'VE HEARD ABOUT PASSWELL SAYS BREATHED THE EXPENSIVE AT,0,4680,4680,0,1,UserStop,13,True,False

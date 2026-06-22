@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Blue Glow on bottom-left -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="360dp"
+                android:centerX="0.1"
+                android:centerY="1.0"
+                android:startColor="#9900F0FF"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+    <!-- Pink Glow on bottom-right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="360dp"
+                android:centerX="0.9"
+                android:centerY="1.0"
+                android:startColor="#99FF007F"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,151 @@
+{
+  "source": "benchmark\\results\\streaming_asr_android_300x2_padding_20260606_114952",
+  "min_words": 9,
+  "max_context_ms": 10000,
+  "all": {
+    "raw": {
+      "samples_with_output": 554,
+      "segments": 1249,
+      "segments_per_sample_avg": 2.2545126353790614,
+      "segments_per_sample_p95": 5,
+      "avg_words": 9.713370696557245,
+      "median_words": 9,
+      "p95_words": 19,
+      "avg_duration_ms": 4244.145716573259,
+      "weak_ending_count": 130,
+      "weak_ending_rate": 0.10408326661329063,
+      "short_segment_count": 295,
+      "short_segment_rate": 0.23618895116092875,
+      "grouped_segment_count": 0,
+      "grouped_segment_rate": 0.0,
+      "recovered_raw_bad_count": 0,
+      "avg_added_wait_ms": 0.0,
+      "p95_added_wait_ms": 0.0,
+      "reason_counts": {
+        "RawAsrFinal": 1249
+      }
+    },
+    "buffered": {
+      "samples_with_output": 554,
+      "segments": 958,
+      "segments_per_sample_avg": 1.7292418772563176,
+      "segments_per_sample_p95": 3,
+      "avg_words": 12.663883089770355,
+      "median_words": 12.0,
+      "p95_words": 22,
+      "avg_duration_ms": 5533.338204592902,
+      "weak_ending_count": 80,
+      "weak_ending_rate": 0.08350730688935282,
+      "short_segment_count": 96,
+      "short_segment_rate": 0.10020876826722339,
+      "grouped_segment_count": 255,
+      "grouped_segment_rate": 0.2661795407098121,
+      "recovered_raw_bad_count": 262,
+      "avg_added_wait_ms": 4490.839215686275,
+      "p95_added_wait_ms": 7520,
+      "reason_counts": {
+        "ReadyContext": 641,
+        "UserStop": 258,
+        "MaxDuration": 59
+      }
+    }
+  },
+  "per_language": {
+    "EN": {
+      "raw": {
+        "samples_with_output": 254,
+        "segments": 454,
+        "segments_per_sample_avg": 1.7874015748031495,
+        "segments_per_sample_p95": 3,
+        "avg_words": 10.213656387665198,
+        "median_words": 10.0,
+        "p95_words": 20,
+        "avg_duration_ms": 4206.20704845815,
+        "weak_ending_count": 84,
+        "weak_ending_rate": 0.18502202643171806,
+        "short_segment_count": 100,
+        "short_segment_rate": 0.22026431718061673,
+        "grouped_segment_count": 0,
+        "grouped_segment_rate": 0.0,
+        "recovered_raw_bad_count": 0,
+        "avg_added_wait_ms": 0.0,
+        "p95_added_wait_ms": 0.0,
+        "reason_counts": {
+          "RawAsrFinal": 454
+        }
+      },
+      "buffered": {
+        "samples_with_output": 254,
+        "segments": 381,
+        "segments_per_sample_avg": 1.5,
+        "segments_per_sample_p95": 3,
+        "avg_words": 12.170603674540683,
+        "median_words": 12,
+        "p95_words": 23,
+        "avg_duration_ms": 5012.120734908137,
+        "weak_ending_count": 60,
+        "weak_ending_rate": 0.15748031496062992,
+        "short_segment_count": 55,
+        "short_segment_rate": 0.14435695538057744,
+        "grouped_segment_count": 66,
+        "grouped_segment_rate": 0.1732283464566929,
+        "recovered_raw_bad_count": 78,
+        "avg_added_wait_ms": 4657.636363636364,
+        "p95_added_wait_ms": 6000,
+        "reason_counts": {
+          "ReadyContext": 212,
+          "UserStop": 149,
+          "MaxDuration": 20
+        }
+      }
+    },
+    "VI": {
+      "raw": {
+        "samples_with_output": 300,
+        "segments": 795,
+        "segments_per_sample_avg": 2.65,
+        "segments_per_sample_p95": 5,
+        "avg_words": 9.427672955974844,
+        "median_words": 9,
+        "p95_words": 19,
+        "avg_duration_ms": 4265.811320754717,
+        "weak_ending_count": 46,
+        "weak_ending_rate": 0.05786163522012579,
+        "short_segment_count": 195,
+        "short_segment_rate": 0.24528301886792453,
+        "grouped_segment_count": 0,
+        "grouped_segment_rate": 0.0,
+        "recovered_raw_bad_count": 0,
+        "avg_added_wait_ms": 0.0,
+        "p95_added_wait_ms": 0.0,
+        "reason_counts": {
+          "RawAsrFinal": 795
+        }
+      },
+      "buffered": {
+        "samples_with_output": 300,
+        "segments": 577,
+        "segments_per_sample_avg": 1.9233333333333333,
+        "segments_per_sample_p95": 3,
+        "avg_words": 12.989601386481802,
+        "median_words": 13,
+        "p95_words": 22,
+        "avg_duration_ms": 5877.504332755632,
+        "weak_ending_count": 20,
+        "weak_ending_rate": 0.03466204506065858,
+        "short_segment_count": 41,
+        "short_segment_rate": 0.07105719237435008,
+        "grouped_segment_count": 189,
+        "grouped_segment_rate": 0.3275563258232236,
+        "recovered_raw_bad_count": 184,
+        "avg_added_wait_ms": 4432.592592592592,
+        "p95_added_wait_ms": 7800,
+        "reason_counts": {
+          "ReadyContext": 429,
+          "UserStop": 109,
+          "MaxDuration": 39
+        }
+      }
+    }
+  }
+}
