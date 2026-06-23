@@ -82,19 +82,20 @@ Useful commands:
 
 ## Key Docs
 
-- [Development guide](docs/DEVELOPMENT.md)
-- [Engineering challenges](docs/CHALLENGES.md)
-- [ASR notes](docs/ASR.md)
-- [MT benchmark](docs/MT-benchmark.md)
-- [TTS review](docs/REVIEW_TTS_DEMO.md)
-- [ASR text normalization](docs/mt_input_normalization_report.md)
+- [Docs index](docs/index.md)
+- [Development](docs/development.md)
+- [ASR](docs/asr.md)
+- [ASR text normalization](docs/asr-text-normalization.md)
+- [MT benchmark](docs/mt-benchmark.md)
+- [TTS benchmark](docs/tts-benchmark.md)
+- [Engineering challenges](docs/engineering-challenges.md)
 - [Authors](AUTHORS.md)
 
 ## Implementation Notes
 
 - sherpa-onnx and onnxruntime-android both ship `libonnxruntime.so`.
   `scripts/setup-libs.sh` patches sherpa's copy to `libort_sherpa.so` so ASR/TTS
-  and MT can coexist in one APK. See [Engineering challenges](docs/CHALLENGES.md).
+  and MT can coexist in one APK. See [Engineering challenges](docs/engineering-challenges.md).
 - ASR text normalization runs before MT for common Vietnamese and English spoken
   forms such as times, dates, percentages, money, phone numbers, and safe counts.
-  See [ASR text normalization](docs/mt_input_normalization_report.md).
+  See [ASR text normalization](docs/asr-text-normalization.md).
