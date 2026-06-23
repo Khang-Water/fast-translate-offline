@@ -429,7 +429,7 @@ Project sources:
 - `docs/ASR.md`
 - `docs/mt_benchmark_report.md`
 - `docs/tts_benchmark_report.md`
-- `docs/*teaching-checklist.md`
+- `docs/CHALLENGES.md`
 
 External competitor sources:
 
