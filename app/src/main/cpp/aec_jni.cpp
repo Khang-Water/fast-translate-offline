@@ -27,6 +27,9 @@ struct AecHandle {
   webrtc::PushResampler<float> far_resampler;
   std::vector<float> far_source;
   std::vector<int16_t> far_frames;
+  std::vector<float> resampled;
+  size_t far_source_offset = 0;
+  size_t far_frames_offset = 0;
   size_t far_block_src = 0;
   size_t far_block_dst = 0;
   int far_sample_rate = 0;
@@ -57,11 +60,18 @@ void FeedReverseFrame(AecHandle* handle, const int16_t* frame) {
 }
 
 void DrainFarFrames(AecHandle* handle) {
-  while (handle->far_frames.size() >= kFrameSamples) {
-    FeedReverseFrame(handle, handle->far_frames.data());
-    handle->far_frames.erase(
-        handle->far_frames.begin(),
-        handle->far_frames.begin() + kFrameSamples);
+  while (handle->far_frames.size() - handle->far_frames_offset >= kFrameSamples) {
+    FeedReverseFrame(handle, handle->far_frames.data() + handle->far_frames_offset);
+    handle->far_frames_offset += kFrameSamples;
+  }
+  if (handle->far_frames_offset == handle->far_frames.size()) {
+    handle->far_frames.clear();
+    handle->far_frames_offset = 0;
+  } else if (handle->far_frames_offset >= 4096) {
+    handle->far_frames.erase(handle->far_frames.begin(),
+                             handle->far_frames.begin() +
+                                 static_cast<std::ptrdiff_t>(handle->far_frames_offset));
+    handle->far_frames_offset = 0;
   }
 }
 
@@ -77,6 +87,9 @@ void ConfigureFarResampler(AecHandle* handle, int input_sample_rate) {
   handle->far_block_dst = base_dst * multiplier;
   handle->far_source.clear();
   handle->far_frames.clear();
+  handle->far_source_offset = 0;
+  handle->far_frames_offset = 0;
+  handle->resampled.resize(handle->far_block_dst);
 }
 
 void ResampleAndQueueFarEnd(AecHandle* handle,
@@ -94,8 +107,7 @@ void ResampleAndQueueFarEnd(AecHandle* handle,
   handle->far_source.insert(handle->far_source.end(), input, input + input_size);
 
   while (handle->far_block_src > 0 &&
-         handle->far_source.size() >= handle->far_block_src) {
-    std::vector<float> resampled(handle->far_block_dst);
+         handle->far_source.size() - handle->far_source_offset >= handle->far_block_src) {
     // Use the InterleavedView overload (not MonoView): it calls the resampler's
     // internal EnsureInitialized() on first use, allocating resamplers_. The
     // MonoView overload assumes the resampler was pre-initialized (e.g. via the
@@ -103,20 +115,29 @@ void ResampleAndQueueFarEnd(AecHandle* handle,
     // default-constructed PushResampler. Mono == 1 channel, so interleaving is a
     // no-op here.
     const int produced = handle->far_resampler.Resample(
-        webrtc::InterleavedView<const float>(handle->far_source.data(),
+        webrtc::InterleavedView<const float>(handle->far_source.data() +
+                                                 handle->far_source_offset,
                                              handle->far_block_src,
                                              static_cast<size_t>(kChannels)),
-        webrtc::InterleavedView<float>(resampled.data(), resampled.size(),
+        webrtc::InterleavedView<float>(handle->resampled.data(), handle->resampled.size(),
                                        static_cast<size_t>(kChannels)));
     if (produced <= 0) {
       break;
     }
     for (int i = 0; i < produced; ++i) {
-      handle->far_frames.push_back(FloatToPcm16(resampled[static_cast<size_t>(i)]));
+      handle->far_frames.push_back(FloatToPcm16(handle->resampled[static_cast<size_t>(i)]));
     }
-    handle->far_source.erase(
-        handle->far_source.begin(),
-        handle->far_source.begin() + static_cast<std::ptrdiff_t>(handle->far_block_src));
+    handle->far_source_offset += handle->far_block_src;
+    if (handle->far_source_offset == handle->far_source.size()) {
+      handle->far_source.clear();
+      handle->far_source_offset = 0;
+    } else if (handle->far_source_offset >= 4096) {
+      handle->far_source.erase(
+          handle->far_source.begin(),
+          handle->far_source.begin() +
+              static_cast<std::ptrdiff_t>(handle->far_source_offset));
+      handle->far_source_offset = 0;
+    }
   }
 
   DrainFarFrames(handle);
@@ -174,16 +195,15 @@ Java_com_example_translationapp_audio_EchoCanceller_00024Native_nativeProcessRev
     return;
   }
 
-  std::vector<float> input(static_cast<size_t>(length));
-  env->GetFloatArrayRegion(pcm, 0, length, input.data());
-  if (env->ExceptionCheck()) {
+  jfloat* input = env->GetFloatArrayElements(pcm, nullptr);
+  if (input == nullptr) {
     return;
   }
-
-  ResampleAndQueueFarEnd(handle, input.data(), length, sample_rate);
+  ResampleAndQueueFarEnd(handle, input, length, sample_rate);
+  env->ReleaseFloatArrayElements(pcm, input, JNI_ABORT);
 }
 
-extern "C" JNIEXPORT jshortArray JNICALL
+extern "C" JNIEXPORT void JNICALL
 Java_com_example_translationapp_audio_EchoCanceller_00024Native_nativeProcessCapture(
     JNIEnv* env,
     jobject,
@@ -192,42 +212,33 @@ Java_com_example_translationapp_audio_EchoCanceller_00024Native_nativeProcessCap
     jint sample_rate) {
   AecHandle* handle = FromHandle(native_handle);
   if (handle == nullptr || pcm == nullptr || sample_rate != kTargetSampleRate) {
-    return pcm;
+    return;
   }
 
   const jsize length = env->GetArrayLength(pcm);
   if (length <= 0) {
-    return pcm;
+    return;
   }
 
-  std::vector<int16_t> output(static_cast<size_t>(length));
-  env->GetShortArrayRegion(
-      pcm, 0, length, reinterpret_cast<jshort*>(output.data()));
-  if (env->ExceptionCheck()) {
-    return pcm;
+  jshort* samples = env->GetShortArrayElements(pcm, nullptr);
+  if (samples == nullptr) {
+    return;
   }
 
-  for (size_t offset = 0; offset + kFrameSamples <= output.size();
+  for (size_t offset = 0; offset + kFrameSamples <= static_cast<size_t>(length);
        offset += kFrameSamples) {
     const int result = handle->apm->ProcessStream(
-        output.data() + offset,
+        reinterpret_cast<int16_t*>(samples) + offset,
         handle->stream_config,
         handle->stream_config,
-        output.data() + offset);
+        reinterpret_cast<int16_t*>(samples) + offset);
     if (result != webrtc::AudioProcessing::kNoError) {
       __android_log_print(ANDROID_LOG_WARN, kTag,
                           "ProcessStream failed: %d", result);
       break;
     }
   }
-
-  jshortArray cleaned = env->NewShortArray(length);
-  if (cleaned == nullptr) {
-    return pcm;
-  }
-  env->SetShortArrayRegion(
-      cleaned, 0, length, reinterpret_cast<const jshort*>(output.data()));
-  return cleaned;
+  env->ReleaseShortArrayElements(pcm, samples, 0);
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -254,6 +265,8 @@ Java_com_example_translationapp_audio_EchoCanceller_00024Native_nativeClearFarEn
   }
   handle->far_source.clear();
   handle->far_frames.clear();
+  handle->far_source_offset = 0;
+  handle->far_frames_offset = 0;
 }
 
 extern "C" JNIEXPORT void JNICALL

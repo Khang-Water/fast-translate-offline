@@ -3,7 +3,7 @@
 # These files are intentionally gitignored because they are large.
 #
 # Models are exported from HuggingFace via scripts/export-mt-onnx.py (Marian -> ONNX):
-#   en_vi  Helsinki-NLP/opus-mt-en-vi
+#   en_vi  datnth1709/finetuned_HelsinkiNLP-opus-mt-en-vi_PhoMT
 #   vi_en  Helsinki-NLP/opus-mt-vi-en
 #   en_zh  rickltt/opus_mt_en_zh_AIchallenger
 #   zh_en  Helsinki-NLP/opus-mt-zh-en
@@ -16,6 +16,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 ASSETS_DIR="$PROJECT_ROOT/app/src/main/assets/models/mt"
 VENV_DIR="${MT_VENV:-$PROJECT_ROOT/.venv-mt}"
 EXPORT_PY="$SCRIPT_DIR/export-mt-onnx.py"
+TOKENIZER_EXPORT_PY="$SCRIPT_DIR/export-mt-tokenizers.py"
 
 DEPS=(torch transformers "optimum[onnxruntime]" sentencepiece onnx onnxruntime)
 
@@ -37,6 +38,7 @@ fi
 
 echo "Exporting MT models -> $ASSETS_DIR"
 "$VENV_DIR/bin/python" "$EXPORT_PY" "$@"
+"$VENV_DIR/bin/python" "$TOKENIZER_EXPORT_PY"
 
 echo ""
 echo "MT models ready in $ASSETS_DIR"

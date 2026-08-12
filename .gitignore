@@ -8,6 +8,7 @@ local.properties
 # Log/OS Files
 *.log
 .DS_Store
+*:Zone.Identifier
 
 # Android Studio generated files and folders
 captures/
@@ -53,6 +54,7 @@ app/src/main/assets/models/*
 # Regenerate with scripts/spoken_norm_export (see its README).
 app/src/main/assets/models/norm/vi-spoken/*.onnx
 app/src/main/assets/models/norm/vi-spoken/spm_vocab.tsv
+app/src/main/assets/models/norm/vi-spoken/.source-revision
 !app/src/main/assets/models/asr/
 app/src/main/assets/models/asr/*
 !app/src/main/assets/models/asr/en/
@@ -84,6 +86,7 @@ app/src/main/assets/models/turn_detector/vi/*
 !app/src/main/assets/models/turn_detector/vi/.gitkeep
 *.onnx
 *.onnx.data
+app/src/main/assets/models/mt/*/source_spm.tsv
 *.bin
 *.gguf
 

@@ -1,6 +1,7 @@
 package com.example.translationapp.feature_asr.streaming
 
 import android.content.res.AssetManager
+import com.example.translationapp.engine.InferenceThreadPolicy
 import com.example.translationapp.feature_asr.runtime.SherpaStreamingModelConfig
 import com.k2fsa.sherpa.onnx.EndpointConfig
 import com.k2fsa.sherpa.onnx.EndpointRule
@@ -103,7 +104,7 @@ class SherpaOnlineStreamingRecognizer(
                     joiner = config.assetPath(config.joiner),
                 ),
                 tokens = config.assetPath(config.tokens),
-                numThreads = 2,
+                numThreads = InferenceThreadPolicy.asr,
                 modelType = config.modelType,
                 modelingUnit = config.modelingUnit,
                 bpeVocab = config.bpeModel.takeIf { it.isNotEmpty() }?.let { config.assetPath(it) } ?: "",

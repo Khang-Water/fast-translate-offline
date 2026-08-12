@@ -76,7 +76,6 @@ data class SherpaStreamingModelConfig(
                     "tokens.txt",
                 ),
             )
-            Lang.ZH -> error("Chinese ASR is a placeholder in the VI↔ZH interpreter flows")
         }
     }
 }

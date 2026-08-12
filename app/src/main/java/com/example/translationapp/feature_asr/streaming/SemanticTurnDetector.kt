@@ -6,9 +6,9 @@ import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import com.example.translationapp.engine.BertWordPieceTokenizer
+import com.example.translationapp.engine.OnnxAssets
 import com.example.translationapp.engine.OrtSessionOptionsFactory
 import com.example.translationapp.engine.VibertCapuRestorer
-import java.io.File
 import java.nio.LongBuffer
 
 /**
@@ -100,7 +100,7 @@ class ChineseHeuristicTurnDetector : SemanticTurnDetector {
  * the TTS passthrough path).
  *
  * Reuses the on-device ONNX pattern from OnnxTranslator: shared OrtEnvironment + copy asset
- * to filesDir + SessionOptions(2 threads, ALL_OPT).
+ * to filesDir + low-memory, device-tiered SessionOptions.
  */
 class EnglishHeuristicTurnDetector : SemanticTurnDetector {
     override fun pEnd(text: String): Float {
@@ -173,6 +173,7 @@ class NamoTurnDetector(
     )
 
     private var session: OrtSession? = null
+    private var sessionOptions: OrtSession.SessionOptions? = null
     private var tokenizer: BertWordPieceTokenizer? = null
     @Volatile private var disabled = false
     @Volatile private var loaded = false
@@ -185,10 +186,17 @@ class NamoTurnDetector(
         loaded = true
         return try {
             val tok = BertWordPieceTokenizer.fromAssets(context, config.assetDir)
-            val modelPath = ensureOnDisk(config.assetDir, MODEL_FILE).absolutePath
+            val modelPath = OnnxAssets.ensureOnDisk(context, config.assetDir, MODEL_FILE).absolutePath
             val opts = OrtSessionOptionsFactory.lowMemory()
+            val loadedSession = try {
+                OrtEnvironment.getEnvironment().createSession(modelPath, opts)
+            } catch (error: Throwable) {
+                opts.close()
+                throw error
+            }
             tokenizer = tok
-            session = OrtEnvironment.getEnvironment().createSession(modelPath, opts)
+            session = loadedSession
+            sessionOptions = opts
             true
         } catch (e: Throwable) {
             Log.w(TAG, "turn detector disabled for ${config.assetDir} (load failed): ${e.message}")
@@ -197,6 +205,7 @@ class NamoTurnDetector(
         }
     }
 
+    @Synchronized
     override fun pEnd(text: String): Float {
         if (disabled || text.isBlank()) return SemanticTurnDetector.NO_OPINION
         if (!ensureLoaded()) return SemanticTurnDetector.NO_OPINION
@@ -226,24 +235,22 @@ class NamoTurnDetector(
     }
 
     /** Prime ORT arena so the first real turn is off the cold path (mirrors OnnxTranslator.warmUp). */
-    fun warmUp() {
-        runCatching { pEnd(config.warmUpText) }
-    }
+    fun warmUp(): Boolean = pEnd(config.warmUpText) >= 0f && isWarmedUp()
 
     /**
      * Free the ONNX session (~130MB native); [pEnd] lazily reloads on next use. Used to keep only
      * the active-source detector resident so a multi-language device doesn't hold several DistilBERT
      * sessions at once (OOM on low-RAM phones).
      *
-     * Contract: the caller MUST NOT release a detector an active streaming session is using — an
-     * in-flight [pEnd] holds the native session and is not synchronized against this. Only release
-     * detectors for languages that are not the active source.
+     * [pEnd] and release are synchronized so memory trimming cannot close an in-flight session.
      */
     @Synchronized
     fun release() {
         if (!loaded && session == null) return
         runCatching { session?.close() }
         session = null
+        runCatching { sessionOptions?.close() }
+        sessionOptions = null
         tokenizer = null
         loaded = false
         disabled = false
@@ -269,25 +276,6 @@ class NamoTurnDetector(
         val e0 = Math.exp((l0 - m).toDouble())
         val e1 = Math.exp((l1 - m).toDouble())
         return (e1 / (e0 + e1)).toFloat()
-    }
-
-    private fun ensureOnDisk(dir: String, fileName: String): File {
-        val destDir = File(context.filesDir, dir)
-        if (!destDir.exists()) destDir.mkdirs()
-        val destFile = File(destDir, fileName)
-        // Guard theo size asset (marker .ver) — copy-if-missing để model stale sống mãi
-        // trong filesDir khi asset đổi (cùng bug đã sửa ở OnnxTranslator).
-        val assetSize = context.assets.open("$dir/$fileName").use { it.available().toLong() }
-        val ver = File(destDir, "$fileName.ver")
-        val needCopy = !destFile.exists() ||
-            ver.takeIf { it.exists() }?.runCatching { readText().toLong() }?.getOrNull() != assetSize
-        if (needCopy) {
-            context.assets.open("$dir/$fileName").use { input ->
-                destFile.outputStream().use { output -> input.copyTo(output) }
-            }
-            ver.writeText(assetSize.toString())
-        }
-        return destFile
     }
 
     companion object {

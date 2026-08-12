@@ -11,11 +11,14 @@ Outputs (into onnx-src, for the Kotlin unit test):
 Encode path the Kotlin side must reproduce:
   sp.EncodeAsPieces(text)  ->  pieces  ->  fairseq_id per piece  ->  [0] + ids + [2]
 """
-import os
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
 import model_handling
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-APP_ASSETS = "/home/minhk/fast-translation-multi-opus/app/src/main/assets/models/norm/vi-spoken"
+HERE = Path(__file__).resolve().parent
 
 FIXTURES = [
     "tám giờ chín phút ngày mười tám tháng năm hai nghìn không trăm hai mươi hai",
@@ -34,14 +37,20 @@ FIXTURES = [
 ]
 
 
-def main():
-    os.makedirs(APP_ASSETS, exist_ok=True)
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--app-assets", required=True, type=Path)
+    parser.add_argument("--fixtures-out", type=Path)
+    args = parser.parse_args()
+    app_assets = args.app_assets.resolve()
+    app_assets.mkdir(parents=True, exist_ok=True)
+
     tok = model_handling.init_tokenizer()
     sp = tok.sp_model
     n = sp.GetPieceSize()
 
-    out = os.path.join(APP_ASSETS, "spm_vocab.tsv")
-    with open(out, "w", encoding="utf-8") as f:
+    out = app_assets / "spm_vocab.tsv"
+    with out.open("w", encoding="utf-8") as f:
         for i in range(n):
             piece = sp.IdToPiece(i)
             score = sp.GetScore(i)
@@ -49,8 +58,9 @@ def main():
             f.write(f"{piece}\t{score}\t{fid}\n")
     print(f"wrote {out}  ({n} pieces)")
 
-    fx = os.path.join(HERE, "tok_fixtures.tsv")
-    with open(fx, "w", encoding="utf-8") as f:
+    fx = (args.fixtures_out or HERE / "tok_fixtures.tsv").resolve()
+    fx.parent.mkdir(parents=True, exist_ok=True)
+    with fx.open("w", encoding="utf-8") as f:
         for t in FIXTURES:
             ids = tok([t])["input_ids"][0]
             f.write(t + "\t" + " ".join(str(x) for x in ids) + "\n")

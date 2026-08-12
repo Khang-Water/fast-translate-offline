@@ -1,0 +1,16 @@
+{
+  "id": "khanglminhh/vi-en-phomt-entity-hardcase-fine-tune",
+  "title": "VI EN PhoMT Entity Hardcase Fine Tune",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "khanglminhh/vi-en-phomt-entity-fine-tune"
+  ]
+}

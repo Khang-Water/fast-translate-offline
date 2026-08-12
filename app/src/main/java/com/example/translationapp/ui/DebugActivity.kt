@@ -102,7 +102,7 @@ class DebugActivity : AppCompatActivity() {
 
     private fun renderSummary(turns: List<DebugBus.TurnEntry>) {
         if (turns.isEmpty()) {
-            binding.tvSummaryHead.text = "turns: 0"
+            binding.tvSummaryHead.text = "lượt: 0"
             binding.tvSummaryE2e.text = "E2E  —"
             binding.tvSummaryStages.text = "avg  ASR — · MT — · TTS — · TTFA —"
             return
@@ -111,8 +111,8 @@ class DebugActivity : AppCompatActivity() {
         val n = turns.size
         fun avg(sel: (DebugBus.TurnEntry) -> Long): Long = turns.sumOf(sel) / n
 
-        binding.tvSummaryHead.text = "turns: $n    ${last.src}→${last.tgt}"
-        binding.tvSummaryE2e.text = "E2E  avg ${avg { it.totalMs }}ms · last ${last.totalMs}ms"
+        binding.tvSummaryHead.text = "lượt: $n    ${last.src}→${last.tgt}"
+        binding.tvSummaryE2e.text = "E2E  trung bình ${avg { it.totalMs }}ms · cuối ${last.totalMs}ms"
         binding.tvSummaryStages.text =
             "avg  ASR ${avg { it.asrMs }} · MT ${avg { it.mtMs }} · " +
                 "TTS ${avg { it.ttsMs }} · TTFA ${avg { it.ttfaMs }}\n" +

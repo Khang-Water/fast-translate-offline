@@ -70,7 +70,7 @@ class ProductionAsrSurfaceTest {
         )
         assertFalse(
             "Offline ASR assets must not be packaged",
-            File(assetsDir, "asr").exists(),
+            listOf("asr", "asr_offline").any { File(assetsDir, it).exists() },
         )
     }
 
@@ -86,7 +86,7 @@ class ProductionAsrSurfaceTest {
         )
         assertFalse(
             "ASR setup must not install legacy offline ASR assets",
-            scriptText.contains("app/src/main/assets/models/asr\""),
+            scriptText.contains("asr_offline"),
         )
 
         listOf(Lang.VI, Lang.EN, Lang.ZH).forEach { lang ->

@@ -87,6 +87,7 @@ class EchoCanceller(
                 near
             } else {
                 Native.nativeProcessCapture(h, near, sampleRate)
+                near
             }
         }
     }
@@ -103,7 +104,7 @@ class EchoCanceller(
 
         external fun nativeCreate(sampleRate: Int, channels: Int): Long
         external fun nativeProcessReverse(handle: Long, pcm: FloatArray, sampleRate: Int)
-        external fun nativeProcessCapture(handle: Long, pcm: ShortArray, sampleRate: Int): ShortArray
+        external fun nativeProcessCapture(handle: Long, pcm: ShortArray, sampleRate: Int)
         external fun nativeSetStreamDelayMs(handle: Long, delayMs: Int)
         external fun nativeClearFarEnd(handle: Long)
         external fun nativeDestroy(handle: Long)

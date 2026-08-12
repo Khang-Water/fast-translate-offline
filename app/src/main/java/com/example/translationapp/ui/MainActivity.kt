@@ -1,6 +1,7 @@
 package com.example.translationapp.ui
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.media.AudioDeviceInfo
@@ -57,9 +58,14 @@ import com.example.translationapp.pipeline.PipelineOrchestrator
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -218,6 +224,10 @@ class MainActivity : AppCompatActivity() {
     private var recorder: AudioRecorder? = null
     private var currentStreamingSession: StreamingAsrSession? = null
     private var activeCaptureMode: CaptureMode? = null
+    private var modelLoadJob: Job? = null
+    private var siteTransitionJob: Job? = null
+    private var memoryTrimJob: Job? = null
+    @Volatile private var modelsReady = false
     @Volatile
     private var activeInterpreterCapture: ActiveInterpreterCapture? = null
     // Push-to-talk re-entry guard: between ACTION_UP and setMicProcessing() the FAB is
@@ -233,6 +243,12 @@ class MainActivity : AppCompatActivity() {
     private val micPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (!granted) toast(getString(R.string.mic_permission_required))
+            requestBluetoothAudioPermissionOnce()
+        }
+
+    private val bluetoothAudioPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (!granted) toast(getString(R.string.bluetooth_mic_permission_denied))
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -259,6 +275,8 @@ class MainActivity : AppCompatActivity() {
             != PackageManager.PERMISSION_GRANTED
         ) {
             micPermission.launch(Manifest.permission.RECORD_AUDIO)
+        } else {
+            requestBluetoothAudioPermissionOnce()
         }
 
         binding.btnMic.setOnClickListener {
@@ -300,6 +318,10 @@ class MainActivity : AppCompatActivity() {
             binding.vBottomGlow.pivotX = binding.vBottomGlow.width.toFloat() / 2f
         }
 
+        lifecycleScope.launch(Dispatchers.IO) {
+            File(filesDir, "models/asr_offline").deleteRecursively()
+        }
+
         // Initial warmup of the default language pair on startup.
         // loadModelsForFlow drives the loading-screen flag animation and warms
         // ASR + MT + TTS + VAD for the flow (supersedes the old warmUp*InBackground calls).
@@ -308,12 +330,10 @@ class MainActivity : AppCompatActivity() {
         //
         // preloadReversed = true: warm BOTH directions of the pair (EN↔VI) at startup so the
         // first swap is instant — no mid-session ASR/MT/TTS reload.
-        // This was previously false because preloading both held ~1GB of native ONNX resident
-        // (the killer was offline ASR ×2). Fast mode now never loads the offline recognizer
-        // (~160MB), and OrtSessionOptionsFactory stops the per-session arena ratchet, so the
-        // bidirectional resident set (streaming ASR + MT + TTS + spoken-norm ×2) fits.
-        // Note: the reverse-flow turn detector is still NOT preloaded (each ~130MB; see
-        // releaseTurnDetectorsExcept) — it reloads on the first swap.
+        // This intentionally trades RAM for deterministic live hotswap. Offline ASR is not
+        // packaged, and ORT arenas are disabled, but both flow stacks remain resident.
+        // Reverse turn detector is included: live hotswap requires every reverse-flow dependency
+        // resident before session starts.
         loadModelsForFlow(flow, preloadReversed = true) {
             Log.i("MainActivity", "Initial flow models warmed up and ready.")
         }
@@ -382,11 +402,33 @@ class MainActivity : AppCompatActivity() {
         currentStreamingSession?.release()
         echoCanceller.release()
         player.release()
-        tts.releaseAll()
-        mt.close()
-        spokenNorm.close()
-        asrRegistry.release()
+        val activeLoad = modelLoadJob
+        activeLoad?.cancel()
+        val cleanup = MODEL_CLEANUP_SCOPE.launch {
+            activeLoad?.join()
+            releaseAllMainModels()
+        }
+        PREVIOUS_MAIN_MODEL_CLEANUP = cleanup
+        cleanup.invokeOnCompletion {
+            if (PREVIOUS_MAIN_MODEL_CLEANUP === cleanup) PREVIOUS_MAIN_MODEL_CLEANUP = null
+        }
         super.onDestroy()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (modelsReady || modelLoadJob?.isActive == true || siteTransitionJob?.isActive == true ||
+            memoryTrimJob?.isActive == true
+        ) return
+        if (isSiteSessionActive()) {
+            binding.btnMic.isEnabled = false
+            binding.btnPtt.isEnabled = false
+            toast(getString(R.string.site_session_still_active))
+            return
+        }
+        loadModelsForFlow(flow, preloadReversed = true) {
+            Log.i("MainActivity", "Bidirectional models restored after resume.")
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -407,6 +449,10 @@ class MainActivity : AppCompatActivity() {
             menuInflater.inflate(R.menu.menu_nav, menu)
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
+                    R.id.action_site_session -> {
+                        openSiteSession()
+                        true
+                    }
                     R.id.action_debug -> {
                         toggleDebugHud()
                         true
@@ -427,6 +473,44 @@ class MainActivity : AppCompatActivity() {
             renderHudRam()
         }
     }
+
+    private fun openSiteSession() {
+        if (siteTransitionJob?.isActive == true) return
+        if (interpreterActive || turnActive) stopInterpreterSession()
+        modelsReady = false
+        binding.btnMic.isEnabled = false
+        binding.btnPtt.isEnabled = false
+        binding.loadingOverlay.visibility = View.VISIBLE
+        binding.loadingOverlay.alpha = 1f
+        binding.tvLoadingSubtitle.setText(R.string.site_releasing_main_models)
+
+        val activeLoad = modelLoadJob
+        activeLoad?.cancel()
+        siteTransitionJob = lifecycleScope.launch(Dispatchers.IO) {
+            PREVIOUS_MAIN_MODEL_CLEANUP?.join()
+            activeLoad?.join()
+            releaseAllMainModels()
+            withContext(Dispatchers.Main) {
+                modelLoadJob = null
+                siteTransitionJob = null
+                binding.loadingOverlay.visibility = View.GONE
+                startActivity(Intent(this@MainActivity, SiteSessionActivity::class.java))
+            }
+        }
+    }
+
+    private fun releaseAllMainModels() {
+        asrRegistry.release()
+        mt.close()
+        tts.releaseAll()
+        spokenNorm.close()
+        releaseTurnDetectorsExcept(emptySet())
+        capuRestorer.release()
+        modelsReady = false
+    }
+
+    private fun isSiteSessionActive(): Boolean =
+        getSharedPreferences(SITE_PREFS, MODE_PRIVATE).getBoolean(SITE_SESSION_ACTIVE, false)
 
     // ---- Language bar ----
 
@@ -452,12 +536,12 @@ class MainActivity : AppCompatActivity() {
         val oldCapture = activeInterpreterCapture
         if (oldCapture == null || !isCurrentCapture(oldCapture.generation)) {
             Log.w("MainActivity", "Live direction swap ignored: no active capture holder")
-            toast("Live swap not ready yet")
+            toast(getString(R.string.swap_not_ready))
             return
         }
         if (!isFlowResident(nextFlow)) {
             Log.w("MainActivity", "Live direction swap ignored: reverse flow not resident $nextFlow")
-            toast("Reverse direction is still loading")
+            toast(getString(R.string.reverse_loading))
             return
         }
 
@@ -595,6 +679,14 @@ class MainActivity : AppCompatActivity() {
         preloadReversed: Boolean = false,
         onComplete: () -> Unit
     ) {
+        if (modelLoadJob?.isActive == true) {
+            Log.w("MainActivity", "Model load already active; ignoring duplicate request for $targetFlow")
+            return
+        }
+        modelsReady = false
+        binding.btnMic.isEnabled = false
+        binding.btnPtt.isEnabled = false
+
         val src = targetFlow.src
         val tgt = targetFlow.tgt
         val reversedFlow = targetFlow.reversed()
@@ -604,17 +696,17 @@ class MainActivity : AppCompatActivity() {
 
         val semanticVadSrc = semanticTurnDetectorFor(src)
         val semanticVadTgt = semanticTurnDetectorFor(tgt)
-        // When true, warm up BOTH directions of the pair (forward + reversed) — incl. the reverse
-        // turn detector — so a later swap is instant. Disabled for placeholder reverse flows below.
         val preloadReversedFlow = preloadReversed && SupportedFlow.from(tgt, src) != null
 
         // Count source tasks
         var srcTotal = 0
         var srcLoaded = 0
-        val srcAsrOk = asrRegistry.isLoaded(src)
+        val srcAsrOk = asrRegistry.isWarmedUp(src)
         val srcMtOk = mt.isWarmedUp(tgt, src)
         val srcTtsOk = tts.isWarmedUp(src)
-        val srcVadOk = semanticVadSrc is NamoTurnDetector && semanticVadSrc.isWarmedUp()
+        val srcVadOk = semanticVadSrc is NamoTurnDetector &&
+            semanticVadSrc.isWarmedUp() &&
+            (src != Lang.VI || capuRestorer.isWarmedUp())
         val srcSpokenNormOk = spokenNorm.isReady()
 
         if (!targetFlow.usesPlaceholderAsr) {
@@ -641,10 +733,13 @@ class MainActivity : AppCompatActivity() {
         // Count target tasks
         var tgtTotal = 0
         var tgtLoaded = 0
-        val tgtAsrOk = asrRegistry.isLoaded(tgt)
+        val tgtAsrOk = asrRegistry.isWarmedUp(tgt)
         val tgtMtOk = mt.isWarmedUp(src, tgt)
         val tgtTtsOk = tts.isWarmedUp(tgt)
         val tgtSpokenNormOk = srcSpokenNormOk
+        val tgtVadOk = semanticVadTgt is NamoTurnDetector &&
+            semanticVadTgt.isWarmedUp() &&
+            (tgt != Lang.VI || capuRestorer.isWarmedUp())
 
         if (preloadReversedFlow && !reversedFlow.usesPlaceholderAsr) {
             tgtTotal++
@@ -662,7 +757,6 @@ class MainActivity : AppCompatActivity() {
             tgtTotal++
             if (tgtSpokenNormOk) tgtLoaded++
         }
-        val tgtVadOk = semanticVadTgt is NamoTurnDetector && semanticVadTgt.isWarmedUp()
         if (preloadReversedFlow && semanticVadTgt is NamoTurnDetector) {
             tgtTotal++
             if (tgtVadOk) tgtLoaded++
@@ -670,10 +764,13 @@ class MainActivity : AppCompatActivity() {
 
         Log.i("MainActivity", "loadModelsForFlow(targetFlow=$targetFlow, reversedFlow=$reversedFlow): " +
                 "srcTotal=$srcTotal, srcLoaded=$srcLoaded (Asr=$srcAsrOk, Mt=$srcMtOk, Tts=$srcTtsOk, Vad=$srcVadOk, Norm=$srcSpokenNormOk), " +
-                "tgtTotal=$tgtTotal, tgtLoaded=$tgtLoaded (Asr=$tgtAsrOk, Mt=$tgtMtOk, Tts=$tgtTtsOk, Norm=$tgtSpokenNormOk)")
+                "tgtTotal=$tgtTotal, tgtLoaded=$tgtLoaded (Asr=$tgtAsrOk, Mt=$tgtMtOk, Tts=$tgtTtsOk, Vad=$tgtVadOk, Norm=$tgtSpokenNormOk)")
 
         if (srcLoaded == srcTotal && tgtLoaded == tgtTotal) {
             Log.i("MainActivity", "All models already loaded for $targetFlow. Instant swap.")
+            modelsReady = true
+            binding.btnMic.isEnabled = true
+            binding.btnPtt.isEnabled = true
             onComplete()
             return
         }
@@ -735,144 +832,187 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val srcAsrNeeded = !targetFlow.usesPlaceholderAsr && !asrRegistry.isLoaded(src)
+        val failures = mutableListOf<String>()
+
+        suspend fun loadModel(label: String, verify: () -> Boolean, load: () -> Unit): Boolean {
+            currentCoroutineContext().ensureActive()
+            val result = runCatching {
+                load()
+                check(verify()) { "$label did not become ready" }
+            }.onFailure { error ->
+                if (error is CancellationException) throw error
+                Log.e("MainActivity", "Failed to load $label: ${error.message}", error)
+                failures += "$label: ${error.message ?: error.javaClass.simpleName}"
+            }
+            currentCoroutineContext().ensureActive()
+            return result.isSuccess
+        }
+
+        val srcAsrNeeded = !targetFlow.usesPlaceholderAsr && !asrRegistry.isWarmedUp(src)
         val srcMtNeeded = preloadReversedFlow && !reversedFlow.usesPlaceholderMt && !mt.isWarmedUp(tgt, src)
         val srcTtsNeeded = preloadReversedFlow && canWarmTts(reversedFlow) && !tts.isWarmedUp(src)
-        val srcVadNeeded = semanticVadSrc is NamoTurnDetector && !semanticVadSrc.isWarmedUp()
-        val tgtVadNeeded = preloadReversedFlow && semanticVadTgt is NamoTurnDetector && !semanticVadTgt.isWarmedUp()
+        val srcVadNeeded = semanticVadSrc is NamoTurnDetector && !srcVadOk
         val srcSpokenNormNeeded = src == Lang.VI && !srcSpokenNormOk
 
-        val tgtAsrNeeded = preloadReversedFlow && !reversedFlow.usesPlaceholderAsr && !asrRegistry.isLoaded(tgt)
+        val tgtAsrNeeded = preloadReversedFlow && !reversedFlow.usesPlaceholderAsr && !asrRegistry.isWarmedUp(tgt)
         val tgtMtNeeded = !targetFlow.usesPlaceholderMt && !mt.isWarmedUp(src, tgt)
         val tgtTtsNeeded = canWarmTts(targetFlow) && !tts.isWarmedUp(tgt)
         val tgtSpokenNormNeeded = preloadReversedFlow && tgt == Lang.VI && !tgtSpokenNormOk
+        val tgtVadNeeded = preloadReversedFlow && semanticVadTgt is NamoTurnDetector && !tgtVadOk
 
-        lifecycleScope.launch(Dispatchers.IO) {
+        modelLoadJob = lifecycleScope.launch(Dispatchers.IO) {
+            PREVIOUS_MAIN_MODEL_CLEANUP?.join()
+            currentCoroutineContext().ensureActive()
             trimResidentModelsForFlow(targetFlow, keepReversed = preloadReversedFlow)
+            currentCoroutineContext().ensureActive()
 
             // 0. Prebuild the mic buffer off the UI thread so the first button-down is instant.
             // May fail if RECORD_AUDIO isn't granted yet; start() rebuilds lazily in that case.
             runCatching { sharedRecorder.prepare() }
 
-            // 1. ASR src
+            // Current flow first. Overlay remains until reverse flow is also resident because
+            // live-session hotswap must never cross a cold model boundary.
             if (srcAsrNeeded) {
                 updateStatus("Đang tải nhận dạng giọng nói (${flagLabel(src)})...")
-                runCatching {
-                    asrRegistry.warmUp(src)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load ASR ${src}: ${err.message}", err)
-                }
-                srcLoaded++
-                animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
-            }
-
-            // 2. ASR tgt
-            if (tgtAsrNeeded) {
-                updateStatus("Đang tải nhận dạng giọng nói (${flagLabel(tgt)})...")
-                runCatching {
-                    asrRegistry.warmUp(tgt)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load ASR ${tgt}: ${err.message}", err)
-                }
-                tgtLoaded++
-                animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
-            }
-
-            // 3. MT tgt -> src
-            if (srcMtNeeded) {
-                updateStatus("Đang thiết lập bản dịch (${flagLabel(tgt)} → ${flagLabel(src)})...")
-                runCatching {
-                    mt.warmUp(tgt, src)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load MT ${tgt}->${src}: ${err.message}", err)
-                }
-                srcLoaded++
-                animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
-            }
-
-            // 4. MT src -> tgt
-            if (tgtMtNeeded) {
-                updateStatus("Đang thiết lập bản dịch (${flagLabel(src)} → ${flagLabel(tgt)})...")
-                runCatching {
-                    mt.warmUp(src, tgt)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load MT ${src}->${tgt}: ${err.message}", err)
-                }
-                tgtLoaded++
-                animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
-            }
-
-            // 4b. VI spoken-norm (neural inverse text normalizer). It runs when a loaded
-            // direction has VI as MT source: current source, or reversed source on preloads.
-            if (srcSpokenNormNeeded || tgtSpokenNormNeeded) {
-                updateStatus("Đang tải chuẩn hóa tiếng Việt...")
-                runCatching { spokenNorm.warmUp() }
-                    .onFailure { err: Throwable ->
-                        Log.e("MainActivity", "Failed to warm spoken-norm: ${err.message}", err)
+                if (loadModel("ASR $src", { asrRegistry.isWarmedUp(src) }) {
+                        asrRegistry.warmUp(src)
                     }
-                if (srcSpokenNormNeeded) {
+                ) {
                     srcLoaded++
                     animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
                 }
-                if (tgtSpokenNormNeeded) {
+            }
+
+            if (tgtMtNeeded) {
+                updateStatus("Đang thiết lập bản dịch (${flagLabel(src)} → ${flagLabel(tgt)})...")
+                if (loadModel("MT $src->$tgt", { mt.isWarmedUp(src, tgt) }) {
+                        mt.warmUp(src, tgt)
+                    }
+                ) {
                     tgtLoaded++
                     animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
                 }
             }
 
-            // 5. TTS src
-            if (srcTtsNeeded) {
-                updateStatus("Đang chuẩn bị giọng đọc (${flagLabel(src)})...")
-                runCatching {
-                    tts.warmUp(src)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load TTS ${src}: ${err.message}", err)
+            if (srcSpokenNormNeeded) {
+                updateStatus("Đang tải chuẩn hóa tiếng Việt...")
+                if (loadModel("VI spoken norm", spokenNorm::isReady) {
+                        check(spokenNorm.warmUp()) { "warm-up inference failed" }
+                    }
+                ) {
+                    srcLoaded++
+                    animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
                 }
-                srcLoaded++
-                animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
             }
 
-            // 6. TTS tgt
             if (tgtTtsNeeded) {
                 updateStatus("Đang chuẩn bị giọng đọc (${flagLabel(tgt)})...")
-                runCatching {
-                    tts.warmUp(tgt)
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load TTS ${tgt}: ${err.message}", err)
+                if (loadModel("TTS $tgt", { tts.isWarmedUp(tgt) }) {
+                        tts.warmUp(tgt)
+                    }
+                ) {
+                    tgtLoaded++
+                    animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
                 }
-                tgtLoaded++
-                animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
             }
 
-            // 7. VAD src
             if (srcVadNeeded) {
                 updateStatus("Đang cấu hình ngắt câu tự động (${flagLabel(src)})...")
-                runCatching {
-                    (semanticVadSrc as NamoTurnDetector).warmUp()
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load VAD ${src}: ${err.message}", err)
+                val detector = semanticVadSrc as NamoTurnDetector
+                if (loadModel("VAD $src", {
+                        detector.isWarmedUp() && (src != Lang.VI || capuRestorer.isWarmedUp())
+                    }) {
+                        if (src == Lang.VI) check(capuRestorer.warmUp()) { "CAPU warm-up failed" }
+                        check(detector.warmUp()) { "warm-up inference failed" }
+                    }
+                ) {
+                    srcLoaded++
+                    animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
                 }
-                srcLoaded++
-                animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
             }
 
-            // 7b. VAD tgt (reverse-flow turn detector) — preloaded so swap doesn't reload it.
+            // Reverse flow required by live hotswap.
+            if (tgtAsrNeeded) {
+                updateStatus("Đang tải nhận dạng giọng nói (${flagLabel(tgt)})...")
+                if (loadModel("ASR $tgt", { asrRegistry.isWarmedUp(tgt) }) {
+                        asrRegistry.warmUp(tgt)
+                    }
+                ) {
+                    tgtLoaded++
+                    animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
+                }
+            }
+
+            if (srcMtNeeded) {
+                updateStatus("Đang thiết lập bản dịch (${flagLabel(tgt)} → ${flagLabel(src)})...")
+                if (loadModel("MT $tgt->$src", { mt.isWarmedUp(tgt, src) }) {
+                        mt.warmUp(tgt, src)
+                    }
+                ) {
+                    srcLoaded++
+                    animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
+                }
+            }
+
+            if (tgtSpokenNormNeeded) {
+                updateStatus("Đang tải chuẩn hóa tiếng Việt...")
+                if (loadModel("VI spoken norm", spokenNorm::isReady) {
+                        check(spokenNorm.warmUp()) { "warm-up inference failed" }
+                    }
+                ) {
+                    tgtLoaded++
+                    animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
+                }
+            }
+
+            if (srcTtsNeeded) {
+                updateStatus("Đang chuẩn bị giọng đọc (${flagLabel(src)})...")
+                if (loadModel("TTS $src", { tts.isWarmedUp(src) }) {
+                        tts.warmUp(src)
+                    }
+                ) {
+                    srcLoaded++
+                    animateProgress(isSrc = true, (srcLoaded.toFloat() / srcTotal * 10000).toInt())
+                }
+            }
+
             if (tgtVadNeeded) {
                 updateStatus("Đang cấu hình ngắt câu tự động (${flagLabel(tgt)})...")
-                runCatching {
-                    (semanticVadTgt as NamoTurnDetector).warmUp()
-                }.onFailure { err: Throwable ->
-                    Log.e("MainActivity", "Failed to load VAD ${tgt}: ${err.message}", err)
+                val detector = semanticVadTgt as NamoTurnDetector
+                if (loadModel("VAD $tgt", {
+                        detector.isWarmedUp() && (tgt != Lang.VI || capuRestorer.isWarmedUp())
+                    }) {
+                        if (tgt == Lang.VI) check(capuRestorer.warmUp()) { "CAPU warm-up failed" }
+                        check(detector.warmUp()) { "warm-up inference failed" }
+                    }
+                ) {
+                    tgtLoaded++
+                    animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
                 }
-                tgtLoaded++
-                animateProgress(isSrc = false, (tgtLoaded.toFloat() / tgtTotal * 10000).toInt())
             }
 
-            // Wait a tiny bit for the final animation to finish smoothly
-            kotlinx.coroutines.delay(400)
+            val pairReady = failures.isEmpty() &&
+                isFlowResident(targetFlow) &&
+                (!preloadReversedFlow || isFlowResident(reversedFlow))
+            if (pairReady) delay(400)
 
-            // Fade out the overlay and invoke complete
-            runOnUiThread {
+            withContext(Dispatchers.Main) {
+                modelLoadJob = null
+                modelsReady = pairReady
+                binding.btnMic.isEnabled = pairReady
+                binding.btnPtt.isEnabled = pairReady
+                if (!pairReady) {
+                    binding.loadingOverlay.visibility = View.GONE
+                    MaterialAlertDialogBuilder(this@MainActivity)
+                        .setTitle(R.string.model_load_failed_title)
+                        .setMessage(failures.joinToString("\n").ifBlank { getString(R.string.model_load_failed_unknown) })
+                        .setPositiveButton(R.string.retry) { _, _ ->
+                            loadModelsForFlow(targetFlow, preloadReversed, onComplete)
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                    return@withContext
+                }
                 binding.loadingOverlay.animate()
                     .alpha(0f)
                     .setDuration(400)
@@ -886,8 +1026,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleTts() {
-        ttsEnabled = !ttsEnabled
+        if (ttsEnabled) {
+            ttsEnabled = false
+            updateTtsIcon()
+            lifecycleScope.launch(Dispatchers.IO) { tts.releaseAll() }
+            return
+        }
+
+        if (interpreterActive || turnActive) stopInterpreterSession()
+        ttsEnabled = true
         updateTtsIcon()
+        loadModelsForFlow(flow, preloadReversed = true) {
+            Log.i("MainActivity", "Bidirectional TTS models restored.")
+        }
     }
 
     /** Headphones toolbar icon: rõ khi bật, mờ khi tắt phát âm thanh. */
@@ -917,10 +1068,11 @@ class MainActivity : AppCompatActivity() {
         val src = residentFlow.src
         val tgt = residentFlow.tgt
         val srcVad = semanticTurnDetectorFor(src)
-        return (residentFlow.usesPlaceholderAsr || asrRegistry.isLoaded(src)) &&
+        return (residentFlow.usesPlaceholderAsr || asrRegistry.isWarmedUp(src)) &&
             (residentFlow.usesPlaceholderMt || mt.isWarmedUp(src, tgt)) &&
             (!canWarmTts(residentFlow) || tts.isWarmedUp(tgt)) &&
             (srcVad !is NamoTurnDetector || srcVad.isWarmedUp()) &&
+            (src != Lang.VI || capuRestorer.isWarmedUp()) &&
             (src != Lang.VI || spokenNorm.isReady())
     }
 
@@ -1015,10 +1167,12 @@ class MainActivity : AppCompatActivity() {
         asrRegistry.releaseExcept(keepAsr)
         mt.releaseExcept(keepFlows)
         tts.releaseExcept(keepTts)
-        // Turn detectors are ~130MB ONNX sessions each. Keep one per kept flow's source so a swap
-        // doesn't reload the detector (matches ASR/MT/TTS). Holding both EN+VI fits now that Fast
-        // mode dropped offline ASR (~160MB) and the arena no longer ratchets.
-        releaseTurnDetectorsExcept(keepFlows.map { it.src }.toSet())
+        val keepSources = keepFlows.map { it.src }.toSet()
+        releaseTurnDetectorsExcept(keepSources)
+        if (Lang.VI !in keepSources) {
+            spokenNorm.close()
+            capuRestorer.release()
+        }
         // NOTE: real native reclaim comes from the released sessions closing their (now arena-disabled)
         // ORT allocations back to the OS — see OrtSessionOptionsFactory. This gc() only nudges the JVM
         // to run finalizers that close the native handles sooner; it does not itself free native arenas.
@@ -1027,10 +1181,31 @@ class MainActivity : AppCompatActivity() {
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        // Backgrounded / under memory pressure and not actively interpreting -> drop the inactive
-        // direction's resident sessions so their arena memory returns to the OS.
-        if (isMicReleased && level >= TRIM_MEMORY_UI_HIDDEN) {
-            runCatching { trimResidentModelsForFlow(flow) }
+        // Keep bidirectional hotswap resident for normal backgrounding. Under real background
+        // pressure, trim off-main; onResume reloads both directions before enabling capture.
+        if (isMicReleased && level >= TRIM_MEMORY_BACKGROUND &&
+            memoryTrimJob?.isActive != true && siteTransitionJob?.isActive != true
+        ) {
+            modelsReady = false
+            binding.btnMic.isEnabled = false
+            binding.btnPtt.isEnabled = false
+            val activeLoad = modelLoadJob
+            activeLoad?.cancel()
+            memoryTrimJob = MODEL_CLEANUP_SCOPE.launch {
+                activeLoad?.join()
+                runCatching { trimResidentModelsForFlow(flow) }
+                withContext(Dispatchers.Main) {
+                    modelLoadJob = null
+                    memoryTrimJob = null
+                    if (!isDestroyed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                        !isSiteSessionActive()
+                    ) {
+                        loadModelsForFlow(flow, preloadReversed = true) {
+                            Log.i("MainActivity", "Bidirectional models restored after memory trim.")
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -1061,7 +1236,26 @@ class MainActivity : AppCompatActivity() {
 
     // ---- Mic / pipeline ----
 
+    private fun ensureModelsReady(): Boolean {
+        val pairReady = modelsReady &&
+            isFlowResident(flow) &&
+            isFlowResident(flow.reversed())
+        if (pairReady) return true
+
+        modelsReady = false
+        binding.btnMic.isEnabled = false
+        binding.btnPtt.isEnabled = false
+        if (modelLoadJob?.isActive != true) {
+            loadModelsForFlow(flow, preloadReversed = true) {
+                Log.i("MainActivity", "Bidirectional models restored and ready.")
+            }
+        }
+        toast(getString(R.string.reverse_loading))
+        return false
+    }
+
     private fun startInterpreterSession() {
+        if (!ensureModelsReady()) return
         interpreterActive = true
         activeCaptureMode = CaptureMode.LIVE
         echoCanceller.setEnabled(SOFTWARE_AEC_ENABLED)
@@ -1080,6 +1274,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun startPtt() {
         if (interpreterActive || turnActive || pttHeld) return
+        if (!ensureModelsReady()) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
@@ -1483,6 +1678,17 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun requestBluetoothAudioPermissionOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) ==
+            PackageManager.PERMISSION_GRANTED
+        ) return
+        val prefs = getSharedPreferences(AUDIO_PERMISSION_PREFS, MODE_PRIVATE)
+        if (prefs.getBoolean(BLUETOOTH_PERMISSION_ASKED, false)) return
+        prefs.edit().putBoolean(BLUETOOTH_PERMISSION_ASKED, true).apply()
+        bluetoothAudioPermission.launch(Manifest.permission.BLUETOOTH_CONNECT)
+    }
+
     private fun shouldDropMicChunkForPlayback(nowMs: Long): Boolean {
         if (player.isPlaying()) {
             suppressMicUntilMs = nowMs + PLAYBACK_ECHO_HANGOVER_MS
@@ -1591,14 +1797,14 @@ class MainActivity : AppCompatActivity() {
 
     // ---- Mic FAB visual state ----
 
-    /** idle: nền trắng + icon tối; recording: nền xanh + icon trắng. Luôn enable lại. */
+    /** idle: nền trắng + icon tối; recording: nền xanh + icon trắng. */
     private fun setMicRecording(recording: Boolean) {
         if (!recording) turnActive = false
         val mode = activeCaptureMode ?: if (interpreterActive) CaptureMode.LIVE else null
         val liveRecording = recording && mode == CaptureMode.LIVE
         val pttRecording = recording && mode == CaptureMode.PTT
 
-        binding.btnMic.isEnabled = true
+        binding.btnMic.isEnabled = modelsReady
         binding.btnMic.alpha = 1f
         binding.btnMic.scaleX = 1f
         binding.btnMic.scaleY = 1f
@@ -1608,7 +1814,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnMic.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, liveBg))
         binding.btnMic.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, liveIcon))
 
-        binding.btnPtt.isEnabled = !interpreterActive || !recording
+        binding.btnPtt.isEnabled = modelsReady && (!interpreterActive || !recording)
         binding.btnPtt.alpha = 1f
         binding.btnPtt.scaleX = if (pttRecording) 1.08f else 1f
         binding.btnPtt.scaleY = if (pttRecording) 1.08f else 1f
@@ -1687,6 +1893,14 @@ class MainActivity : AppCompatActivity() {
 
     /** processing: khoá FAB + mờ để chặn lượt mới khi pipeline chạy. */
     private fun setMicProcessing() {
+        if (!modelsReady) {
+            binding.btnMic.isEnabled = false
+            binding.btnPtt.isEnabled = false
+            binding.btnMic.alpha = 0.5f
+            binding.btnPtt.alpha = 0.5f
+            resetMicLevel()
+            return
+        }
         val mode = activeCaptureMode ?: if (interpreterActive) CaptureMode.LIVE else null
         if (mode == CaptureMode.PTT) {
             binding.btnMic.isEnabled = true
@@ -1834,5 +2048,11 @@ class MainActivity : AppCompatActivity() {
         private const val BARGE_IN_LEVEL = 0.16f
         private const val BARGE_IN_CONSECUTIVE_CHUNKS = 3
         private const val BARGE_IN_REARM_MS = 150L
+        private const val AUDIO_PERMISSION_PREFS = "audio_permissions"
+        private const val BLUETOOTH_PERMISSION_ASKED = "bluetooth_connect_asked"
+        private const val SITE_PREFS = "site"
+        private const val SITE_SESSION_ACTIVE = "session_active"
+        private val MODEL_CLEANUP_SCOPE = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        @Volatile private var PREVIOUS_MAIN_MODEL_CLEANUP: Job? = null
     }
 }

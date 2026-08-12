@@ -111,6 +111,42 @@ class PipelineOrchestratorTest {
         assertEquals(Lang.ZH, translator.src)
         assertEquals(Lang.VI, translator.tgt)
         assertEquals("translated:你好，这是中文流式识别。", tts.text)
+        assertEquals("translated:你好，这是中文流式识别。", result.ttsInputText)
+    }
+
+    @Test
+    fun runFromAsrNormalizesVietnameseTtsInputOnlyForViTarget() = runBlocking {
+        val viTranslator = FixedTranslator("Hôm nay là 25/12/2023 lúc 14:30")
+        val viTts = RecordingTtsEngine()
+        val viResult = PipelineOrchestrator(
+            asr = ThrowingAsrEngine(),
+            mt = viTranslator,
+            tts = viTts,
+            sink = RecordingAudioSink(),
+        ).runFromAsr(
+            asrResult = AsrResult(text = "today", lang = Lang.EN, latencyMs = 1),
+            flow = SupportedFlow.EN_TO_VI,
+        )
+
+        assertEquals(
+            "hôm nay là ngày hai mươi lăm tháng mười hai năm hai nghìn không trăm hai mươi ba lúc mười bốn giờ ba mươi phút",
+            viTts.text,
+        )
+        assertEquals(viTts.text, viResult.ttsInputText)
+
+        val enTranslator = FixedTranslator("Price is 50.000đ")
+        val enTts = RecordingTtsEngine()
+        PipelineOrchestrator(
+            asr = ThrowingAsrEngine(),
+            mt = enTranslator,
+            tts = enTts,
+            sink = RecordingAudioSink(),
+        ).runFromAsr(
+            asrResult = AsrResult(text = "gia", lang = Lang.VI, latencyMs = 1),
+            flow = SupportedFlow.VI_TO_EN,
+        )
+
+        assertEquals("Price is 50.000đ", enTts.text)
     }
 
     private class ThrowingAsrEngine : AsrEngine {
@@ -131,6 +167,11 @@ class PipelineOrchestratorTest {
             this.tgt = tgt
             return MtResult(text = "translated:$text", latencyMs = 7)
         }
+    }
+
+    private class FixedTranslator(private val output: String) : Translator {
+        override fun translate(text: String, src: Lang, tgt: Lang): MtResult =
+            MtResult(text = output, latencyMs = 7)
     }
 
     private class RecordingTtsEngine : TtsEngine {

@@ -59,10 +59,10 @@ class TtsEngineSherpa(
     // Override cho bench A/B (TtsDeviceBench): null = mặc định production.
     private val numThreadsOverride: Int? = null,
     private val providerOverride: String? = null,
-    private val firstMaxOverride: Int? = null,
 ) : TtsEngine {
 
     private val engines = ConcurrentHashMap<Lang, OfflineTts>()
+    private val warmedVoices = ConcurrentHashMap.newKeySet<Lang>()
     private val loadMs = ConcurrentHashMap<Lang, Long>()
     private val locks = ConcurrentHashMap<Lang, Any>()
 
@@ -70,7 +70,7 @@ class TtsEngineSherpa(
     fun canWarmUp(lang: Lang): Boolean = hasRequiredAssets(ttsVoiceConfig(lang))
 
     /** Voice [lang] đã nạp engine chưa (đã warm-up). */
-    fun isWarmedUp(lang: Lang): Boolean = engines.containsKey(lang)
+    fun isWarmedUp(lang: Lang): Boolean = lang in warmedVoices
 
     private fun hasRequiredAssets(voice: TtsVoiceConfig): Boolean {
         val required = buildList {
@@ -134,15 +134,7 @@ class TtsEngineSherpa(
                     lexicon = voice.lexiconFile?.let { "$dir/$it" }.orEmpty(),
                     dataDir = voice.dataDir?.let { "$dir/$it" }.orEmpty(),
                 ),
-                // Adaptive theo số core (clamp 2..4): nhiều thread cắt synth time,
-                // nhưng máy ít core đặt cao gây tranh chấp.
-                // A/B emulator x86_64 (2026-06, TtsDeviceBench, 130 câu): TTFA ~102-141ms
-                // mọi config {2,4}x{xnnpack,cpu} (nhiễu); synth medium t4 thắng t2
-                // (~594-605ms vs 711-901ms) -> giữ adaptive + xnnpack. ĐO LẠI trên ARM
-                // thật trước khi đổi (XNNPACK chỉ thật sự khác biệt trên NEON).
-                numThreads = numThreadsOverride
-                    ?: Runtime.getRuntime().availableProcessors().coerceIn(2, 4),
-                // ARM: thử xnnpack (NEON) cho nhanh; fallback cpu trong buildEngine().
+                numThreads = numThreadsOverride ?: InferenceThreadPolicy.tts,
                 provider = provider,
             ),
             ruleFsts = voice.ruleFstFiles.joinToString(",") { "$dir/$it" },
@@ -174,9 +166,9 @@ class TtsEngineSherpa(
         }
     }
 
-    /** Thử provider nhanh (xnnpack) trước; init lỗi -> fallback cpu. Override -> dùng thẳng. */
+    /** EN thử xnnpack; VI/ZH dùng CPU vì các voice này từng native-abort trong provider init. */
     private fun buildEngine(lang: Lang): OfflineTts {
-        val preferred = providerOverride ?: "xnnpack"
+        val preferred = providerOverride ?: if (lang == Lang.EN) "xnnpack" else "cpu"
         if (preferred != "cpu") {
             runCatching { OfflineTts(config = configFor(lang, preferred)) }
                 .onSuccess { Log.i("TtsMetrics", "engine $lang provider=$preferred"); return it }
@@ -198,6 +190,7 @@ class TtsEngineSherpa(
                     runCatching { engine.release() }
                         .onFailure { Log.w("TtsMetrics", "release $lang failed: ${it.message}") }
                 }
+                warmedVoices.remove(lang)
                 loadMs.remove(lang)
             }
             locks.remove(lang)
@@ -226,67 +219,40 @@ class TtsEngineSherpa(
     }
 
     /**
-     * TTS streaming: tách text thành segment (segment đầu NGẮN -> TTFA thấp) rồi synth
-     * lần lượt, đẩy chunk ra onChunk(samples, sampleRate) ngay khi sinh. onChunk chỉ nên
-     * enqueue (non-blocking) để synth segment sau chạy chồng playback segment trước.
-     * firstAudioMs = TTFA user-perceived: từ lúc CÓ TEXT (gồm segment + synth)
-     * tới chunk đầu — KHÔNG tính thời gian nạp model (cold-start đo riêng modelLoadMs).
+     * TTS streaming: truyền toàn bộ text vào generateWithCallback, sherpa-onnx/VITS
+     * sẽ emit chunk theo câu tự nhiên. onChunk(samples, sampleRate) được gọi ngay khi
+     * sinh được mỗi chunk — playback segment trước chồng synth segment sau.
+     * firstAudioMs = TTFA user-perceived: từ lúc CÓ TEXT tới chunk đầu.
      */
     override fun synthesizeStreaming(
         text: String,
         lang: Lang,
         onChunk: (FloatArray, Int) -> Unit,
     ): StreamMetrics {
-        val tts = ttsFor(lang)          // copy + init xảy ra ở đây, ngoài phép đo
+        val tts = ttsFor(lang)
         val sampleRate = tts.sampleRate()
         val start = System.nanoTime()
-        val sentences = TextSegmenter.splitSentences(text)
-        var normFirstMs = 0L
         var firstAudioNs = 0L
         var prevChunkNs = 0L
         var gapSumNs = 0L
         var gapMaxNs = 0L
         var chunks = 0
-        var segCount = 0
         var totalSamples = 0L
-        val segMs = ArrayList<Long>()
-        for ((i, sentence) in sentences.withIndex()) {
-            // VI: cắt CHỈ theo dấu (space VI nằm giữa âm tiết -> cắt space xé từ ghép như
-            // "chuyên gia", phá ngữ điệu). Dựa vào dấu câu do punc model thêm trước MT.
-            val marksOnly = lang == Lang.VI
-            // Câu đầu: segment đầu ngắn (mua TTFA). Câu sau: chỉ gói theo REST_MAX.
-            val segments = if (i == 0) {
-                firstMaxOverride
-                    ?.let { TextSegmenter.segment(sentence, firstMax = it, marksOnly = marksOnly) }
-                    ?: TextSegmenter.segment(sentence, marksOnly = marksOnly)
-            } else {
-                TextSegmenter.segment(sentence, firstMax = TextSegmenter.REST_MAX, marksOnly = marksOnly)
-            }
-            segCount += segments.size
-            for (seg in segments) {
-                val segStartNs = System.nanoTime()
-                synchronized(lockFor(lang)) {
-                    tts.generateWithCallback(text = seg, sid = 0, speed = 1.0f) { samples ->
-                        val now = System.nanoTime()
-                        if (firstAudioNs == 0L) firstAudioNs = now
-                        // Gap giữa 2 chunk liên tiếp phía synth (gap > audio chunk trước -> dễ underrun).
-                        if (prevChunkNs != 0L) {
-                            val gap = now - prevChunkNs
-                            gapSumNs += gap
-                            if (gap > gapMaxNs) gapMaxNs = gap
-                        }
-                        prevChunkNs = now
-                        chunks++
-                        totalSamples += samples.size
-                        // KHÔNG để exception thoát ra: callback chạy trong JNI, exception lọt
-                        // qua biên JNI sẽ làm abort process. Nhưng phải LOG — nuốt im lặng
-                        // làm bug sink (player) tàng hình.
-                        runCatching { onChunk(samples, sampleRate) }
-                            .onFailure { Log.w("TtsMetrics", "onChunk ném exception (đã nuốt): ${it.message}") }
-                        1 // 1 = tiếp tục sinh
-                    }
+        synchronized(lockFor(lang)) {
+            tts.generateWithCallback(text = text, sid = 0, speed = 1.0f) { samples ->
+                val now = System.nanoTime()
+                if (firstAudioNs == 0L) firstAudioNs = now
+                if (prevChunkNs != 0L) {
+                    val gap = now - prevChunkNs
+                    gapSumNs += gap
+                    if (gap > gapMaxNs) gapMaxNs = gap
                 }
-                segMs.add((System.nanoTime() - segStartNs) / 1_000_000)
+                prevChunkNs = now
+                chunks++
+                totalSamples += samples.size
+                runCatching { onChunk(samples, sampleRate) }
+                    .onFailure { Log.w("TtsMetrics", "onChunk ném exception (đã nuốt): ${it.message}") }
+                1
             }
         }
         val endNs = System.nanoTime()
@@ -296,19 +262,16 @@ class TtsEngineSherpa(
         val gapCount = chunks - 1
         val meanChunkGapMs = if (gapCount > 0) gapSumNs / gapCount / 1_000_000 else 0L
         val maxChunkGapMs = gapMaxNs / 1_000_000
-        // onChunk non-blocking -> total ~= norm + synth thuần (hết nhiễu playback).
         val rtf = if (audioMs > 0) totalMs.toFloat() / audioMs else 0f
         Log.i(
             "TtsMetrics",
-            "lang=$lang ttfa=${firstAudioMs}ms normFirst=${normFirstMs}ms " +
-                "total=${totalMs}ms audio=${audioMs}ms rtf=${"%.2f".format(rtf)} " +
-                "chunks=$chunks gapMean=${meanChunkGapMs}ms gapMax=${maxChunkGapMs}ms " +
-                "segMs=${segMs.joinToString(",", "[", "]")} segments=$segCount " +
-                "sentences=${sentences.size} sr=$sampleRate chars=${text.length}",
+            "lang=$lang ttfa=${firstAudioMs}ms total=${totalMs}ms audio=${audioMs}ms " +
+                "rtf=${"%.2f".format(rtf)} chunks=$chunks gapMean=${meanChunkGapMs}ms " +
+                "gapMax=${maxChunkGapMs}ms sr=$sampleRate chars=${text.length}",
         )
         return StreamMetrics(
             firstAudioMs, totalMs, audioMs, sampleRate, chunks,
-            normFirstMs, meanChunkGapMs, maxChunkGapMs,
+            normMs = 0, meanChunkGapMs, maxChunkGapMs,
         )
     }
 
@@ -320,10 +283,9 @@ class TtsEngineSherpa(
      */
     fun warmUp(lang: Lang) {
         val tts = ttsFor(lang)
-        runCatching {
-            synchronized(lockFor(lang)) {
-                tts.generate(text = ttsVoiceConfig(lang).warmUpText, sid = 0, speed = 1.0f)
-            }
+        synchronized(lockFor(lang)) {
+            tts.generate(text = ttsVoiceConfig(lang).warmUpText, sid = 0, speed = 1.0f)
         }
+        warmedVoices += lang
     }
 }

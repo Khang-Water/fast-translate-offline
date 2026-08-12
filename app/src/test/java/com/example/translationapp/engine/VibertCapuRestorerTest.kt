@@ -62,4 +62,18 @@ class VibertCapuRestorerTest {
         val labels = listOf(CAP, KEEP, CAP, CAP)
         assertEquals("Tôi ở Hà Nội", apply(words, labels))
     }
+
+    @Test
+    fun mergesSpaceAndAppliesVerbFormVocabulary() {
+        val forms = mapOf("không:VB_VBN" to "0", "bờ:VB_VBC" to "B")
+        assertEquals(
+            "wifi 0 B",
+            VibertCapuRestorer.applyLabels(
+                listOf("wi", "fi", "không", "bờ"),
+                listOf("\$MERGE_SPACE", KEEP, "\$TRANSFORM_VERB_VB_VBN", "\$TRANSFORM_VERB_VB_VBC"),
+                applyPunctuation = true,
+                verbForms = forms,
+            ),
+        )
+    }
 }

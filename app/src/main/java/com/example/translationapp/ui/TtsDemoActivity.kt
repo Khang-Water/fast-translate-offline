@@ -12,6 +12,7 @@ import com.example.translationapp.databinding.ActivityTtsDemoBinding
 import com.example.translationapp.engine.Lang
 import com.example.translationapp.engine.StreamMetrics
 import com.example.translationapp.engine.TtsEngineSherpa
+import com.example.translationapp.engine.VietnameseTtsNormalizer
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -59,12 +60,13 @@ class TtsDemoActivity : AppCompatActivity() {
  }
 
  private fun speak() {
-        val text = binding.inputText.text?.toString()?.trim().orEmpty()
-        if (text.isEmpty()) {
+        val rawText = binding.inputText.text?.toString()?.trim().orEmpty()
+        if (rawText.isEmpty()) {
             toast(getString(R.string.tts_empty_input))
             return
         }
         val lang = currentLang()
+        val text = if (lang == Lang.VI) VietnameseTtsNormalizer.normalize(rawText) else rawText
         binding.btnSpeak.isEnabled = false
         binding.metricsText.text = getString(R.string.tts_loading)
 

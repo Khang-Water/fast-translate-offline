@@ -7,7 +7,18 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.os.Build
 import android.util.Log
+
+internal fun isBluetoothHeadsetMicType(type: Int): Boolean =
+    type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || type == AudioDeviceInfo.TYPE_BLE_HEADSET
+
+internal fun isHeadsetMicInputType(type: Int): Boolean = when (type) {
+    AudioDeviceInfo.TYPE_WIRED_HEADSET,
+    AudioDeviceInfo.TYPE_USB_HEADSET,
+    AudioDeviceInfo.TYPE_USB_DEVICE -> true
+    else -> isBluetoothHeadsetMicType(type)
+}
 
 class AudioRecorder(
     private val context: Context? = null,
@@ -16,6 +27,8 @@ class AudioRecorder(
 
     private var record: AudioRecord? = null
     @Volatile private var recording = false
+    private var bluetoothRouteActive = false
+    private var previousAudioMode: Int? = null
 
     private val minBuf: Int = AudioRecord.getMinBufferSize(
         sampleRate,
@@ -72,11 +85,19 @@ class AudioRecorder(
     /** Start the mic. Cheap once [prepare] has run; safe to call off the UI thread. */
     @SuppressLint("MissingPermission")
     fun start() {
+        routeBluetoothInput()
         prepare()
         val audioRecord = record ?: error("AudioRecord not prepared")
+        val preferredInput = preferredInputDevice()
+        val accepted = audioRecord.setPreferredDevice(preferredInput)
+        Log.i(
+            "AudioRecorder",
+            "setPreferredDevice ${preferredInput?.describe() ?: "default"} accepted=$accepted",
+        )
         runCatching { audioRecord.startRecording() }
             .onFailure {
                 recording = false
+                clearBluetoothInputRoute()
                 throw it
             }
         val routed = audioRecord.routedDevice
@@ -97,6 +118,7 @@ class AudioRecorder(
             release()
         }
         record = null
+        clearBluetoothInputRoute()
     }
 
     fun readUntilStopped(): ShortArray {
@@ -138,6 +160,7 @@ class AudioRecorder(
                     if (recordingState == AudioRecord.RECORDSTATE_RECORDING) stop()
                 }.onFailure { Log.w("AudioRecorder", "stop failed", it) }
             }
+            clearBluetoothInputRoute()
         }
         Log.d("AudioRecorder", "captured ${out.size} samples")
         return out.toShortArray()
@@ -147,17 +170,20 @@ class AudioRecorder(
         // Drain a small tail after button release so final phonemes are not clipped.
         // readChunkSamples is 50 ms at 16 kHz, so 4 reads adds at most about 200 ms.
         const val STOP_DRAIN_READS_AFTER_REQUEST_STOP = 4
+        const val BLUETOOTH_ROUTE_TIMEOUT_MS = 1_500L
     }
 
     private fun preferredInputDevice(): AudioDeviceInfo? {
         val manager = context?.getSystemService(AudioManager::class.java) ?: return null
         val inputs = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.isSource }
-        val preferred = inputs.firstOrNull {
-            it.type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
-                it.type == AudioDeviceInfo.TYPE_USB_HEADSET ||
-                it.type == AudioDeviceInfo.TYPE_USB_DEVICE ||
-                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
-        }
+        val preferredTypes = listOf(
+            AudioDeviceInfo.TYPE_WIRED_HEADSET,
+            AudioDeviceInfo.TYPE_USB_HEADSET,
+            AudioDeviceInfo.TYPE_USB_DEVICE,
+            AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+            AudioDeviceInfo.TYPE_BLE_HEADSET,
+        )
+        val preferred = preferredTypes.firstNotNullOfOrNull { type -> inputs.firstOrNull { it.type == type } }
         Log.i(
             "AudioRecorder",
             "availableInputs=${inputs.joinToString { it.describe() }} preferred=${preferred?.describe()}",
@@ -165,5 +191,102 @@ class AudioRecorder(
         return preferred
     }
 
+    @Suppress("DEPRECATION")
+    @SuppressLint("MissingPermission")
+    private fun routeBluetoothInput() {
+        if (bluetoothRouteActive) return
+        val manager = context?.getSystemService(AudioManager::class.java) ?: return
+        val inputs = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.isSource }
+        if (inputs.any { isHeadsetMicInputType(it.type) && !isBluetoothHeadsetMicType(it.type) }) return
+
+        runCatching { routeBluetoothInput(manager, inputs) }
+            .onFailure {
+                bluetoothRouteActive = false
+                runCatching { restoreAudioMode(manager) }
+                Log.w("AudioRecorder", "Bluetooth input routing failed; using default mic", it)
+            }
+    }
+
+    @Suppress("DEPRECATION")
+    @SuppressLint("MissingPermission")
+    private fun routeBluetoothInput(manager: AudioManager, inputs: List<AudioDeviceInfo>) {
+        previousAudioMode = manager.mode
+        manager.mode = AudioManager.MODE_IN_COMMUNICATION
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val device = manager.availableCommunicationDevices.firstOrNull {
+                isBluetoothHeadsetMicType(it.type)
+            } ?: run {
+                restoreAudioMode(manager)
+                return
+            }
+            val accepted = manager.setCommunicationDevice(device)
+            if (accepted) {
+                val deadline = System.currentTimeMillis() + BLUETOOTH_ROUTE_TIMEOUT_MS
+                while (
+                    manager.communicationDevice?.id != device.id &&
+                    System.currentTimeMillis() < deadline
+                ) Thread.sleep(25)
+            }
+            bluetoothRouteActive = accepted && manager.communicationDevice?.id == device.id
+            Log.i("AudioRecorder", "setCommunicationDevice ${device?.describe()} active=$bluetoothRouteActive")
+            if (!bluetoothRouteActive) {
+                runCatching { manager.clearCommunicationDevice() }
+                restoreAudioMode(manager)
+            }
+            return
+        }
+
+        val bluetoothConnected = manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any {
+            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+        } || inputs.any { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO }
+        if (!bluetoothConnected || !manager.isBluetoothScoAvailableOffCall) {
+            restoreAudioMode(manager)
+            return
+        }
+        manager.startBluetoothSco()
+        manager.isBluetoothScoOn = true
+        // ponytail: chờ SCO tối đa 1.5 giây; thay bằng AudioDeviceCallback khi cần phản hồi tức thời.
+        val deadline = System.currentTimeMillis() + BLUETOOTH_ROUTE_TIMEOUT_MS
+        while (
+            manager.getDevices(AudioManager.GET_DEVICES_INPUTS).none {
+                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+            } && System.currentTimeMillis() < deadline
+        ) Thread.sleep(25)
+        bluetoothRouteActive = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).any {
+            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+        }
+        Log.i("AudioRecorder", "legacy Bluetooth SCO active=$bluetoothRouteActive")
+        if (!bluetoothRouteActive) {
+            runCatching { manager.stopBluetoothSco() }
+            restoreAudioMode(manager)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun clearBluetoothInputRoute() {
+        if (!bluetoothRouteActive) return
+        val manager = context?.getSystemService(AudioManager::class.java) ?: return
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                manager.clearCommunicationDevice()
+            } else {
+                manager.isBluetoothScoOn = false
+                manager.stopBluetoothSco()
+            }
+        }.onFailure {
+            Log.w("AudioRecorder", "Cannot clear Bluetooth input route", it)
+        }
+        bluetoothRouteActive = false
+        runCatching { restoreAudioMode(manager) }
+        Log.i("AudioRecorder", "Bluetooth input route cleared")
+    }
+
+    private fun restoreAudioMode(manager: AudioManager) {
+        manager.mode = previousAudioMode ?: AudioManager.MODE_NORMAL
+        previousAudioMode = null
+    }
+
     private fun AudioDeviceInfo.describe(): String = "$type:${productName ?: "unknown"}"
+
 }

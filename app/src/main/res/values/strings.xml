@@ -7,6 +7,7 @@
     <string name="listening">Đang nghe...</string>
     <string name="processing">Đang xử lý...</string>
     <string name="mic_permission_required">Cần quyền micro để dịch giọng nói.</string>
+    <string name="bluetooth_mic_permission_denied">Không có quyền thiết bị ở gần; app sẽ dùng mic điện thoại.</string>
     <string name="tab_voice">Giọng nói</string>
     <string name="tab_text">Văn bản</string>
 
@@ -58,6 +59,8 @@
     <string name="pick_language">Chọn ngôn ngữ nói</string>
     <string name="pick_target_language">Chọn ngôn ngữ đích</string>
     <string name="placeholder_flow_notice">Flow này đang dùng phần mô phỏng cho bước chưa có model thật.</string>
+    <string name="swap_not_ready">Chưa thể đổi chiều trực tiếp.</string>
+    <string name="reverse_loading">Chiều dịch ngược vẫn đang tải.</string>
     <string name="asr_empty_transcript">ASR chưa nhận được nội dung rõ ràng. Hãy thử nói gần mic hơn hoặc đổi input mic.</string>
     <string name="pipeline_error">Lỗi xử lý: %s</string>
 
@@ -69,6 +72,9 @@
     <string name="loading_tts">Voice Synthesis (TTS)</string>
     <string name="loading_vad">Semantic Turn Detector (VAD)</string>
     <string name="loading_changing_language">Đang chuyển đổi ngôn ngữ...</string>
+    <string name="model_load_failed_title">Không thể tải đủ model</string>
+    <string name="model_load_failed_unknown">Một hoặc nhiều model chưa sẵn sàng.</string>
+    <string name="retry">Thử lại</string>
 
     <!-- Debug console -->
     <string name="debug_title">Debug Console</string>
@@ -77,4 +83,80 @@
     <string name="debug_no_turns">No turns yet. Speak to populate.</string>
     <string name="debug_clear">Clear</string>
     <string name="debug_share">Share</string>
+
+    <string name="site_title">Phiên công trường</string>
+    <string name="site_worker_title">Liên lạc công trường</string>
+    <string name="site_not_connected_title">Chưa tham gia phiên</string>
+    <string name="site_searching_title">Đang tìm phiên ở gần</string>
+    <string name="site_connected_title">Đã kết nối</string>
+    <string name="site_hosting_title">Đang tạo phiên</string>
+    <string name="site_join_heading">Tham gia phiên làm việc</string>
+    <string name="site_join_description">Kết nối trực tiếp với điện thoại điều phối. Không cần Internet.</string>
+    <string name="site_join_action">Tham gia phiên</string>
+    <string name="site_host_action">Tạo phiên mới</string>
+    <string name="site_join_dialog_title">Thông tin tham gia</string>
+    <string name="site_create_dialog_title">Tạo phiên công trường</string>
+    <string name="site_start_search">Bắt đầu tìm</string>
+    <string name="site_choose_session">Chọn phiên ở gần</string>
+    <string name="site_choose_session_description">Chỉ chọn phiên có tên bạn nhận biết. Sau đó so mã xác thực trên hai thiết bị.</string>
+    <string name="site_tap_session_hint">Chạm tên phiên để kết nối, rồi so mã trên hai thiết bị.</string>
+    <string name="site_searching_hint">Đang quét Bluetooth và Wi‑Fi Direct…</string>
+    <string name="site_leave">Rời phiên</string>
+    <string name="site_session_info">Thông tin phiên</string>
+    <string name="site_participant_count">Thành viên (%1$d)</string>
+    <string name="site_floor_request_count">Hàng chờ (%1$d)</string>
+    <string name="site_role_host">Vai trò: Điều phối viên</string>
+    <string name="site_role_worker">Vai trò: Người tham gia</string>
+    <string name="site_no_participants">Chưa có thiết bị nào khác kết nối.</string>
+    <string name="site_waiting_floor_entry">Đang chờ: %1$s · %2$s</string>
+    <string name="site_my_language">Ngôn ngữ của tôi</string>
+    <string name="site_my_language_button">Ngôn ngữ của tôi: %1$s</string>
+    <string name="site_my_language_explanation">Chọn một lần. App nghe bạn nói, hiển thị và đọc bản dịch bằng ngôn ngữ này.</string>
+    <string name="site_choose_my_language">Chọn ngôn ngữ của bạn</string>
+    <string name="site_speak_hint">Giữ nút để nói. Nếu kênh bận, bạn tự được xếp hàng.</string>
+    <string name="site_floor_granted_hint">Micro đã mở. Nói và thả nút để gửi.</string>
+    <string name="site_floor_busy_hint">Một người khác đang nói. Bạn có thể xếp hàng chờ.</string>
+    <string name="site_floor_waiting">Đang chờ tới lượt…</string>
+    <string name="site_smart_lock_hold">Giữ để nói</string>
+    <string name="site_smart_lock_queue">Giữ để xếp hàng nói</string>
+    <string name="site_smart_lock_waiting">Đang chờ kênh…</string>
+    <string name="site_smart_lock_hint">Giữ nút. Hệ thống tự khóa kênh khi rảnh.</string>
+    <string name="site_smart_lock_wait_hint">Tiếp tục giữ. Hệ thống sẽ tự mở micro khi tới lượt.</string>
+    <string name="site_models_warming">Đang chuẩn bị model ASR, dịch và giọng đọc…</string>
+    <string name="site_models_warming_short">Đang chuẩn bị…</string>
+    <string name="site_asr_warmup_failed">Không thể chuẩn bị model nhận dạng giọng nói.</string>
+    <string name="site_model_warmup_failed">Không thể chuẩn bị model dịch hoặc giọng đọc.</string>
+    <string name="site_releasing_main_models">Đang giải phóng model phiên dịch trước khi vào phiên công trường…</string>
+    <string name="site_session_still_active">Phiên công trường còn hoạt động. Dừng phiên trước khi dùng phiên dịch trực tiếp.</string>
+    <string name="site_ptt_recording">Đang nói… Thả để gửi</string>
+    <string name="site_latest_message">Nội dung gần nhất</string>
+    <string name="site_participants">Người tham gia</string>
+    <string name="site_headset_ready">Mic tai nghe sẵn sàng</string>
+    <string name="site_headset_missing">Đang dùng mic điện thoại</string>
+    <string name="site_peer_connected">Đã kết nối</string>
+    <string name="site_peer_disconnected">Mất kết nối</string>
+    <string name="site_status_ready">Sẵn sàng nhận và gửi bản dịch.</string>
+    <string name="site_status_connected">Kết nối thành công.</string>
+    <string name="site_status_authenticating">Đang xác thực thiết bị. Hãy so mã trên hai màn hình.</string>
+    <string name="site_status_hosting">Phiên đang mở và chờ người tham gia.</string>
+    <string name="site_status_playing">Đang phát bản dịch mới.</string>
+    <string name="site_status_sent">Đã gửi nội dung tới nhóm.</string>
+    <string name="site_status_reconnecting">Mất kết nối. Đang thử kết nối lại…</string>
+    <string name="site_session_name">Tên phiên</string>
+    <string name="site_display_name">Tên hiển thị</string>
+    <string name="site_host">Tạo phiên</string>
+    <string name="site_stop">Dừng phiên</string>
+    <string name="site_floor_requests">Hàng chờ nói</string>
+    <string name="site_hold_to_talk">Giữ để nói</string>
+    <string name="site_safety">Kênh an toàn đã kiểm định</string>
+    <string name="site_safety_actions">Lệnh an toàn</string>
+    <string name="site_safety_hold_hint">Để tránh chạm nhầm, giữ nút lệnh trong 1 giây để gửi.</string>
+    <string name="site_safety_unapproved">Chưa có catalog lệnh an toàn được người phụ trách ký duyệt. App sẽ không tự tạo lệnh an toàn.</string>
+    <string name="site_acknowledge">TÔI ĐÃ NGHE VÀ HIỂU</string>
+    <string name="site_permission_required">Cần quyền micro và thiết bị ở gần để tham gia phiên.</string>
+    <string name="site_not_connected">Chưa kết nối tới phiên.</string>
+    <string name="site_auth_title">Xác thực thiết bị</string>
+    <string name="site_auth_message">So mã này trên cả hai điện thoại: %1$s\nThiết bị: %2$s</string>
+    <string name="site_idle">Sẵn sàng</string>
+    <string name="site_default_name">Site A</string>
 </resources>

@@ -1,7 +1,11 @@
+import groovy.json.JsonSlurper
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 }
+
+val siteEmulatorAbi = providers.gradleProperty("siteEmulatorAbi").isPresent
 
 android {
     namespace = "com.example.translationapp"
@@ -21,13 +25,15 @@ android {
         // native libs from sherpa-onnx, ~107MB of .so off the APK. Virtually all real devices
         // running this app are arm64-v8a.
         ndk {
-            abiFilters += "arm64-v8a"
+            abiFilters += if (siteEmulatorAbi) "x86_64" else "arm64-v8a"
         }
 
-        externalNativeBuild {
-            cmake {
-                arguments += listOf("-DANDROID_STL=c++_shared")
-                cppFlags += listOf("-std=c++17", "-fexceptions", "-frtti")
+        if (!siteEmulatorAbi) {
+            externalNativeBuild {
+                cmake {
+                    arguments += listOf("-DANDROID_STL=c++_shared")
+                    cppFlags += listOf("-std=c++17", "-fexceptions", "-frtti")
+                }
             }
         }
 
@@ -73,10 +79,12 @@ android {
             pickFirsts += "**/libonnxruntime.so"
         }
     }
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
+    if (!siteEmulatorAbi) {
+        externalNativeBuild {
+            cmake {
+                path = file("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
+            }
         }
     }
 }
@@ -101,8 +109,10 @@ dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.aar"))))
 
     implementation(libs.onnxruntime.android)
+    implementation(libs.play.services.nearby)
 
     testImplementation(libs.junit)
+    testImplementation(libs.json)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
@@ -112,18 +122,22 @@ val requiredRuntimeAssets = listOf(
     "src/main/assets/models/mt/en_vi/encoder_model.onnx",
     "src/main/assets/models/mt/en_vi/decoder_model.onnx",
     "src/main/assets/models/mt/en_vi/vocab.json",
+    "src/main/assets/models/mt/en_vi/source_spm.tsv",
     "src/main/assets/models/mt/en_vi/config.json",
     "src/main/assets/models/mt/vi_en/encoder_model.onnx",
     "src/main/assets/models/mt/vi_en/decoder_model.onnx",
     "src/main/assets/models/mt/vi_en/vocab.json",
+    "src/main/assets/models/mt/vi_en/source_spm.tsv",
     "src/main/assets/models/mt/vi_en/config.json",
     "src/main/assets/models/mt/en_zh/encoder_model.onnx",
     "src/main/assets/models/mt/en_zh/decoder_model.onnx",
     "src/main/assets/models/mt/en_zh/vocab.json",
+    "src/main/assets/models/mt/en_zh/source_spm.tsv",
     "src/main/assets/models/mt/en_zh/config.json",
     "src/main/assets/models/mt/zh_en/encoder_model.onnx",
     "src/main/assets/models/mt/zh_en/decoder_model.onnx",
     "src/main/assets/models/mt/zh_en/vocab.json",
+    "src/main/assets/models/mt/zh_en/source_spm.tsv",
     "src/main/assets/models/mt/zh_en/config.json",
     "src/main/assets/models/tts/en/en_US-amy-medium.onnx",
     "src/main/assets/models/tts/en/tokens.txt",
@@ -152,10 +166,23 @@ val requiredRuntimeAssets = listOf(
     "src/main/assets/models/asr_streaming/zh/tokens.txt",
     "src/main/assets/models/asr_streaming/zh/bpe.model",
     "src/main/assets/models/asr_streaming/zh/test_wavs/DEV_T0000000000.wav",
-    // NOTE: turn_detector/vi/* (semantic VAD) is intentionally NOT listed here. It is an
-    // optional enhancement — NamoTurnDetector is failure-safe and falls back to silence
-    // rules when the model is absent, so a missing model must not fail the build. Fetch it
-    // with scripts/setup-turn-detector.sh to enable VI semantic turn detection.
+    "src/main/assets/models/turn_detector/vi/model_int8.onnx",
+    "src/main/assets/models/turn_detector/vi/vocab.txt",
+    "src/main/assets/models/turn_detector/vi/tokenizer_config.json",
+    "src/main/assets/models/turn_detector/en/model_int8.onnx",
+    "src/main/assets/models/turn_detector/en/vocab.txt",
+    "src/main/assets/models/turn_detector/en/tokenizer_config.json",
+    "src/main/assets/models/turn_detector/zh/model_int8.onnx",
+    "src/main/assets/models/turn_detector/zh/vocab.txt",
+    "src/main/assets/models/turn_detector/zh/tokenizer_config.json",
+    "src/main/assets/models/punctuation/vi/vibert-capu.int8.onnx",
+    "src/main/assets/models/punctuation/vi/vocab.txt",
+    "src/main/assets/models/punctuation/vi/labels.txt",
+    "src/main/assets/models/punctuation/vi/verb-form-vocab.txt",
+    "src/main/assets/models/norm/vi-spoken/encoder.onnx",
+    "src/main/assets/models/norm/vi-spoken/decoder.onnx",
+    "src/main/assets/models/norm/vi-spoken/spm_vocab.tsv",
+    "src/main/assets/models/norm/vi-spoken/config.json",
 )
 
 tasks.register("verifyRuntimeAssets") {
@@ -165,12 +192,17 @@ tasks.register("verifyRuntimeAssets") {
     doLast {
         val missing = requiredRuntimeAssets
             .map { layout.projectDirectory.file(it).asFile }
-            .filterNot { it.exists() }
+            .filterNot { file ->
+                file.exists() && (file.extension != "wav" ||
+                    (file.length() >= 44 && file.inputStream().use {
+                        String(it.readNBytes(4), Charsets.US_ASCII) == "RIFF"
+                    }))
+            }
 
         if (missing.isNotEmpty()) {
             throw GradleException(
                 buildString {
-                    appendLine("Missing local runtime assets required to run the offline app:")
+                    appendLine("Missing or invalid local runtime assets required to run the offline app:")
                     missing.forEach { appendLine(" - ${it.relativeTo(projectDir).invariantSeparatorsPath}") }
                     appendLine()
                     appendLine("Run this once after cloning or pulling model changes:")
@@ -180,8 +212,41 @@ tasks.register("verifyRuntimeAssets") {
                     appendLine("  bash scripts/setup-libs.sh")
                     appendLine("  bash scripts/setup-models.sh")
                     appendLine("  bash scripts/setup-asr-models.sh")
+                    appendLine("  bash scripts/setup-turn-detector.sh")
+                    appendLine("  bash scripts/setup-capu.sh")
+                    appendLine("  bash scripts/setup-spoken-norm.sh")
                 },
             )
+        }
+
+        val safetyCatalogFile = layout.projectDirectory
+            .file("src/main/assets/site/safety_phrases.json").asFile
+        val safetyCatalog = JsonSlurper().parse(safetyCatalogFile) as Map<*, *>
+        check((safetyCatalog["version"] as Number).toInt() == 1) {
+            "Unsupported safety catalog version"
+        }
+        val approvedBy = safetyCatalog["approvedBy"]?.toString()?.trim().orEmpty()
+        val phrases = safetyCatalog["phrases"] as? List<*> ?: emptyList<Any>()
+        if (approvedBy.isNotEmpty()) {
+            check(phrases.isNotEmpty()) { "Approved safety catalog must contain phrases" }
+            val ids = mutableSetOf<String>()
+            phrases.forEach { raw ->
+                val phrase = raw as? Map<*, *> ?: error("Invalid safety phrase entry")
+                val id = phrase["id"]?.toString()?.trim().orEmpty()
+                check(id.isNotEmpty() && ids.add(id)) { "Blank or duplicate safety phrase id: $id" }
+                val text = phrase["text"] as? Map<*, *> ?: error("Safety phrase $id missing text")
+                val audio = phrase["audio"] as? Map<*, *> ?: error("Safety phrase $id missing audio")
+                listOf("EN", "VI", "ZH").forEach { lang ->
+                    check(text[lang]?.toString()?.trim()?.isNotEmpty() == true) {
+                        "Safety phrase $id missing $lang text"
+                    }
+                    val asset = audio[lang]?.toString()?.trim().orEmpty()
+                    check(asset.isNotEmpty()) { "Safety phrase $id missing $lang audio path" }
+                    check(layout.projectDirectory.file("src/main/assets/$asset").asFile.isFile) {
+                        "Safety phrase $id missing approved audio asset: $asset"
+                    }
+                }
+            }
         }
     }
 }

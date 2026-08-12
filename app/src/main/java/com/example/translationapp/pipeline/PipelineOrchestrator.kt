@@ -7,8 +7,10 @@ import com.example.translationapp.engine.Lang
 import com.example.translationapp.engine.SupportedFlow
 import com.example.translationapp.engine.Translator
 import com.example.translationapp.engine.TtsEngine
+import com.example.translationapp.engine.VietnameseTtsNormalizer
 import com.example.translationapp.feature_asr.runtime.RuntimeStats
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 
 data class TurnResult(
@@ -57,10 +59,91 @@ class PipelineOrchestrator(
     private val tts: TtsEngine,
     private val sink: AudioSink,
     private val shouldSynthesizeTts: (SupportedFlow) -> Boolean = { true },
-    /** Neural VI inverse-text-normalizer. When null (or not ready), the rule-based
-     *  [MtInputNormalizer] VI path is used. normalize() itself falls back on error. */
     private val spokenNorm: com.example.translationapp.engine.SpokenNormVi? = null,
 ) {
+    suspend fun runParallel(pcm: ShortArray, sampleRate: Int, flow: SupportedFlow): TurnResult =
+        withContext(Dispatchers.Default) {
+            val asrResult = if (flow.usesPlaceholderAsr) {
+                placeholderAsr(flow)
+            } else {
+                requireNotNull(asr) { "ASR engine is required for raw PCM pipeline" }
+                    .transcribe(pcm, sampleRate, flow.src)
+            }
+            runFromAsrParallel(asrResult, flow)
+        }
+
+    private suspend fun runFromAsrParallel(asrResult: AsrResult, flow: SupportedFlow): TurnResult =
+        withContext(Dispatchers.Default) {
+            val useSpokenNorm = flow.src == Lang.VI && spokenNorm != null
+            val normStart = System.nanoTime()
+            val normalizedSrcText =
+                if (useSpokenNorm) spokenNorm!!.normalize(asrResult.text)
+                else MtInputNormalizer.normalizeForMt(asrResult.text, flow.src)
+            val spokenNormMs = if (useSpokenNorm) (System.nanoTime() - normStart) / 1_000_000 else 0L
+            Log.i(
+                "Metrics",
+                "MT input normalize ${flow.src}->${flow.tgt}: raw=${asrResult.text} normalized=$normalizedSrcText",
+            )
+
+            val mtDeferred = async { mt.translate(normalizedSrcText, flow.src, flow.tgt) }
+
+            if (shouldSynthesizeTts(flow)) {
+                async { tts.synthesize("", flow.tgt) }
+            }
+
+            val mtResult = mtDeferred.await()
+
+            val ttsNormStart = System.nanoTime()
+            val ttsInput =
+                if (flow.tgt == Lang.VI) VietnameseTtsNormalizer.normalize(mtResult.text)
+                else mtResult.text
+            val ttsInputNormMs = (System.nanoTime() - ttsNormStart) / 1_000_000
+
+            var ttsMs = 0L
+            var ttfaMs = 0L
+            var ttsNormMs = ttsInputNormMs
+            var ttsAudioMs = 0L
+            if (shouldSynthesizeTts(flow)) {
+                var started = false
+                val ttsMetrics = try {
+                    tts.synthesizeStreaming(ttsInput, flow.tgt) { chunk, sampleRate ->
+                        if (!started) {
+                            sink.onStart(sampleRate)
+                            started = true
+                        }
+                        sink.onChunk(chunk)
+                    }.also {
+                        if (started) sink.onDone()
+                    }
+                } catch (e: Exception) {
+                    if (started) runCatching { sink.onDone() }
+                    Log.e("Pipeline", "TTS failed", e)
+                    throw e
+                }
+                ttsMs = ttsMetrics.totalMs
+                ttfaMs = ttsMetrics.firstAudioMs
+                ttsNormMs = ttsInputNormMs + ttsMetrics.normMs
+                ttsAudioMs = ttsMetrics.audioMs
+            }
+
+            TurnResult(
+                srcText = normalizedSrcText,
+                tgtText = mtResult.text,
+                src = flow.src,
+                tgt = flow.tgt,
+                asrMs = asrResult.latencyMs,
+                mtMs = mtResult.latencyMs,
+                ttsMs = ttsMs,
+                ttfaMs = ttfaMs,
+                spokenNormMs = spokenNormMs,
+                ttsNormMs = ttsNormMs,
+                ttsAudioMs = ttsAudioMs,
+                asrAudioMs = asrResult.audioMs,
+                asrFinalizeLatencyMs = asrResult.finalizeLatencyMs,
+                rawSrcText = asrResult.text,
+                ttsInputText = ttsInput,
+            )
+        }
     suspend fun run(pcm: ShortArray, sampleRate: Int, flow: SupportedFlow): TurnResult =
         withContext(Dispatchers.Default) {
             val asrResult = if (flow.usesPlaceholderAsr) {
@@ -79,27 +162,29 @@ class PipelineOrchestrator(
         }
 
     private fun runFromAsrInternal(asrResult: AsrResult, flow: SupportedFlow): TurnResult {
-        // VI source: prefer the neural spoken-norm (it self-falls-back to rules on
-        // error). EN/ZH source: rule-based MtInputNormalizer as before.
         val useSpokenNorm = flow.src == Lang.VI && spokenNorm != null
         val normStart = System.nanoTime()
         val normalizedSrcText =
             if (useSpokenNorm) spokenNorm!!.normalize(asrResult.text)
             else MtInputNormalizer.normalizeForMt(asrResult.text, flow.src)
-        // Only attribute time to the neural spoken-norm stage; the rule-based path is ~free.
         val spokenNormMs = if (useSpokenNorm) (System.nanoTime() - normStart) / 1_000_000 else 0L
         Log.i(
             "Metrics",
             "MT input normalize ${flow.src}->${flow.tgt}: raw=${asrResult.text} normalized=$normalizedSrcText",
         )
+
         val mtResult = mt.translate(normalizedSrcText, flow.src, flow.tgt)
-        // Text fed to TTS. Currently the MT output verbatim; if a TTS-side text normalizer
-        // is added, apply it here so ttsInput stays "the exact string handed to synthesis".
-        val ttsInput = mtResult.text
+        val mtEndNs = System.nanoTime()
+
+        val ttsNormStart = System.nanoTime()
+        val ttsInput =
+            if (flow.tgt == Lang.VI) VietnameseTtsNormalizer.normalize(mtResult.text)
+            else mtResult.text
+        val ttsInputNormMs = (System.nanoTime() - ttsNormStart) / 1_000_000
 
         var ttsMs = 0L
         var ttfaMs = 0L
-        var ttsNormMs = 0L
+        var ttsNormMs = ttsInputNormMs
         var ttsAudioMs = 0L
         if (shouldSynthesizeTts(flow)) {
             var started = false
@@ -120,7 +205,7 @@ class PipelineOrchestrator(
             }
             ttsMs = ttsMetrics.totalMs
             ttfaMs = ttsMetrics.firstAudioMs
-            ttsNormMs = ttsMetrics.normMs
+            ttsNormMs = ttsInputNormMs + ttsMetrics.normMs
             ttsAudioMs = ttsMetrics.audioMs
         } else {
             Log.w("Pipeline", "TTS skipped for ${flow.src}->${flow.tgt}")
@@ -153,8 +238,6 @@ class PipelineOrchestrator(
                     String.format(java.util.Locale.US, "%.2f", result.ttsRtf)
                 }) E2E=${result.totalMs}ms (${flow.src}->${flow.tgt})",
         )
-        // Per-turn native-memory dial: watch this plateau (good) vs climb (arena ratchet) across a
-        // long multi-turn session. PSS = total proportional set size; nativeHeap = ONNX/sherpa arenas.
         Log.i("MemWatch", "PSS=${RuntimeStats.currentPssMb()}MB nativeHeap=${RuntimeStats.nativeHeapMb()}MB")
         return result
     }

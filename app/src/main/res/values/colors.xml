@@ -20,4 +20,5 @@
     <color name="mic_button">#FFFFFFFF</color>
     <color name="mic_recording">#4A9EF5</color>
     <color name="divider">#1E2638</color>
+    <color name="safety_red">#C62828</color>
 </resources>

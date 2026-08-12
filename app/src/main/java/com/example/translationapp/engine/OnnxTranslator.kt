@@ -7,9 +7,7 @@ import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import com.example.translationapp.BuildConfig
 import org.json.JSONObject
-import java.io.File
 import java.nio.LongBuffer
-import java.security.MessageDigest
 
 /**
  * High-performance MT Engine using OPUS-MT (Marian) with ONNX Runtime.
@@ -21,15 +19,20 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
 
     private var env: OrtEnvironment? = null
     private val sessions = mutableMapOf<Pair<Lang, Lang>, ModelSet>()
+    private val warmedPairs = mutableSetOf<Pair<Lang, Lang>>()
     private val tokenizers = mutableMapOf<Pair<Lang, Lang>, SimpleTokenizer>()
+
+    private var decoderBuffer: LongBuffer? = null
+    private var decoderCapacity = 0
 
     @Synchronized
     fun isWarmedUp(src: Lang, tgt: Lang): Boolean {
-        val flow = SupportedFlow.from(src, tgt) ?: return false
+        if (src == tgt) return true
+        val flow = SupportedFlow.from(src, tgt) ?: return (src to tgt) in warmedPairs
         return when (flow) {
-            SupportedFlow.VI_TO_ZH -> sessions.containsKey(Lang.VI to Lang.EN) && sessions.containsKey(Lang.EN to Lang.ZH)
-            SupportedFlow.ZH_TO_VI -> sessions.containsKey(Lang.ZH to Lang.EN) && sessions.containsKey(Lang.EN to Lang.VI)
-            else -> sessions.containsKey(src to tgt)
+            SupportedFlow.VI_TO_ZH -> (Lang.VI to Lang.EN) in warmedPairs && (Lang.EN to Lang.ZH) in warmedPairs
+            SupportedFlow.ZH_TO_VI -> (Lang.ZH to Lang.EN) in warmedPairs && (Lang.EN to Lang.VI) in warmedPairs
+            else -> (src to tgt) in warmedPairs
         }
     }
 
@@ -43,11 +46,19 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
 
     private class ModelSet(
         val encoder: OrtSession,
-        val decoder: OrtSession
+        val decoder: OrtSession,
+        private val options: OrtSession.SessionOptions,
     ) : AutoCloseable {
         override fun close() {
-            encoder.close()
-            decoder.close()
+            try {
+                encoder.close()
+            } finally {
+                try {
+                    decoder.close()
+                } finally {
+                    options.close()
+                }
+            }
         }
     }
 
@@ -60,14 +71,27 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
         if (sessions.containsKey(key)) return
 
         val dir = getModelDir(src, tgt)
+        val tokenizer = SimpleTokenizer(context, dir)
         val opts = OrtSessionOptionsFactory.lowMemory()
-
-        sessions[key] = ModelSet(
-            encoder = getEnv().createSession(ensureOnDisk(dir, "encoder_model.onnx").absolutePath, opts),
-            decoder = getEnv().createSession(ensureOnDisk(dir, "decoder_model.onnx").absolutePath, opts)
-        )
-
-        tokenizers[key] = SimpleTokenizer(context, dir)
+        var encoder: OrtSession? = null
+        val models = try {
+            val loadedEncoder = getEnv().createSession(
+                OnnxAssets.ensureOnDisk(context, dir, "encoder_model.onnx").absolutePath,
+                opts,
+            )
+            encoder = loadedEncoder
+            val decoder = getEnv().createSession(
+                OnnxAssets.ensureOnDisk(context, dir, "decoder_model.onnx").absolutePath,
+                opts,
+            )
+            ModelSet(loadedEncoder, decoder, opts)
+        } catch (error: Throwable) {
+            encoder?.close()
+            opts.close()
+            throw error
+        }
+        sessions[key] = models
+        tokenizers[key] = tokenizer
     }
 
     /**
@@ -88,6 +112,7 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
         return MtResult(leg2.text, leg1.latencyMs + leg2.latencyMs)
     }
 
+    @Synchronized
     private fun translateDirect(text: String, src: Lang, tgt: Lang): MtResult {
         val t0 = System.currentTimeMillis()
         try {
@@ -95,79 +120,105 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
             val models = sessions[src to tgt]!!
             val tokenizer = tokenizers[src to tgt]!!
 
-            // 0. Normalize input
             var normalizedInput = java.text.Normalizer.normalize(text.trim(), java.text.Normalizer.Form.NFC)
             if (normalizedInput.isEmpty()) return MtResult("", 0)
-            // ASR tiếng Việt (zipformer) trả text VIẾT HOA toàn bộ; vocab OPUS-MT là
-            // SentencePiece chữ thường -> input toàn HOA bị tách thành <unk> -> dịch sai bét.
-            // Hạ về chữ thường khi input toàn HOA (KHÔNG đụng text mixed-case của Whisper EN).
             if (normalizedInput.any(Char::isLetter) && normalizedInput == normalizedInput.uppercase()) {
                 normalizedInput = normalizedInput.lowercase()
             }
 
-            // 1. Tokenize with the model's own target prefix (from config.json; "" for
-            //    single-pair models like the base en-vi / vi-en / en-zh / zh-en).
             val inputIds = tokenizer.encode(tokenizer.prefix + normalizedInput)
             val attentionMask = LongArray(inputIds.size) { 1L }
             if (BuildConfig.DEBUG && Log.isLoggable("MtDebug", Log.DEBUG)) {
                 Log.d("MtDebug", "$src->$tgt in=\"$normalizedInput\" tok=[${tokenizer.tokensOf(inputIds)}]")
             }
 
-            // 2. Encoder
-            val encoderInputIds = createLongTensor(inputIds)
-            val encoderMask = createLongTensor(attentionMask)
-            val encoderInput = mapOf("input_ids" to encoderInputIds, "attention_mask" to encoderMask)
-            
-            val encoderOutputs = models.encoder.run(encoderInput)
-            val encoderHiddenStates = encoderOutputs.get(0) as OnnxTensor
-
-            // 3. Decoding Loop (Greedy Search)
             val maxLen = 128
             val decodedIds = mutableListOf<Long>()
-            var currentDecodedIds = longArrayOf(tokenizer.startTokenId)
+            val currentDecodedIds = LongArray(maxLen + 1)
+            currentDecodedIds[0] = tokenizer.startTokenId
+            var decodedLen = 1
 
-            for (i in 0 until maxLen) {
-                val decoderInputIds = createLongTensor(currentDecodedIds)
-                val decoderInput = mutableMapOf<String, ai.onnxruntime.OnnxTensorLike>()
-                decoderInput["input_ids"] = decoderInputIds
-                decoderInput["encoder_hidden_states"] = encoderHiddenStates
-                decoderInput["encoder_attention_mask"] = encoderMask
-                
-                models.decoder.run(decoderInput).use { result ->
-                    val logits = result.get(0) as OnnxTensor
-                    val nextToken = getArgMax(logits)
+            val vocabSize = tokenizer.vocabSize
+            ensureDecoderBuffer(maxLen + 1)
 
-                    decoderInputIds.close()
-
-                    if (nextToken == tokenizer.eosTokenId) break
-                    // Avoid stuck loops (Marian models sometimes predict start/pad token again)
-                    if (nextToken == tokenizer.startTokenId && i > 0) break
-                    
-                    decodedIds.add(nextToken)
-                    currentDecodedIds = currentDecodedIds + nextToken
+            createLongTensor(inputIds).use { encoderInputIds ->
+                createLongTensor(attentionMask).use { encoderMask ->
+                    models.encoder.run(
+                        mapOf("input_ids" to encoderInputIds, "attention_mask" to encoderMask),
+                    ).use { encoderOutputs ->
+                        val encoderHiddenStates = encoderOutputs.get(0) as OnnxTensor
+                        for (i in 0 until maxLen) {
+                            var shouldStop = false
+                            createLongTensorView(currentDecodedIds, decodedLen).use { decoderInputIds ->
+                                models.decoder.run(
+                                    mapOf(
+                                        "input_ids" to decoderInputIds,
+                                        "encoder_hidden_states" to encoderHiddenStates,
+                                        "encoder_attention_mask" to encoderMask,
+                                    ),
+                                ).use { result ->
+                                    val logits = result.get(0) as OnnxTensor
+                                    val nextToken = getArgMaxFast(logits, vocabSize).toLong()
+                                    shouldStop = nextToken == tokenizer.eosTokenId ||
+                                        (nextToken == tokenizer.startTokenId && i > 0)
+                                    if (!shouldStop) {
+                                        decodedIds.add(nextToken)
+                                        currentDecodedIds[decodedLen] = nextToken
+                                        decodedLen++
+                                    }
+                                }
+                            }
+                            if (shouldStop) break
+                        }
+                    }
                 }
             }
-            
-            // Cleanup
-            encoderOutputs.close()
-            encoderInputIds.close()
-            encoderMask.close()
 
             if (BuildConfig.DEBUG && Log.isLoggable("MtDebug", Log.DEBUG)) {
                 Log.d("MtDebug", "$src->$tgt out=[${tokenizer.tokensOf(decodedIds.toLongArray())}]")
             }
             var outText = tokenizer.decode(decodedIds.toLongArray())
-            // Marian decode chèn space giữa các piece. Tiếng Trung không dùng space giữa
-            // chữ Hán -> bỏ space giữa 2 ký tự CJK liền nhau (giữ space quanh chữ Latin/số).
             if (tgt == Lang.ZH) outText = stripCjkSpaces(outText)
+            warmedPairs += src to tgt
             return MtResult(outText, System.currentTimeMillis() - t0)
 
         } catch (e: Exception) {
-            // Đừng trả "Error: ..." như text dịch: chuỗi đó sẽ bị TTS ĐỌC THÀNH TIẾNG,
-            // và ở flow pivot thì chặng 2 còn đem "Error: ..." đi dịch tiếp.
             Log.e("MtDebug", "translate $src->$tgt failed", e)
             throw IllegalStateException("MT $src->$tgt failed: ${e.message}", e)
         }
+    }
+
+    private fun ensureDecoderBuffer(capacity: Int) {
+        if (decoderCapacity < capacity) {
+            decoderBuffer = LongBuffer.allocate(capacity)
+            decoderCapacity = capacity
+        }
+    }
+
+    private fun createLongTensorView(array: LongArray, length: Int): OnnxTensor {
+        val buf = decoderBuffer!!
+        buf.clear()
+        for (i in 0 until length) {
+            buf.put(array[i])
+        }
+        buf.flip()
+        return OnnxTensor.createTensor(getEnv(), buf, longArrayOf(1, length.toLong()))
+    }
+
+    private fun getArgMaxFast(logits: OnnxTensor, vocabSize: Int): Int {
+        val floatData = logits.floatBuffer
+        val shape = logits.info.shape
+        val lastPos = (shape[1].toInt() - 1) * vocabSize
+        var maxIdx = 0
+        var maxVal = Float.NEGATIVE_INFINITY
+        for (i in 0 until vocabSize) {
+            val v = floatData.get(lastPos + i)
+            if (v > maxVal) {
+                maxVal = v
+                maxIdx = i
+            }
+        }
+        return maxIdx
     }
 
     private fun createLongTensor(data: LongArray): OnnxTensor {
@@ -192,73 +243,13 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
     private fun isCjk(c: Char): Boolean =
         c.code in 0x4E00..0x9FFF || c.code in 0x3400..0x4DBF || c.code in 0xF900..0xFAFF
 
-    private fun getArgMax(logits: OnnxTensor): Long {
-        val floatData = logits.floatBuffer
-        val shape = logits.info.shape
-        // logits shape is [batch, seq_len, vocab_size]
-        val batchSize = shape[0].toInt()
-        val seqLen = shape[1].toInt()
-        val vocabSize = shape[2].toInt()
-        
-        val lastPos = seqLen - 1
-        var maxIdx = 0
-        var maxVal = Float.NEGATIVE_INFINITY
-        
-        val offset = lastPos * vocabSize
-        for (i in 0 until vocabSize) {
-            val v = floatData.get(offset + i)
-            if (v > maxVal) {
-                maxVal = v
-                maxIdx = i
-            }
-        }
-        return maxIdx.toLong()
-    }
-
-    private fun ensureOnDisk(dir: String, fileName: String): File {
-        val destDir = File(context.filesDir, dir)
-        if (!destDir.exists()) destDir.mkdirs()
-
-        val destFile = File(destDir, fileName)
-        // Re-exported models can keep the same byte size. Hash avoids stale filesDir assets.
-        val assetPath = "$dir/$fileName"
-        val assetFingerprint = assetFingerprint(assetPath)
-        val ver = File(destDir, "$fileName.ver")
-        val needCopy = !destFile.exists() ||
-            ver.takeIf { it.exists() }?.readText() != assetFingerprint
-        if (needCopy) {
-            context.assets.open(assetPath).use { input ->
-                destFile.outputStream().use { output ->
-                    input.copyTo(output)
-                }
-            }
-            ver.writeText(assetFingerprint)
-        }
-        return destFile
-    }
-
-    private fun assetFingerprint(assetPath: String): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-        var size = 0L
-        context.assets.open(assetPath).use { input ->
-            while (true) {
-                val read = input.read(buffer)
-                if (read <= 0) break
-                digest.update(buffer, 0, read)
-                size += read
-            }
-        }
-        val hash = digest.digest().joinToString("") { "%02x".format(it) }
-        return "$size:$hash"
-    }
-
     /**
      * Có đủ asset cho flow (src,tgt) để warm-up không. Pivot (VI↔ZH) cần đủ asset của
      * CẢ HAI chặng (vd VI→ZH cần vi_en + en_zh).
      */
     fun canWarmUp(src: Lang, tgt: Lang): Boolean {
-        val flow = SupportedFlow.from(src, tgt) ?: return false
+        if (src == tgt) return true
+        val flow = SupportedFlow.from(src, tgt) ?: return dirHasAssets(src, tgt)
         return legsFor(flow).all { (s, t) -> dirHasAssets(s, t) }
     }
 
@@ -282,11 +273,13 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
     @Synchronized
     fun releaseExcept(flow: SupportedFlow) = releaseExcept(listOf(flow))
 
+    @Synchronized
     fun releaseExcept(flows: Collection<SupportedFlow>) {
         val keep = flows.flatMap { legsFor(it) }.toSet()
         val victims = sessions.keys.filter { it !in keep }
         victims.forEach { key ->
             sessions.remove(key)?.close()
+            warmedPairs.remove(key)
             tokenizers.remove(key)
         }
         if (sessions.isEmpty()) {
@@ -295,31 +288,43 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
         }
     }
 
+    @Synchronized
     fun warmUp(src: Lang, tgt: Lang) {
-        val flow = SupportedFlow.from(src, tgt) ?: return
+        if (src == tgt) return
+        val flow = SupportedFlow.from(src, tgt)
+        if (flow == null) {
+            ensureLoaded(src, tgt)
+            translateDirect(WARM_UP_TEXT, src, tgt)
+            return
+        }
         when (flow) {
             SupportedFlow.VI_TO_ZH -> {
                 ensureLoaded(Lang.VI, Lang.EN)
                 ensureLoaded(Lang.EN, Lang.ZH)
-                runCatching { translateDirect(WARM_UP_TEXT, Lang.VI, Lang.EN) }
-                runCatching { translateDirect(WARM_UP_TEXT, Lang.EN, Lang.ZH) }
+                translateDirect(WARM_UP_TEXT, Lang.VI, Lang.EN)
+                translateDirect(WARM_UP_TEXT, Lang.EN, Lang.ZH)
             }
             SupportedFlow.ZH_TO_VI -> {
                 ensureLoaded(Lang.ZH, Lang.EN)
                 ensureLoaded(Lang.EN, Lang.VI)
-                runCatching { translateDirect(WARM_UP_TEXT, Lang.ZH, Lang.EN) }
-                runCatching { translateDirect(WARM_UP_TEXT, Lang.EN, Lang.VI) }
+                translateDirect(WARM_UP_TEXT, Lang.ZH, Lang.EN)
+                translateDirect(WARM_UP_TEXT, Lang.EN, Lang.VI)
             }
             else -> {
                 ensureLoaded(src, tgt)
-                runCatching { translateDirect(WARM_UP_TEXT, src, tgt) }
+                translateDirect(WARM_UP_TEXT, src, tgt)
             }
         }
     }
 
+    @Synchronized
     override fun close() {
         sessions.values.forEach { it.close() }
+        sessions.clear()
+        warmedPairs.clear()
+        tokenizers.clear()
         env?.close()
+        env = null
     }
 
     private companion object {
@@ -338,9 +343,10 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
     private class SimpleTokenizer(context: Context, dir: String) {
         private val vocab = mutableMapOf<String, Long>()
         private val invVocab = mutableMapOf<Long, String>()
+        private val sourceTokenizer: SentencePieceUnigram
+        val vocabSize: Int
         var startTokenId: Long = 0
         var eosTokenId: Long = 0
-        /** Target-lang prefix (vd ">>vie<< ") cho model đa-đích; "" cho model 1 cặp. */
         var prefix: String = ""
 
         init {
@@ -351,6 +357,10 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
                 vocab[key] = id
                 invVocab[id] = key
             }
+            vocabSize = vocab.size
+            sourceTokenizer = context.assets.open("$dir/source_spm.tsv").bufferedReader().useLines {
+                SentencePieceUnigram.load(it, vocab["<unk>"] ?: 1L, vocab)
+            }
 
             val configJson = context.assets.open("$dir/config.json").use { it.bufferedReader().readText() }
             val configObj = JSONObject(configJson)
@@ -359,9 +369,7 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
             prefix = configObj.optString("prefix", "")
         }
 
-        /**
-         * Greedy longest-prefix match subword tokenization
-         */
+        /** Exact Marian source SentencePiece unigram tokenization. */
         fun encode(text: String): LongArray {
             val ids = mutableListOf<Long>()
             var input = text
@@ -379,27 +387,7 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
                 }
             }
 
-            // Normal text processing: replace spaces and ensure leading space
-            val normalized = input.replace(" ", "\u2581")
-            val finalInput = if (normalized.startsWith("\u2581")) normalized else "\u2581" + normalized
-            
-            var pos = 0
-            while (pos < finalInput.length) {
-                var found = false
-                for (len in Math.min(finalInput.length - pos, 32) downTo 1) {
-                    val sub = finalInput.substring(pos, pos + len)
-                    if (vocab.containsKey(sub)) {
-                        ids.add(vocab[sub]!!)
-                        pos += len
-                        found = true
-                        break
-                    }
-                }
-                if (!found) {
-                    ids.add(1L) // <unk>
-                    pos++
-                }
-            }
+            sourceTokenizer.encode(input).forEach(ids::add)
             ids.add(eosTokenId)
             return ids.toLongArray()
         }
@@ -421,11 +409,25 @@ class OnnxTranslator(private val context: Context) : Translator, AutoCloseable {
             // Sai spacing l\u00e0m TTS ph\u00e1t \u00e2m l\u1ec7ch (\u0111\u1ecdc "It" r\u1ed3i "s").
             val detok = sb.toString()
                 .replace("\u2581", " ")
-                .replace(Regex("\\s+"), " ")              // g\u1ed9p space th\u1eeba
-                .replace(Regex(" +([.,!?;:%)\\]}\u00bb\u2026])"), "$1") // b\u1ecf space tr\u01b0\u1edbc d\u1ea5u c\u00e2u
-                .replace(Regex(" n't\\b"), "n't")         // ca n't -> can't, wo n't -> won't, do n't -> don't (Moses tách "n't")
-                .replace(Regex(" +'"), "'")               // It 's -> It's, don 't -> don't
-                .replace(Regex("([(\\[{\u00ab]) +"), "$1")     // b\u1ecf space sau d\u1ea5u m\u1edf
+                .replace(Regex("\\s+"), " ")
+                .replace(Regex(" +([.,!?;:%)\\]}\u00bb\u2026])"), "$1")
+                .replace(Regex(" n't\\b"), "n't")         // ca n't -> can't, wo n't -> won't
+                .replace(Regex(" n\\'t\\b"), "n't")        // n 't -> n't (PhoMT finetuned)
+                .replace(Regex(" +'"), "'")               // It 's -> It's
+                .replace(Regex("\\bcan not\\b"), "can't")  // can not -> can't
+                .replace(Regex("\\bwill not\\b"), "won't")
+                .replace(Regex("\\bdo not\\b"), "don't")
+                .replace(Regex("\\bis not\\b"), "isn't")
+                .replace(Regex("\\bare not\\b"), "aren't")
+                .replace(Regex("\\bwas not\\b"), "wasn't")
+                .replace(Regex("\\bwere not\\b"), "weren't")
+                .replace(Regex("\\bhave not\\b"), "haven't")
+                .replace(Regex("\\bhas not\\b"), "hasn't")
+                .replace(Regex("\\bhad not\\b"), "hadn't")
+                .replace(Regex("\\bwould not\\b"), "wouldn't")
+                .replace(Regex("\\bshould not\\b"), "shouldn't")
+                .replace(Regex("\\bcould not\\b"), "couldn't")
+                .replace(Regex("\\b([(\\[{\u00ab]) +"), "$1")
                 .trim()
             return collapseImmediateDup(detok)
         }

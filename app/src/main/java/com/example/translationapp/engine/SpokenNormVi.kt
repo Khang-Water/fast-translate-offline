@@ -34,6 +34,7 @@ class SpokenNormVi(private val context: Context) {
     private var env: OrtEnvironment? = null
     private var encoder: OrtSession? = null
     private var decoder: OrtSession? = null
+    private var sessionOptions: OrtSession.SessionOptions? = null
     private var tokenizer: SpmBpeTokenizer? = null
 
     private var bos = 0L
@@ -41,6 +42,7 @@ class SpokenNormVi(private val context: Context) {
     private var maxDecodeLen = 64
     private var noRepeat = 3
 
+    @Synchronized
     fun isReady(): Boolean = encoder != null && decoder != null && tokenizer != null
 
     @Synchronized
@@ -49,7 +51,6 @@ class SpokenNormVi(private val context: Context) {
         val t0 = System.currentTimeMillis()
         val encFile = OnnxAssets.ensureOnDisk(context, dir, "encoder.onnx")
         val decFile = OnnxAssets.ensureOnDisk(context, dir, "decoder.onnx")
-        OnnxAssets.ensureOnDisk(context, dir, "spm_vocab.tsv")
 
         val cfg = context.assets.open("$dir/config.json").use { JSONObject(String(it.readBytes())) }
         bos = cfg.optLong("bos_token_id", 0)
@@ -57,27 +58,43 @@ class SpokenNormVi(private val context: Context) {
         maxDecodeLen = cfg.optInt("max_decode_len", 64)
         noRepeat = cfg.optInt("no_repeat_ngram_size", 3)
 
-        val e = OrtEnvironment.getEnvironment()
-        val opts = OrtSessionOptionsFactory.lowMemory()
-        encoder = e.createSession(encFile.absolutePath, opts)
-        decoder = e.createSession(decFile.absolutePath, opts)
-        tokenizer = context.assets.open("$dir/spm_vocab.tsv").bufferedReader().useLines {
+        val loadedTokenizer = context.assets.open("$dir/spm_vocab.tsv").bufferedReader().useLines {
             SpmBpeTokenizer.load(it)
         }
+        val e = OrtEnvironment.getEnvironment()
+        val opts = OrtSessionOptionsFactory.lowMemory()
+        var enc: OrtSession? = null
+        var dec: OrtSession? = null
+        try {
+            enc = e.createSession(encFile.absolutePath, opts)
+            dec = e.createSession(decFile.absolutePath, opts)
+        } catch (failure: Throwable) {
+            dec?.close()
+            enc?.close()
+            opts.close()
+            throw failure
+        }
+        encoder = enc
+        decoder = dec
+        sessionOptions = opts
+        tokenizer = loadedTokenizer
         env = e
         Log.i(TAG, "loaded spoken-norm in ${System.currentTimeMillis() - t0}ms")
     }
 
-    fun warmUp() {
+    @Synchronized
+    fun warmUp(): Boolean =
         try {
             ensureLoaded()
             normalizeInternal("xin chào lúc ba giờ")
+            true
         } catch (e: Exception) {
             Log.w(TAG, "warmUp failed; will fall back to rules", e)
+            false
         }
-    }
 
     /** Normalize VI text. Never throws — falls back to the rule-based normalizer. */
+    @Synchronized
     fun normalize(text: String): String {
         if (text.isBlank()) return text
         return try {
@@ -107,22 +124,20 @@ class SpokenNormVi(private val context: Context) {
         val len = inputIds.size
         val maskArr = LongArray(len) { 1L }
 
-        val encIn = createLongTensor(e, inputIds)
-        val encMask = createLongTensor(e, maskArr)
         val hiddenAll: FloatArray
         val h: Int
         val tags: IntArray
-        val encOut = encoder!!.run(mapOf("input_ids" to encIn, "attention_mask" to encMask))
-        try {
-            val hiddenT = encOut.get(0) as OnnxTensor
-            val tagT = encOut.get(1) as OnnxTensor
-            h = hiddenT.info.shape[2].toInt() // [1, L, H]
-            val hb = hiddenT.floatBuffer
-            hiddenAll = FloatArray(hb.remaining()).also { hb.get(it) }
-            tags = argmaxTagging(tagT)
-        } finally {
-            encOut.close()
-            encIn.close()
+        createLongTensor(e, inputIds).use { encIn ->
+            createLongTensor(e, maskArr).use { encMask ->
+                encoder!!.run(mapOf("input_ids" to encIn, "attention_mask" to encMask)).use { encOut ->
+                    val hiddenT = encOut.get(0) as OnnxTensor
+                    val tagT = encOut.get(1) as OnnxTensor
+                    h = hiddenT.info.shape[2].toInt() // [1, L, H]
+                    val hb = hiddenT.floatBuffer
+                    hiddenAll = FloatArray(hb.remaining()).also { hb.get(it) }
+                    tags = argmaxTagging(tagT)
+                }
+            }
         }
         val spanEndByStart = HashMap<Int, Int>()
         for ((s, en) in groupSpans(tags)) spanEndByStart[s] = en
@@ -146,8 +161,6 @@ class SpokenNormVi(private val context: Context) {
                 p++
             }
         }
-        encMask.close()
-
         // reconstruct: literal piece runs -> DecodePieces; norm chunks inserted as words
         val result = ArrayList<String>()
         val litBuf = ArrayList<String>()
@@ -249,10 +262,20 @@ class SpokenNormVi(private val context: Context) {
 
     @Synchronized
     fun close() {
-        encoder?.close(); encoder = null
-        decoder?.close(); decoder = null
-        tokenizer = null
-        env = null
+        try {
+            encoder?.close()
+        } finally {
+            encoder = null
+            try {
+                decoder?.close()
+            } finally {
+                decoder = null
+                sessionOptions?.close()
+                sessionOptions = null
+                tokenizer = null
+                env = null
+            }
+        }
     }
 
     internal companion object {

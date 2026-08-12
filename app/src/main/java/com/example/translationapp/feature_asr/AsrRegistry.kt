@@ -10,6 +10,7 @@ class AsrRegistry(
     private val appContext: Context,
 ) {
     private val streamingRecognizers = mutableMapOf<Lang, StreamingAsrRecognizer>()
+    private val warmedLanguages = mutableSetOf<Lang>()
     private val loadMs = mutableMapOf<Lang, Long>()
 
     @Synchronized
@@ -26,10 +27,14 @@ class AsrRegistry(
     @Synchronized
     fun warmUp(lang: Lang) {
         getStreamingRecognizer(lang).warmUp()
+        warmedLanguages += lang
     }
 
     @Synchronized
     fun isLoaded(lang: Lang): Boolean = streamingRecognizers.containsKey(lang)
+
+    @Synchronized
+    fun isWarmedUp(lang: Lang): Boolean = lang in warmedLanguages
 
     fun modelLoadMs(lang: Lang): Long = loadMs[lang] ?: 0L
 
@@ -38,6 +43,7 @@ class AsrRegistry(
         val streamingVictims = streamingRecognizers.keys.filter { it !in keep }
         streamingVictims.forEach { lang ->
             streamingRecognizers.remove(lang)?.release()
+            warmedLanguages.remove(lang)
             loadMs.remove(lang)
         }
     }
@@ -46,6 +52,7 @@ class AsrRegistry(
     fun release() {
         streamingRecognizers.values.forEach { it.release() }
         streamingRecognizers.clear()
+        warmedLanguages.clear()
         loadMs.clear()
     }
 
